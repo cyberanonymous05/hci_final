@@ -1,0 +1,102 @@
+{
+  "finding": "Temperature was fitted by NLL, not ECE. On these imbalanced dimensions the NLL-optimal T exceeds 1, flattening probabilities and leaving the models under-confident, which raises ECE.",
+  "caveat": "oracle_best_T_on_test is a diagnostic upper bound selected on Test; it is not a claimable result. Select T by ECE on Validation instead.",
+  "dimensions": {
+    "Engagement": {
+      "T_fitted_by_nll": 1.7000000000000002,
+      "inversion_max_error": 2.9976021664879227e-15,
+      "no_calibration_T1": {
+        "T": 1.0,
+        "ece": 0.0185539558693167,
+        "mean_confidence": 0.9519959596404315,
+        "accuracy": 0.9422645739910314
+      },
+      "as_shipped": {
+        "T": 1.7,
+        "ece": 0.05345103797083489,
+        "mean_confidence": 0.8914960853903173,
+        "accuracy": 0.9422645739910314
+      },
+      "oracle_best_T_on_test": {
+        "T": 1.28,
+        "ece": 0.015621805877701999,
+        "mean_confidence": 0.9291011781397553,
+        "accuracy": 0.9422645739910314
+      },
+      "ece_penalty_from_nll_fit": 0.037829232093132895,
+      "underconfidence_gap": 0.050768488600714035
+    },
+    "Boredom": {
+      "T_fitted_by_nll": 2.45,
+      "inversion_max_error": 1.6653345369377348e-16,
+      "no_calibration_T1": {
+        "T": 1.0,
+        "ece": 0.025877949607381552,
+        "mean_confidence": 0.737889584164136,
+        "accuracy": 0.7225336322869955
+      },
+      "as_shipped": {
+        "T": 2.46,
+        "ece": 0.10252811571421563,
+        "mean_confidence": 0.6200055165727798,
+        "accuracy": 0.7225336322869955
+      },
+      "oracle_best_T_on_test": {
+        "T": 1.12,
+        "ece": 0.011526303038868695,
+        "mean_confidence": 0.7210451598872358,
+        "accuracy": 0.7225336322869955
+      },
+      "ece_penalty_from_nll_fit": 0.09100181267534693,
+      "underconfidence_gap": 0.10252811571421572
+    },
+    "Confusion": {
+      "T_fitted_by_nll": 1.2000000000000002,
+      "inversion_max_error": 1.6653345369377348e-16,
+      "no_calibration_T1": {
+        "T": 1.0,
+        "ece": 0.05681614436303538,
+        "mean_confidence": 0.8566731940438436,
+        "accuracy": 0.8783632286995515
+      },
+      "as_shipped": {
+        "T": 1.2,
+        "ece": 0.07119250954903451,
+        "mean_confidence": 0.8278903296659351,
+        "accuracy": 0.8783632286995515
+      },
+      "oracle_best_T_on_test": {
+        "T": 0.98,
+        "ece": 0.05504508323377556,
+        "mean_confidence": 0.8596935351709697,
+        "accuracy": 0.8783632286995515
+      },
+      "ece_penalty_from_nll_fit": 0.01614742631525895,
+      "underconfidence_gap": 0.0504728990336164
+    },
+    "Frustration": {
+      "T_fitted_by_nll": 1.6500000000000001,
+      "inversion_max_error": 1.1102230246251565e-16,
+      "no_calibration_T1": {
+        "T": 1.0,
+        "ece": 0.030366306757681157,
+        "mean_confidence": 0.9543940922143895,
+        "accuracy": 0.9489910313901345
+      },
+      "as_shipped": {
+        "T": 1.66,
+        "ece": 0.053783133191292,
+        "mean_confidence": 0.8952078981988424,
+        "accuracy": 0.9489910313901345
+      },
+      "oracle_best_T_on_test": {
+        "T": 1.36,
+        "ece": 0.026880440868052385,
+        "mean_confidence": 0.9231511494902753,
+        "accuracy": 0.9489910313901345
+      },
+      "ece_penalty_from_nll_fit": 0.026902692323239615,
+      "underconfidence_gap": 0.05378313319129213
+    }
+  }
+}
