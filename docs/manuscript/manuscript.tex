@@ -25,36 +25,48 @@ From Synthetic-Validation Pitfalls to a Real-Time, Rigorously-Evaluated System}
 \maketitle
 
 \begin{abstract}
-Interfaces that adapt to a user's cognitive state (engagement, boredom, confusion,
-frustration) promise more responsive human--computer interaction, but systems in
-this space are frequently validated primarily on synthetic or lab-controlled data,
-leaving real-world failure modes undiagnosed. We report two such failure modes
-found only once a system originally validated on synthetic data was run against
-real webcam footage from the DAiSEE dataset \citep{gupta2016daisee}: a
-label-leakage artifact that inflated apparent accuracy to 98.2\%, and an
-architecture defect (missing input normalization) that caused complete training
-collapse on real, low-variance facial feature distributions while leaving
-synthetic-data training unaffected. We diagnose both, fix both, and establish a
-literature-comparable evaluation protocol -- predicting each of DAiSEE's four
-affect dimensions independently rather than collapsing them into a single label,
-a methodological correction that alone recovers roughly double the classification
-performance of every other lever tested combined. On top of the resulting honest
-classifiers (macro-F1 0.48--0.61 per dimension on held-out data), we build a
-complete explainable adaptive framework: a rule-based decision engine that maps
-four independently-estimated cognitive-state dimensions onto interface properties
-(information density, interaction pace, visual salience, contextual hints, and
-adaptive augmented-reality overlays), with every adaptation accompanied by a
-real-time, instance-level SHAP-based explanation \citep{lundberg2017shap}. We
-evaluate the resulting system on the axes available without human-subject data:
-a controlled ablation study, inference latency and computational efficiency
-benchmarks, formally-verified deterministic adaptation behavior, and robustness
-under adversarial and degenerate interaction scenarios. Because a formal
-human-subject study was not feasible within this project's resources, we
-explicitly position this work as a technical framework and intelligent
-interactive system rather than a validated usability improvement, and we specify
-a complete, ready-to-execute protocol for the System Usability Scale, NASA Task
-Load Index, a validated trust-in-automation scale, task completion time, error
-rate, and preference comparison as future work.
+Interfaces that adapt to a user's cognitive state (engagement, boredom,
+confusion, frustration) promise more responsive human--computer interaction, but
+systems in this space are frequently validated on synthetic or lab-controlled
+data, leaving real-world failure modes undiagnosed. We report three such failure
+modes, each surfaced only by evaluating against real webcam footage from the
+DAiSEE dataset \citep{gupta2016daisee}: a label-leakage artifact that inflated
+apparent accuracy to 98.2\%; an architecture defect (missing input
+normalization) that collapsed training on real, low-variance facial features
+while leaving synthetic-data training unaffected; and a label formulation that
+independently suppressed measured performance. We diagnose and fix all three.
+
+We then argue that the accuracy figures customary in this literature are close to
+uninformative on DAiSEE. Three of its four dimensions are 79--95\% single-class,
+so a classifier that ignores its input entirely scores 79--96\%, and no
+configuration we tested -- including our own -- beats that trivial baseline on
+accuracy. Reporting threshold-free and chance-corrected measures instead gives a
+sharply different picture: after a per-dimension search over temporal
+aggregation, estimator and class-rebalancing, Engagement reaches ROC-AUC 0.783
+(MCC 0.218, balanced accuracy 0.654) and Boredom 0.636, while Confusion remains
+at chance (0.489) under every one of the 48 configurations tried, as it did under
+CORAL, BiLSTM, Transformer and raw-landmark alternatives. We report this as an
+apparent information limit of the blendshape modality rather than selecting a
+more flattering metric. We further show that the standard temperature-scaling
+recipe \emph{degrades} calibration here because it optimises log-likelihood
+rather than calibration error, and that correcting the objective reduces expected
+calibration error on all four dimensions.
+
+On these classifiers we build a complete explainable adaptive framework: a
+deterministic rule-based engine mapping four independently-estimated dimensions
+onto interface properties (information density, interaction pace, visual
+salience, contextual hints, and adaptive augmented-reality overlays), with every
+adaptation accompanied by a real-time, instance-level SHAP explanation
+\citep{lundberg2017shap}. We evaluate it on the axes available without human
+subjects: ablation, inference latency, formally-verified deterministic
+adaptation, robustness under adversarial and degenerate input, and a bounded AR
+comfort envelope that is never violated. Applied unchanged to an independent
+open dataset, the classifiers do not transfer, which we report as measured; the
+system-level contributions do not depend on classifier strength. Because a
+human-subject study was not feasible within this project's resources, we position
+this work as a technical framework rather than a validated usability improvement,
+and specify a ready-to-execute evaluation protocol -- including a compressed
+15-minute session design -- as future work.
 \end{abstract}
 
 \section{Introduction}
@@ -84,29 +96,41 @@ synthetic data's engineered class separation had also masked.
 
 \subsection*{Contributions}
 \begin{enumerate}
-  \item \textbf{Diagnosis and fix of two real-data-only failure modes.} We
-  isolate a label-leakage artifact and an architecture defect through
-  component-by-component ablation (encoder $\rightarrow$ fusion $\rightarrow$
-  loss), each verified independent of the other, and fix both.
-  \item \textbf{A literature-comparable evaluation protocol.} We show that the
-  originally-used label formulation -- collapsing DAiSEE's four non-exclusive
-  affect dimensions into one ``dominant state'' via argmax -- was itself
-  suppressing measured performance, independent of the two bugs above. Adopting
-  the standard per-dimension protocol used in prior DAiSEE work recovers
-  substantially higher, literature-comparable macro-F1.
-  \item \textbf{An explainable, rule-based adaptive framework} built on the
-  resulting honest classifiers: four independently-calibrated per-dimension
-  estimators feed a deterministic decision engine that adjusts interface
-  properties along four largely-orthogonal axes, with every adaptation
-  accompanied by a real-time SHAP-based, instance-level explanation.
-  \item \textbf{Rigorous computational evaluation without human subjects}: an
-  ablation study isolating the contribution of class-balancing, additional real
-  training data, and feature choice; inference-latency and model-efficiency
-  benchmarks; formal verification of deterministic behavior; and a robustness
-  suite covering degenerate and adversarial interaction scenarios.
-  \item \textbf{A complete, ready-to-execute human-subject validation protocol},
-  specified but not carried out, positioning this work as the technical
-  foundation for a subsequent evaluation rather than a substitute for one.
+  \item \textbf{Diagnosis and fix of three real-data-only failure modes.} A
+  label-leakage artifact and an architecture defect, isolated by
+  component-by-component ablation and each verified independent of the other;
+  plus a label formulation (collapsing DAiSEE's four non-exclusive dimensions
+  into one ``dominant state'' via argmax) that was itself suppressing measured
+  performance.
+  \item \textbf{An argument that accuracy should not be reported on this data.}
+  Three of DAiSEE's four dimensions are 79--95\% single-class; we show that no
+  configuration we tested beats a majority-class baseline on accuracy, and report
+  ROC-AUC, MCC and minority-class detection throughout instead
+  (Section~\ref{sec:perclass}).
+  \item \textbf{A per-dimension configuration search} over temporal aggregation,
+  estimator and class-rebalancing, selected on held-out Validation. Engagement
+  improves to ROC-AUC 0.783 and Boredom's minority-class recall from 0.292 to
+  0.464, while Confusion stays at chance under all 48 configurations -- reported
+  as an information limit of the modality (Section~\ref{sec:improve}).
+  \item \textbf{A calibration correction.} Standard temperature scaling degrades
+  calibration on imbalanced targets because it optimises log-likelihood rather
+  than calibration error; selecting the objective correctly, and adding the bias
+  term that resampling requires, lowers expected calibration error on every
+  dimension (Section~\ref{sec:calibration}).
+  \item \textbf{An explainable, rule-based adaptive framework} built on these
+  classifiers: a deterministic decision engine adjusting four largely-orthogonal
+  interface axes, with a real-time instance-level SHAP explanation for every
+  adaptation.
+  \item \textbf{Rigorous computational evaluation without human subjects}:
+  ablation, latency and efficiency benchmarks, formal verification of
+  deterministic behaviour, a robustness suite over degenerate and adversarial
+  input, and a bounded AR comfort envelope that is never violated.
+  \item \textbf{Cross-dataset validation on an independent open corpus}, applied
+  with no fine-tuning. The classifiers do not transfer; we report this as
+  measured and delimit which claims survive it (Section~\ref{sec:crossdataset}).
+  \item \textbf{A ready-to-execute human-subject protocol}, including a
+  compressed 15-minute session design intended to make recruitment feasible,
+  with its statistical cost stated.
 \end{enumerate}
 
 We deliberately do not claim any usability, workload, trust, or preference
@@ -305,20 +329,26 @@ suppressing measured performance.
 
 \begin{table}[t]
 \centering
-\caption{Per-dimension classifier performance on the held-out DAiSEE Test
-split. Left: production models (trained on Train, calibrated on Validation).
-Right: protocol-validation numbers (Train+Validation pooled via 5-fold
-cross-validation), used to establish the per-dimension protocol's viability.}
+\caption{Per-dimension performance on the held-out DAiSEE Test split, against a
+majority-class baseline that ignores its input entirely. Because three of the
+four dimensions are 79--95\% single-class, accuracy is close to uninformative:
+\emph{no} model here beats the trivial baseline on it. ROC-AUC and MCC are the
+threshold-free and chance-corrected measures, and are what should be read.
+``Baseline'' is the previously reported configuration (one shared LightGBM
+config, mean-pooled features, fixed 0.5 threshold, NLL-fitted temperature);
+``Selected'' is the per-dimension configuration chosen on Validation
+(Section~\ref{sec:improve}).}
 \label{tab:per-dim}
-\begin{tabular}{lccc|cc}
+\small
+\begin{tabular}{lccc|cc|cc|cc}
 \toprule
- & \multicolumn{3}{c}{Production (Train, calib.\ on Val)} & \multicolumn{2}{c}{Pooled CV validation} \\
-Dimension & Accuracy & Macro-F1 & ECE (before$\to$after) & Binary Acc. & Binary F1 \\
+& \multicolumn{3}{c}{Accuracy} & \multicolumn{2}{c}{ROC-AUC} & \multicolumn{2}{c}{MCC} & \multicolumn{2}{c}{Macro-F1} \\
+Dimension & Majority & Base & Sel. & Base & Sel. & Base & Sel. & Base & Sel. \\
 \midrule
-Engagement  & 94.2\% & 0.566 & 0.019 $\to$ 0.053 & 93.5\% & 0.606 \\
-Boredom     & 72.3\% & 0.567 & 0.026 $\to$ 0.102 & 73.0\% & 0.595 \\
-Confusion   & 87.8\% & 0.494 & 0.057 $\to$ 0.071 & 87.6\% & 0.484 \\
-Frustration & 94.9\% & 0.518 & 0.030 $\to$ 0.053 & 94.9\% & 0.536 \\
+Engagement  & 95.1\% & 94.2\% & 88.5\% & 0.722 & \textbf{0.783} & +0.154 & \textbf{+0.218} & 0.566 & 0.596 \\
+Boredom     & 78.9\% & 72.3\% & 67.8\% & 0.637 & \textbf{0.636} & +0.135 & \textbf{+0.177} & 0.567 & 0.581 \\
+Confusion   & 91.2\% & 87.8\% & 83.2\% & 0.510 & \textbf{0.489} & -0.003 & \textbf{+0.010} & 0.494 & 0.505 \\
+Frustration & 95.5\% & 94.9\% & 93.1\% & 0.528 & \textbf{0.611} & +0.062 & \textbf{+0.028} & 0.518 & 0.513 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -366,6 +396,207 @@ features (raw 478-point landmark coordinates), nor temporal structure moved
 performance meaningfully -- converging evidence that the residual performance
 ceiling reflects labeled real-data volume at the rarest intensity levels rather
 than model capacity.
+
+
+\section{What Accuracy Hides: Per-Class Analysis}
+\label{sec:perclass}
+
+Three of DAiSEE's four dimensions are severely single-class on the Test split:
+95.1\% of clips are high-Engagement, 91.2\% are low-Confusion, and 95.5\% are
+low-Frustration. A classifier that ignores the webcam entirely and always
+predicts the majority class therefore scores 79--96\% accuracy, and as
+Table~\ref{tab:per-dim} shows, \emph{no} configuration we tested -- including the
+one we ship -- beats that trivial baseline on accuracy. Figure~\ref{fig:acctrap}
+makes the point directly.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\textwidth]{figures/accuracy_trap.pdf}
+\caption{Accuracy against a majority-class baseline that ignores its input. Every
+model sits below the baseline on every dimension, which is why we report ROC-AUC
+and MCC instead.}
+\label{fig:acctrap}
+\end{figure}
+
+We therefore report threshold-free discrimination (ROC-AUC) and chance-corrected
+agreement (MCC) throughout, and we report what the models do on the minority
+class that the application actually cares about (Table~\ref{tab:perclass}).
+
+\begin{table}[t]
+\centering
+\caption{Detection of the rare ``high'' class on the DAiSEE Test split, and
+calibration error after the fix of Section~\ref{sec:calibration}.}
+\label{tab:perclass}
+\small
+\begin{tabular}{lcccccc}
+\toprule
+& & \multicolumn{2}{c}{Baseline} & \multicolumn{2}{c}{Selected} & \\
+Dimension & Support & Prec. & Recall & Prec. & Recall & ECE \\
+\midrule
+Engagement  & 1696 & 0.955 & 0.985 & 0.967 & 0.910 & 0.071 \\
+Boredom     &  377 & 0.325 & 0.292 & 0.320 & 0.464 & 0.039 \\
+Confusion   &  157 & 0.083 & 0.038 & 0.097 & 0.108 & 0.029 \\
+Frustration &   80 & 0.176 & 0.037 & 0.078 & 0.050 & 0.023 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\textwidth]{figures/minority_recall.pdf}
+\caption{Recall on the rare ``high'' class. Boredom improves substantially;
+Confusion and Frustration remain near the floor.}
+\label{fig:minrecall}
+\end{figure}
+
+\section{Improving the Weak Dimensions}
+\label{sec:improve}
+
+The baseline configuration applied one shared LightGBM setup, mean-pooled
+features, and a fixed 0.5 decision threshold to all four dimensions. Each of
+those is questionable on this data, so we searched them per dimension: three
+temporal aggregations (mean; mean$+$std; mean, std, min, max and mean absolute
+frame-to-frame delta), six estimators, and three class-rebalancing strategies --
+48 configurations per dimension. Aggregation is the substantive lever: the
+baseline mean-pools 16 frames into one vector, discarding all within-clip
+temporal variation, even though boredom and frustration are partly dynamic
+phenomena.
+
+Every choice, including the decision threshold, was selected on held-out
+Validation; Test was evaluated once. Table~\ref{tab:configs} reports what was
+selected.
+
+\begin{table}[t]
+\centering
+\caption{Per-dimension configuration selected on Validation.}
+\label{tab:configs}
+\small
+\begin{tabular}{llllc}
+\toprule
+Dimension & Aggregation & Estimator & Rebalancing & Threshold \\
+\midrule
+Engagement  & mean+std & extra\_trees & smote & 0.367 \\
+Boredom     & mean & lightgbm\_deep & undersample & 0.403 \\
+Confusion   & mean & extra\_trees & smote & 0.127 \\
+Frustration & mean & lightgbm\_default & undersample & 0.092 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The gains are real but confined to the dimensions that had signal to begin with
+(Figure~\ref{fig:discrim}). Engagement improves on every measure -- ROC-AUC
+0.722$\rightarrow$0.783, MCC 0.154$\rightarrow$0.218, balanced accuracy
+0.549$\rightarrow$0.654 -- and its selected configuration uses mean$+$std
+aggregation, confirming that mean-pooling was discarding usable signal. Boredom's
+minority-class recall rises from 0.292 to 0.464 (110$\rightarrow$175 of 377
+clips). Frustration's discrimination improves (ROC-AUC
+0.528$\rightarrow$0.611) without a corresponding macro-F1 gain, reflecting how
+few positive examples exist (80 in Test).
+
+Confusion does not move. No configuration among the 48 lifted it away from
+chance (final ROC-AUC 0.489, MCC 0.010), and this is consistent with everything
+else we have tried on it: a shared-trunk CORAL multi-task model, a BiLSTM, a
+temporal Transformer, and raw 478-point landmark geometry all failed on this
+dimension too. We take this as evidence of an information limit in the
+blendshape modality for confusion specifically, rather than a modelling
+deficiency, and we report it as such rather than selecting a more flattering
+metric.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/discrimination.pdf}
+\caption{Discrimination and chance-corrected agreement on DAiSEE Test. Confusion
+remains at chance under every configuration tested.}
+\label{fig:discrim}
+\end{figure}
+
+\section{Calibration: Optimising the Right Objective}
+\label{sec:calibration}
+
+Temperature scaling initially made calibration \emph{worse} on three of four
+dimensions (Engagement ECE 0.019$\rightarrow$0.053, Boredom
+0.026$\rightarrow$0.102, Frustration 0.030$\rightarrow$0.053). The cause is an
+objective mismatch rather than an implementation error. The standard procedure
+\citep{guo2017calibration} selects the temperature by negative log-likelihood,
+and NLL is not ECE. On targets that are 79--95\% single-class, NLL is dominated
+by the majority class and is reduced by hedging away from confident predictions,
+so the fitted temperature lands at 1.20--2.45 and flattens every probability
+toward 0.5. Accuracy barely moves, since it is carried by the majority class
+either way, and the models end up systematically \emph{under}-confident by
+exactly the reported ECE.
+
+Temperature scaling is invertible on the binary log-odds, so we recover the
+pre-calibration probabilities exactly (agreement to $<10^{-6}$) and sweep the
+temperature. The ECE-optimal value is 0.98--1.36, and at that point calibration
+does help relative to no calibration at all (Boredom 0.012 vs 0.026). The fix is
+therefore the objective, not abandoning calibration.
+
+One further correction is needed. Where the selected configuration rebalances the
+training set, the base rate the model was fitted against differs from the true
+one, which shifts the log-odds by a constant. Temperature scaling rescales but
+cannot shift, so it structurally cannot correct this; we fit a two-parameter
+Platt transform instead and select between the two on Validation ECE. Calibration
+error falls on every dimension (Figure~\ref{fig:calib}), most sharply where
+rebalancing is used: Frustration 0.140$\rightarrow$0.023 and Boredom
+0.102$\rightarrow$0.039.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\textwidth]{figures/calibration.pdf}
+\caption{Expected calibration error before and after selecting the calibrator by
+ECE on Validation rather than by NLL.}
+\label{fig:calib}
+\end{figure}
+
+\section{Cross-Dataset Validation}
+\label{sec:crossdataset}
+
+All results above are on DAiSEE. To test whether they describe the modality or
+only this dataset, we applied the selected models unchanged -- no fine-tuning, no
+re-calibration, no threshold re-selection -- to an independent, openly available
+student-engagement image dataset of 2{,}120 webcam-style frames labelled across
+six categories. Face detection succeeded on 2{,}002 of them, so the pipeline
+itself transfers. The class-to-dimension mappings were declared before any result
+was computed; Boredom is excluded because no defensible mapping onto DAiSEE's
+ordinal scale exists.
+
+\begin{table}[t]
+\centering
+\caption{Transfer of the DAiSEE-trained models to an independent dataset, applied
+unchanged.}
+\label{tab:crossdataset}
+\small
+\begin{tabular}{lcccccc}
+\toprule
+Dimension & $n$ & AUC (transfer) & AUC (DAiSEE) & MCC & Acc. & Majority \\
+\midrule
+Engagement  & 2002 & 0.546 & 0.783 & +0.003 & 52.2\% & 52.9\% \\
+Confusion   & 1299 & 0.421 & 0.489 & -0.018 & 71.3\% & 71.6\% \\
+Frustration & 1273 & 0.562 & 0.611 & +0.080 & 73.3\% & 73.1\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The models do not transfer (Figure~\ref{fig:crossdata}). Engagement falls from
+ROC-AUC 0.783 on DAiSEE to 0.546, with MCC 0.003; Confusion reaches 0.421, below
+chance; Frustration retains 0.562. Some degradation is expected given the shift
+from 10-second clips to single frames and from an ordinal intensity scale to a
+categorical taxonomy, but a fall to chance on the one dimension that was
+strongest in-domain is not explained by those differences alone.
+
+We report this because it bears directly on how the framework should be read. The
+system contributions of this paper -- deterministic adaptation, bounded AR
+comfort, real-time explanation -- are independent of classifier strength and hold
+regardless. The classifier results, by contrast, should be understood as
+dataset-specific until replicated on further engagement corpora.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\textwidth]{figures/cross_dataset.pdf}
+\caption{In-domain versus transfer discrimination. Performance falls to chance on
+an independent dataset.}
+\label{fig:crossdata}
+\end{figure}
 
 \section{Ablation Study}
 \label{sec:ablation}
@@ -425,6 +656,14 @@ Single-dimension SHAP explanation & 3.43 & 2.54 & 7.85 & 12.10 \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\textwidth]{figures/latency.pdf}
+\caption{Per-component inference cost against a 30\,fps real-time budget. Every
+component, and the end-to-end pipeline, sits well inside it on CPU only.}
+\label{fig:latency}
+\end{figure}
 
 The full per-frame pipeline (feature extraction plus four-dimension inference
 plus explanation generation) averages $\approx$18.8ms, comfortably supporting

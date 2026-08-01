@@ -13,7 +13,6 @@
 \citation{kaur2018prediction}
 \citation{booth2017active}
 \citation{zaletelj2017predicting}
-\@writefile{toc}{\contentsline {section}{\numberline {2}Related Work}{2}{section.2}\protected@file@percent }
 \citation{ekman1978facial}
 \citation{lugaresi2019mediapipe}
 \citation{kartynnik2019real}
@@ -32,16 +31,16 @@
 \citation{ke2017lightgbm}
 \citation{vaswani2017attention}
 \citation{cao2020coral}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Related Work}{3}{section.2}\protected@file@percent }
 \citation{brooke1996sus}
 \citation{hart1988tlx}
 \citation{jian2000trust}
-\@writefile{toc}{\contentsline {section}{\numberline {3}System Overview}{3}{section.3}\protected@file@percent }
 \citation{guo2017calibration}
+\@writefile{toc}{\contentsline {section}{\numberline {3}System Overview}{4}{section.3}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Feature extraction}{4}{subsection.3.1}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Cognitive-state estimation}{4}{subsection.3.2}\protected@file@percent }
 \newlabel{sec:estimation}{{3.2}{4}{Cognitive-state estimation}{subsection.3.2}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Explainable adaptive decision engine}{4}{subsection.3.3}\protected@file@percent }
-\citation{cao2020coral}
 \@writefile{toc}{\contentsline {section}{\numberline {4}Diagnosing Two Real-Data-Only Failure Modes}{5}{section.4}\protected@file@percent }
 \newlabel{sec:diagnosis}{{4}{5}{Diagnosing Two Real-Data-Only Failure Modes}{section.4}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Label leakage}{5}{subsection.4.1}\protected@file@percent }
@@ -49,39 +48,67 @@
 \@writefile{toc}{\contentsline {section}{\numberline {5}Honest Evaluation Protocol}{5}{section.5}\protected@file@percent }
 \newlabel{sec:protocol}{{5}{5}{Honest Evaluation Protocol}{section.5}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Task formulation}{5}{subsection.5.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Data protocol}{5}{subsection.5.2}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Per-dimension classifier performance on the held-out DAiSEE Test split. Left: production models (trained on Train, calibrated on Validation). Right: protocol-validation numbers (Train+Validation pooled via 5-fold cross-validation), used to establish the per-dimension protocol's viability.}}{6}{table.caption.2}\protected@file@percent }
+\citation{cao2020coral}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Per-dimension performance on the held-out DAiSEE Test split, against a majority-class baseline that ignores its input entirely. Because three of the four dimensions are 79--95\% single-class, accuracy is close to uninformative: \emph  {no} model here beats the trivial baseline on it. ROC-AUC and MCC are the threshold-free and chance-corrected measures, and are what should be read. ``Baseline'' is the previously reported configuration (one shared LightGBM config, mean-pooled features, fixed 0.5 threshold, NLL-fitted temperature); ``Selected'' is the per-dimension configuration chosen on Validation (Section~\ref {sec:improve}).}}{6}{table.caption.2}\protected@file@percent }
 \providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
-\newlabel{tab:per-dim}{{1}{6}{Per-dimension classifier performance on the held-out DAiSEE Test split. Left: production models (trained on Train, calibrated on Validation). Right: protocol-validation numbers (Train+Validation pooled via 5-fold cross-validation), used to establish the per-dimension protocol's viability}{table.caption.2}{}}
+\newlabel{tab:per-dim}{{1}{6}{Per-dimension performance on the held-out DAiSEE Test split, against a majority-class baseline that ignores its input entirely. Because three of the four dimensions are 79--95\% single-class, accuracy is close to uninformative: \emph {no} model here beats the trivial baseline on it. ROC-AUC and MCC are the threshold-free and chance-corrected measures, and are what should be read. ``Baseline'' is the previously reported configuration (one shared LightGBM config, mean-pooled features, fixed 0.5 threshold, NLL-fitted temperature); ``Selected'' is the per-dimension configuration chosen on Validation (Section~\ref {sec:improve})}{table.caption.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Data protocol}{6}{subsection.5.2}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {6}Multi-Task Architecture Comparison}{6}{section.6}\protected@file@percent }
 \newlabel{sec:multitask}{{6}{6}{Multi-Task Architecture Comparison}{section.6}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {7}Ablation Study}{6}{section.7}\protected@file@percent }
-\newlabel{sec:ablation}{{7}{6}{Ablation Study}{section.7}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Ablation study, per-dimension protocol, mean macro-F1 across all four dimensions on the held-out Test split.}}{7}{table.caption.3}\protected@file@percent }
-\newlabel{tab:ablation}{{2}{7}{Ablation study, per-dimension protocol, mean macro-F1 across all four dimensions on the held-out Test split}{table.caption.3}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Inference latency by pipeline component (milliseconds).}}{7}{table.caption.4}\protected@file@percent }
-\newlabel{tab:latency}{{3}{7}{Inference latency by pipeline component (milliseconds)}{table.caption.4}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {8}Real-Time Performance and Efficiency}{7}{section.8}\protected@file@percent }
-\newlabel{sec:latency}{{8}{7}{Real-Time Performance and Efficiency}{section.8}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {9}Determinism and Robustness}{7}{section.9}\protected@file@percent }
-\newlabel{sec:robustness}{{9}{7}{Determinism and Robustness}{section.9}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {9.1}Deterministic adaptation behavior}{7}{subsection.9.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {9.2}Robustness under interaction scenarios}{7}{subsection.9.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {9.3}Closed-loop augmented-reality safety validation}{8}{subsection.9.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {10}Discussion and Limitations}{8}{section.10}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {11}Future Work: Human-Subject Validation}{8}{section.11}\protected@file@percent }
-\newlabel{sec:future-work}{{11}{8}{Future Work: Human-Subject Validation}{section.11}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Accuracy against a majority-class baseline that ignores its input. Every model sits below the baseline on every dimension, which is why we report ROC-AUC and MCC instead.}}{7}{figure.caption.3}\protected@file@percent }
+\newlabel{fig:acctrap}{{1}{7}{Accuracy against a majority-class baseline that ignores its input. Every model sits below the baseline on every dimension, which is why we report ROC-AUC and MCC instead}{figure.caption.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Detection of the rare ``high'' class on the DAiSEE Test split, and calibration error after the fix of Section~\ref {sec:calibration}.}}{7}{table.caption.4}\protected@file@percent }
+\newlabel{tab:perclass}{{2}{7}{Detection of the rare ``high'' class on the DAiSEE Test split, and calibration error after the fix of Section~\ref {sec:calibration}}{table.caption.4}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {7}What Accuracy Hides: Per-Class Analysis}{7}{section.7}\protected@file@percent }
+\newlabel{sec:perclass}{{7}{7}{What Accuracy Hides: Per-Class Analysis}{section.7}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {8}Improving the Weak Dimensions}{7}{section.8}\protected@file@percent }
+\newlabel{sec:improve}{{8}{7}{Improving the Weak Dimensions}{section.8}{}}
+\citation{guo2017calibration}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Recall on the rare ``high'' class. Boredom improves substantially; Confusion and Frustration remain near the floor.}}{8}{figure.caption.5}\protected@file@percent }
+\newlabel{fig:minrecall}{{2}{8}{Recall on the rare ``high'' class. Boredom improves substantially; Confusion and Frustration remain near the floor}{figure.caption.5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Per-dimension configuration selected on Validation.}}{8}{table.caption.6}\protected@file@percent }
+\newlabel{tab:configs}{{3}{8}{Per-dimension configuration selected on Validation}{table.caption.6}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {9}Calibration: Optimising the Right Objective}{8}{section.9}\protected@file@percent }
+\newlabel{sec:calibration}{{9}{8}{Calibration: Optimising the Right Objective}{section.9}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Discrimination and chance-corrected agreement on DAiSEE Test. Confusion remains at chance under every configuration tested.}}{9}{figure.caption.7}\protected@file@percent }
+\newlabel{fig:discrim}{{3}{9}{Discrimination and chance-corrected agreement on DAiSEE Test. Confusion remains at chance under every configuration tested}{figure.caption.7}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Transfer of the DAiSEE-trained models to an independent dataset, applied unchanged.}}{9}{table.caption.9}\protected@file@percent }
+\newlabel{tab:crossdataset}{{4}{9}{Transfer of the DAiSEE-trained models to an independent dataset, applied unchanged}{table.caption.9}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {10}Cross-Dataset Validation}{9}{section.10}\protected@file@percent }
+\newlabel{sec:crossdataset}{{10}{9}{Cross-Dataset Validation}{section.10}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Expected calibration error before and after selecting the calibrator by ECE on Validation rather than by NLL.}}{10}{figure.caption.8}\protected@file@percent }
+\newlabel{fig:calib}{{4}{10}{Expected calibration error before and after selecting the calibrator by ECE on Validation rather than by NLL}{figure.caption.8}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Ablation study, per-dimension protocol, mean macro-F1 across all four dimensions on the held-out Test split.}}{10}{table.caption.11}\protected@file@percent }
+\newlabel{tab:ablation}{{5}{10}{Ablation study, per-dimension protocol, mean macro-F1 across all four dimensions on the held-out Test split}{table.caption.11}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {11}Ablation Study}{10}{section.11}\protected@file@percent }
+\newlabel{sec:ablation}{{11}{10}{Ablation Study}{section.11}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces In-domain versus transfer discrimination. Performance falls to chance on an independent dataset.}}{11}{figure.caption.10}\protected@file@percent }
+\newlabel{fig:crossdata}{{5}{11}{In-domain versus transfer discrimination. Performance falls to chance on an independent dataset}{figure.caption.10}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Inference latency by pipeline component (milliseconds).}}{11}{table.caption.12}\protected@file@percent }
+\newlabel{tab:latency}{{6}{11}{Inference latency by pipeline component (milliseconds)}{table.caption.12}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {12}Real-Time Performance and Efficiency}{11}{section.12}\protected@file@percent }
+\newlabel{sec:latency}{{12}{11}{Real-Time Performance and Efficiency}{section.12}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Per-component inference cost against a 30\,fps real-time budget. Every component, and the end-to-end pipeline, sits well inside it on CPU only.}}{12}{figure.caption.13}\protected@file@percent }
+\newlabel{fig:latency}{{6}{12}{Per-component inference cost against a 30\,fps real-time budget. Every component, and the end-to-end pipeline, sits well inside it on CPU only}{figure.caption.13}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {13}Determinism and Robustness}{12}{section.13}\protected@file@percent }
+\newlabel{sec:robustness}{{13}{12}{Determinism and Robustness}{section.13}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {13.1}Deterministic adaptation behavior}{12}{subsection.13.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {13.2}Robustness under interaction scenarios}{12}{subsection.13.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {13.3}Closed-loop augmented-reality safety validation}{12}{subsection.13.3}\protected@file@percent }
 \citation{brooke1996sus}
 \citation{hart1988tlx}
 \citation{jian2000trust}
+\@writefile{toc}{\contentsline {section}{\numberline {14}Discussion and Limitations}{13}{section.14}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {15}Future Work: Human-Subject Validation}{13}{section.15}\protected@file@percent }
+\newlabel{sec:future-work}{{15}{13}{Future Work: Human-Subject Validation}{section.15}{}}
 \citation{gupta2016daisee}
 \bibstyle{plainnat}
 \bibcite{abedi2021improving}{{1}{2021}{{Abedi \& Khan}}{{}}}
-\@writefile{toc}{\contentsline {section}{\numberline {12}Conclusion}{9}{section.12}\protected@file@percent }
 \bibcite{bakker2015peripheral}{{2}{2015}{{Bakker \& Eggen}}{{}}}
 \bibcite{baltru2018openface}{{3}{2018}{{Baltru\v {s}aitis et al.}}{{}}}
 \bibcite{booth2017active}{{4}{2017}{{Booth et al.}}{{}}}
 \bibcite{brooke1996sus}{{5}{1996}{{Brooke}}{{}}}
+\@writefile{toc}{\contentsline {section}{\numberline {16}Conclusion}{14}{section.16}\protected@file@percent }
 \bibcite{cao2020coral}{{6}{2020}{{Cao et al.}}{{}}}
 \bibcite{dmello2012dynamics}{{7}{2012}{{D'Mello \& Graesser}}{{}}}
 \bibcite{dewan2019engagement}{{8}{2019}{{Dewan et al.}}{{}}}
@@ -107,4 +134,4 @@
 \bibcite{vaswani2017attention}{{28}{2017}{{Vaswani et al.}}{{}}}
 \bibcite{wang2019designing}{{29}{2019}{{Wang et al.}}{{}}}
 \bibcite{zaletelj2017predicting}{{30}{2017}{{Zaletelj \& Ko\v {s}ir}}{{}}}
-\gdef \@abspage@last{12}
+\gdef \@abspage@last{16}

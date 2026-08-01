@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.5.15)  2 AUG 2026 02:08
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.5.15)  2 AUG 2026 02:31
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -429,7 +429,7 @@ Package hyperref Info: Link coloring OFF on input line 24.
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: End \AtBeginDocument code.
 
-Overfull \hbox (1.13101pt too wide) in paragraph at lines 28--58
+Overfull \hbox (1.13101pt too wide) in paragraph at lines 28--38
 []\OT1/ptm/m/n/10 Interfaces that adapt to a user's cog-ni-tive state (en-gage-
 ment, bore-dom, con-fu-sion, frus-tra-tion) promise
  []
@@ -440,26 +440,76 @@ ment, bore-dom, con-fu-sion, frus-tra-tion) promise
 pdftex.map}{/usr/local/texlive/2026basic/texmf-dist/fonts/enc/dvips/base/8r.enc
 }] [2] [3]
 LaTeX Font Info:    Trying to load font information for OT1+pcr on input line 2
-15.
+39.
  (/Users/adeshkanna/Library/texmf/tex/latex/psnfss/ot1pcr.fd
 File: ot1pcr.fd 2001/06/04 font definitions for OT1/pcr.
 )
-[4] [5] [6] [7] [8] [9] [10] [11] [12] (./manuscript.aux)
+[4] [5] [6]
+<figures/accuracy_trap.pdf, id=267, 312.54079pt x 204.9896pt>
+File: figures/accuracy_trap.pdf Graphic file (type pdf)
+<use figures/accuracy_trap.pdf>
+Package pdftex.def Info: figures/accuracy_trap.pdf  used on input line 414.
+(pdftex.def)             Requested size: 291.2458pt x 191.02618pt.
+<figures/minority_recall.pdf, id=271, 312.54079pt x 204.9896pt>
+File: figures/minority_recall.pdf Graphic file (type pdf)
+<use figures/minority_recall.pdf>
+Package pdftex.def Info: figures/minority_recall.pdf  used on input line 446.
+(pdftex.def)             Requested size: 291.2458pt x 191.02618pt.
+ [7 <./figures/accuracy_trap.pdf>]
+Overfull \hbox (6.99321pt too wide) in paragraph at lines 486--495
+\OT1/ptm/m/n/10.95 im-proves on ev-ery mea-sure -- ROC-AUC 0.722$\OMS/cmsy/m/n/
+10.95 !$\OT1/ptm/m/n/10.95 0.783, MCC 0.154$\OMS/cmsy/m/n/10.95 !$\OT1/ptm/m/n/
+10.95 0.218, bal-anced ac-cu-racy 0.549$\OMS/cmsy/m/n/10.95 !$\OT1/ptm/m/n/10.9
+5 0.654
+ []
+
+<figures/discrimination.pdf, id=321, 500.4365pt x 197.76259pt>
+File: figures/discrimination.pdf Graphic file (type pdf)
+<use figures/discrimination.pdf>
+Package pdftex.def Info: figures/discrimination.pdf  used on input line 507.
+(pdftex.def)             Requested size: 469.75502pt x 185.6464pt.
+
+Overfull \hbox (26.23041pt too wide) in paragraph at lines 516--527
+\OT1/ptm/m/n/10.95 Temperature scal-ing ini-tially made cal-i-bra-tion \OT1/ptm
+/m/it/10.95 worse \OT1/ptm/m/n/10.95 on three of four di-men-sions (En-gage-men
+t ECE 0.019$\OMS/cmsy/m/n/10.95 !$\OT1/ptm/m/n/10.95 0.053,
+ []
+
+[8 <./figures/minority_recall.pdf>]
+<figures/calibration.pdf, id=376, 312.53452pt x 204.9896pt>
+File: figures/calibration.pdf Graphic file (type pdf)
+<use figures/calibration.pdf>
+Package pdftex.def Info: figures/calibration.pdf  used on input line 545.
+(pdftex.def)             Requested size: 291.2458pt x 191.02618pt.
+ [9 <./figures/discrimination.pdf>]
+<figures/cross_dataset.pdf, id=430, 312.54079pt x 204.9896pt>
+File: figures/cross_dataset.pdf Graphic file (type pdf)
+<use figures/cross_dataset.pdf>
+Package pdftex.def Info: figures/cross_dataset.pdf  used on input line 595.
+(pdftex.def)             Requested size: 291.2458pt x 191.02618pt.
+ [10 <./figures/calibration.pdf>]
+<figures/latency.pdf, id=480, 326.96779pt x 205.60551pt>
+File: figures/latency.pdf Graphic file (type pdf)
+<use figures/latency.pdf>
+Package pdftex.def Info: figures/latency.pdf  used on input line 662.
+(pdftex.def)             Requested size: 291.2458pt x 183.15773pt.
+ [11 <./figures/cross_dataset.pdf>] [12 <./figures/latency.pdf>] [13] [14] [15]
+ [16] (./manuscript.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
 Package rerunfilecheck Info: File `manuscript.out' has not changed.
-(rerunfilecheck)             Checksum: 91F20867F26C6A1E6CB6E858FC288A6E;4121.
+(rerunfilecheck)             Checksum: 1811519679C16D6DA79C7DD0B2F582DC;5018.
  ) 
 Here is how much of TeX's memory you used:
- 12076 strings out of 469006
- 190237 string characters out of 5454813
- 622157 words of memory out of 5000000
- 40565 multiletter control sequences out of 15000+600000
- 648835 words of font info for 79 fonts, out of 8000000 for 9000
+ 12164 strings out of 469006
+ 192320 string characters out of 5454813
+ 624014 words of memory out of 5000000
+ 40632 multiletter control sequences out of 15000+600000
+ 650973 words of font info for 83 fonts, out of 8000000 for 9000
  319 hyphenation exceptions out of 8191
- 75i,9n,79p,444b,611s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,9n,79p,788b,593s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi1
 0.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/c
 mr10.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/c
@@ -469,10 +519,10 @@ onts/cm/cmsy8.pfb></Users/adeshkanna/Library/texmf/fonts/type1/urw/courier/ucrr
 8a.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/urw/times/utmb8a.pf
 b></usr/local/texlive/2026basic/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></u
 sr/local/texlive/2026basic/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on manuscript.pdf (12 pages, 153581 bytes).
+Output written on manuscript.pdf (16 pages, 236331 bytes).
 PDF statistics:
- 386 PDF objects out of 1000 (max. 8388607)
- 350 compressed objects within 4 object streams
- 77 named destinations out of 1000 (max. 500000)
- 177 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 711 PDF objects out of 1000 (max. 8388607)
+ 441 compressed objects within 5 object streams
+ 97 named destinations out of 1000 (max. 500000)
+ 239 words of extra memory for PDF output out of 10000 (max. 10000000)
 
