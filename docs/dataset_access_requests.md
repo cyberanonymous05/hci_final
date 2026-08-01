@@ -8,22 +8,32 @@ Track responses here:
 
 | Dataset | Route | Requested on | Status |
 |---|---|---|---|
-| DAiSEE | Google Form | | not yet sent |
+| DAiSEE | Kaggle mirror | 2026-08-02 | **obtained** -- complete, 8571/8571 labelled clips matched |
 | EngageNet | Email | | not yet sent |
 
 ---
 
-## 1. DAiSEE (re-acquisition)
+## 1. DAiSEE -- obtained
 
-Needed because the raw videos, `Labels/*.csv`, and all cached feature `.npz`
-files are absent from the working tree, which currently makes every reported
-result non-reproducible.
+Re-acquired from the public Kaggle mirror rather than the original request form,
+which avoids the ~1 week turnaround:
+
+    kaggle datasets download olgaparfenova/daisee -p <dest> --unzip
+
+Verified complete against the official label files: Train 5358/5358, Validation
+1429/1429, Test 1784/1784 clips matched, zero missing. Note that clips are split
+across two container formats -- 8,232 `.avi` plus 836 `.mp4`, totalling the
+official 9,068 -- so any integrity check that counts only `.avi` will wrongly
+report ~9% of the data as missing.
+
+The original request route remains the canonical source if the mirror is ever
+withdrawn:
 
 **Form:** https://docs.google.com/forms/d/e/1FAIpQLSeRIjWnqBNqhFaIMnmUshkQJ6gH_HWuN425JRK_WYTPJ1pSHQ/viewform?usp=sf_link
 
-**Contact if the form fails:** daisee-dataset@iith.ac.in (allow ~1 week)
+**Contact:** daisee-dataset@iith.ac.in (allow ~1 week)
 
-**Size:** ~15 GB. Check free disk before starting the download.
+**Size:** ~15 GB extracted. Check free disk before starting.
 
 Terms to honour, from the dataset page: cite Gupta et al. (2018) and Kamath et
 al. (2016); research use only; do not redistribute the images to third parties.

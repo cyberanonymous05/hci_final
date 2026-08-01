@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.5.15)  2 AUG 2026 01:43
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.5.15)  2 AUG 2026 02:08
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -444,7 +444,7 @@ LaTeX Font Info:    Trying to load font information for OT1+pcr on input line 2
  (/Users/adeshkanna/Library/texmf/tex/latex/psnfss/ot1pcr.fd
 File: ot1pcr.fd 2001/06/04 font definitions for OT1/pcr.
 )
-[4] [5] [6] [7] [8] [9] [10] [11] (./manuscript.aux)
+[4] [5] [6] [7] [8] [9] [10] [11] [12] (./manuscript.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
@@ -453,13 +453,13 @@ Package rerunfilecheck Info: File `manuscript.out' has not changed.
 (rerunfilecheck)             Checksum: 91F20867F26C6A1E6CB6E858FC288A6E;4121.
  ) 
 Here is how much of TeX's memory you used:
- 12073 strings out of 469006
- 190210 string characters out of 5454813
+ 12076 strings out of 469006
+ 190237 string characters out of 5454813
  622157 words of memory out of 5000000
  40565 multiletter control sequences out of 15000+600000
  648835 words of font info for 79 fonts, out of 8000000 for 9000
  319 hyphenation exceptions out of 8191
- 75i,9n,79p,444b,593s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,9n,79p,444b,611s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi1
 0.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/c
 mr10.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/c
@@ -469,10 +469,10 @@ onts/cm/cmsy8.pfb></Users/adeshkanna/Library/texmf/fonts/type1/urw/courier/ucrr
 8a.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/urw/times/utmb8a.pf
 b></usr/local/texlive/2026basic/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></u
 sr/local/texlive/2026basic/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on manuscript.pdf (11 pages, 152381 bytes).
+Output written on manuscript.pdf (12 pages, 153581 bytes).
 PDF statistics:
- 378 PDF objects out of 1000 (max. 8388607)
- 343 compressed objects within 4 object streams
- 74 named destinations out of 1000 (max. 500000)
+ 386 PDF objects out of 1000 (max. 8388607)
+ 350 compressed objects within 4 object streams
+ 77 named destinations out of 1000 (max. 500000)
  177 words of extra memory for PDF output out of 10000 (max. 10000000)
 
