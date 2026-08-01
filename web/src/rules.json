@@ -1,0 +1,6 @@
+{
+  "frustration": { "layout": "simplified", "palette": "calm", "pace": "slow", "summarize": true },
+  "boredom":     { "layout": "dense",      "palette": "vivid", "pace": "fast", "summarize": false },
+  "focus":       { "layout": "minimal",    "palette": "neutral", "pace": "normal", "summarize": false },
+  "unknown":     { "layout": "minimal",    "palette": "neutral", "pace": "normal", "summarize": false }
+}

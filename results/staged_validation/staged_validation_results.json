@@ -1,0 +1,118 @@
+{
+  "generated_utc": "2026-07-22T22:37:17Z",
+  "train_n": 5358,
+  "val_n": 1429,
+  "test_n": 1784,
+  "results": [
+    {
+      "model": "RandomForest[mean_pooled]",
+      "accuracy": 0.7477578475336323,
+      "macro_f1": 0.26408896518567554,
+      "balanced_accuracy": 0.2660504379394815,
+      "mcc": 0.0742489227622815,
+      "cohen_kappa": 0.07120743034055732,
+      "ece": 0.16860986547085205,
+      "brier": 0.40946570908071744,
+      "fit_seconds": 0.85,
+      "roc_auc_ovr_macro": 0.601969056313735,
+      "pr_auc_ovr_macro": 0.28973538760492296
+    },
+    {
+      "model": "SVM-RBF[mean_pooled]",
+      "accuracy": 0.5207399103139013,
+      "macro_f1": 0.2599982379628033,
+      "balanced_accuracy": 0.26944249853628544,
+      "mcc": 0.14516251024587182,
+      "cohen_kappa": 0.12199569666681642,
+      "ece": 0.024342975754723266,
+      "brier": 0.30585760437051196,
+      "fit_seconds": 6.93,
+      "roc_auc_ovr_macro": 0.5954065702019545,
+      "pr_auc_ovr_macro": 0.31026915468709027
+    },
+    {
+      "model": "XGBoost[mean_pooled]",
+      "accuracy": 0.7359865470852018,
+      "macro_f1": 0.28027931763534436,
+      "balanced_accuracy": 0.282034237703329,
+      "mcc": 0.12582746028681266,
+      "cohen_kappa": 0.1252143332323482,
+      "ece": 0.02201034325788909,
+      "brier": 0.3635767609578401,
+      "fit_seconds": 87.92,
+      "roc_auc_ovr_macro": 0.5701338595213157,
+      "pr_auc_ovr_macro": 0.29440056648990837
+    },
+    {
+      "model": "LightGBM[mean_pooled]",
+      "accuracy": 0.742152466367713,
+      "macro_f1": 0.2886423116615067,
+      "balanced_accuracy": 0.29070931656768234,
+      "mcc": 0.15691146561229113,
+      "cohen_kappa": 0.15641620802588818,
+      "ece": 0.05754060977314043,
+      "brier": 0.35770281480021654,
+      "fit_seconds": 73.68,
+      "roc_auc_ovr_macro": 0.5507948434587197,
+      "pr_auc_ovr_macro": 0.30045298807884374
+    },
+    {
+      "model": "RandomForest[summary_stats]",
+      "accuracy": 0.7415919282511211,
+      "macro_f1": 0.26898406469194724,
+      "balanced_accuracy": 0.2702706721533934,
+      "mcc": 0.08736128739527985,
+      "cohen_kappa": 0.08539476786341826,
+      "ece": 0.15638873318385652,
+      "brier": 0.40299220852017936,
+      "fit_seconds": 1.31,
+      "roc_auc_ovr_macro": 0.6301903099900821,
+      "pr_auc_ovr_macro": 0.2946778288271289
+    },
+    {
+      "model": "SVM-RBF[summary_stats]",
+      "accuracy": 0.5751121076233184,
+      "macro_f1": 0.2793649649937189,
+      "balanced_accuracy": 0.29783911182387646,
+      "mcc": 0.18354347185446523,
+      "cohen_kappa": 0.15957890445302514,
+      "ece": 0.015438757442291638,
+      "brier": 0.30599623880449683,
+      "fit_seconds": 17.65,
+      "roc_auc_ovr_macro": 0.6244414422032718,
+      "pr_auc_ovr_macro": 0.3076220506696908
+    },
+    {
+      "model": "XGBoost[summary_stats]",
+      "accuracy": 0.7634529147982063,
+      "macro_f1": 0.2862578289725567,
+      "balanced_accuracy": 0.28567620675678057,
+      "mcc": 0.15659174199154008,
+      "cohen_kappa": 0.1522573874346611,
+      "ece": 0.02648108786665273,
+      "brier": 0.34971534964835277,
+      "fit_seconds": 100.68,
+      "roc_auc_ovr_macro": 0.5685249810979494,
+      "pr_auc_ovr_macro": 0.29093732436779535
+    },
+    {
+      "model": "LightGBM[summary_stats]",
+      "accuracy": 0.7780269058295964,
+      "macro_f1": 0.2760211955571436,
+      "balanced_accuracy": 0.27609187476869396,
+      "mcc": 0.1334227026287314,
+      "cohen_kappa": 0.12057182549463363,
+      "ece": 0.07016693851407188,
+      "brier": 0.3443360289526839,
+      "fit_seconds": 129.76,
+      "roc_auc_ovr_macro": 0.5496984704413137,
+      "pr_auc_ovr_macro": 0.28956770770769574
+    }
+  ],
+  "decision": {
+    "best_model": "LightGBM[mean_pooled]",
+    "best_macro_f1": 0.2886423116615067,
+    "threshold": 0.6,
+    "recommendation": "DO NOT proceed to full architecture yet on this feature set -- best classical baseline macro-F1 (0.289) is below the 0.60 gate. Bottleneck is feature/data richness, not model capacity: the neural EAGER model (macro-F1 0.260, same feature scope) and the strongest classical baseline are in the same range, meaning more architecture will not fix this. Extend to full 468-point Face Mesh geometry + derived dynamics (blink/EAR/MAR/head pose) before adding graph/transformer complexity."
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "face": {
+    "clean_attr": 1.1957491551584098e-05,
+    "noised_attr": 0.0
+  },
+  "gaze": {
+    "clean_attr": 5.930807560616813e-07,
+    "noised_attr": 0.0
+  },
+  "blink": {
+    "clean_attr": 1.0480920309419162e-06,
+    "noised_attr": 0.0
+  },
+  "headpose": {
+    "clean_attr": 1.2652601526497165e-06,
+    "noised_attr": 0.0
+  },
+  "typing": {
+    "clean_attr": 0.2709004282951355,
+    "noised_attr": 0.0
+  },
+  "mouse": {
+    "clean_attr": 0.31652238965034485,
+    "noised_attr": 0.0
+  },
+  "scroll": {
+    "clean_attr": 0.41256237030029297,
+    "noised_attr": 0.0
+  }
+}

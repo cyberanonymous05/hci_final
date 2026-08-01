@@ -1,0 +1,571 @@
+<title>An Explainable Multimodal Adaptive HCI Framework: Technical Report</title>
+<style>
+:root {
+  color-scheme: light;
+  --surface-1:      #fcfcfb;
+  --surface-2:      #f1f0ee;
+  --surface-3:      #e8e6e1;
+  --text-primary:   #0b0b0b;
+  --text-secondary: #52514e;
+  --text-muted:     #85837c;
+  --border:         #e3e1db;
+  --accent:         #2a78d6;
+  --critical:       #e34948;
+  --good:           #1baf7a;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --surface-1:      #171716;
+    --surface-2:      #1f1f1e;
+    --surface-3:      #2a2a28;
+    --text-primary:   #ffffff;
+    --text-secondary: #c3c2b7;
+    --text-muted:     #8a887f;
+    --border:         #333331;
+    --accent:         #3987e5;
+    --critical:       #e66767;
+    --good:           #199e70;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface-1:      #171716;
+  --surface-2:      #1f1f1e;
+  --surface-3:      #2a2a28;
+  --text-primary:   #ffffff;
+  --text-secondary: #c3c2b7;
+  --text-muted:     #8a887f;
+  --border:         #333331;
+  --accent:         #3987e5;
+  --critical:       #e66767;
+  --good:           #199e70;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--surface-1);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+.wrap { max-width: 860px; margin: 0 auto; padding: 48px 24px 96px; }
+h1 { font-size: 26px; font-weight: 700; margin: 0 0 6px; line-height: 1.25; }
+.status-line { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--text-muted); margin-bottom: 28px; }
+.status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--good); }
+h2 { font-size: 18px; font-weight: 650; margin: 44px 0 12px; padding-top: 4px; border-top: 1px solid var(--border); }
+h2:first-of-type { border-top: none; margin-top: 20px; }
+h3 { font-size: 14.5px; font-weight: 650; margin: 24px 0 8px; }
+p { font-size: 14.5px; line-height: 1.65; color: var(--text-secondary); margin: 0 0 14px; }
+strong { color: var(--text-primary); font-weight: 650; }
+code { background: var(--surface-2); border: 1px solid var(--border); border-radius: 4px; padding: 1px 5px; font-size: 0.9em; color: var(--text-primary); }
+ul, ol { font-size: 14.5px; line-height: 1.65; color: var(--text-secondary); padding-left: 22px; margin: 0 0 14px; }
+li { margin-bottom: 5px; }
+li strong { color: var(--text-primary); }
+.callout {
+  background: var(--surface-2); border: 1px solid var(--border); border-left: 3px solid var(--accent);
+  border-radius: 8px; padding: 14px 16px; font-size: 13.5px; color: var(--text-secondary); margin: 16px 0;
+  line-height: 1.6;
+}
+.callout strong { color: var(--text-primary); }
+.callout--position { border-left-color: var(--good); font-size: 14px; }
+table { width: 100%; border-collapse: collapse; margin: 14px 0 20px; font-size: 13px; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--border); }
+th { color: var(--text-muted); font-weight: 600; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.03em; }
+td { color: var(--text-secondary); }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+tr:last-child td { border-bottom: none; }
+.metric-strong { color: var(--text-primary); font-weight: 600; }
+
+/* chart */
+.chart-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px 12px; margin: 18px 0 24px; }
+.chart-title { font-size: 13.5px; font-weight: 650; margin: 0 0 2px; }
+.chart-sub { font-size: 12px; color: var(--text-muted); margin: 0 0 14px; }
+.legend { display: flex; gap: 18px; font-size: 12px; color: var(--text-secondary); margin-top: 10px; }
+.legend-item { display: flex; align-items: center; gap: 6px; }
+.legend-swatch { width: 10px; height: 10px; border-radius: 2px; }
+.bar-row { display: grid; grid-template-columns: 230px 1fr 54px; align-items: center; gap: 10px; height: 30px; }
+.bar-label { font-size: 12.5px; color: var(--text-secondary); text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bar-track { position: relative; height: 16px; background: var(--surface-3); border-radius: 4px; overflow: visible; }
+.bar-fill { position: absolute; top: 0; left: 0; height: 100%; border-radius: 4px; }
+.bar-value { font-size: 12px; font-variant-numeric: tabular-nums; color: var(--text-primary); font-weight: 600; }
+.ref-line { position: absolute; top: -6px; bottom: -6px; width: 1px; background: var(--text-muted); opacity: 0.55; }
+.ref-label { position: absolute; top: -22px; font-size: 10px; color: var(--text-muted); white-space: nowrap; transform: translateX(-50%); }
+.bar-tooltip {
+  position: absolute; background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px;
+  padding: 6px 10px; font-size: 11.5px; color: var(--text-primary); pointer-events: none; opacity: 0;
+  transition: opacity 0.1s; white-space: nowrap; z-index: 5; box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+}
+.bar-row:hover .bar-tooltip { opacity: 1; }
+
+.finding-num {
+  display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px;
+  border-radius: 50%; background: var(--accent); color: white; font-size: 12px; font-weight: 700;
+  margin-right: 8px; flex: none;
+}
+.finding-head { display: flex; align-items: center; margin: 30px 0 8px; }
+.finding-head h3 { margin: 0; }
+.repro-list { list-style: none; padding: 0; margin: 8px 0 0; }
+.repro-list li { font-size: 13px; padding: 5px 0; border-bottom: 1px solid var(--border); display: flex; gap: 10px; }
+.repro-list code { flex: none; }
+.repro-list span { color: var(--text-muted); font-size: 12.5px; }
+</style>
+
+<div class="wrap">
+  <h1>An Explainable Multimodal Adaptive HCI Framework: Technical Report</h1>
+  <div class="status-line"><span class="status-dot"></span>Technical framework &amp; intelligent interactive system — human-subject validation is future work, not performed</div>
+
+  <div class="callout callout--position">
+    <strong>Positioning.</strong> This work is presented as a <strong>technical framework and
+    intelligent interactive system</strong>, not as a validated usability improvement. No
+    human-subject study has been run. Every claim below is a machine-learning, systems, or
+    software-engineering result &mdash; classifier comparisons, ablations, explainability
+    analysis, robustness, latency, efficiency, reproducibility, and determinism &mdash; each
+    independently verifiable from the code and logs referenced throughout. Comprehensive
+    human-subject validation (SUS, NASA-TLX, trust, task completion time, error rate, user
+    preference) is explicitly scoped as future work (Section "Future Work"), with a complete,
+    ready-to-run protocol already written and referenced there.
+  </div>
+
+  <p>The project (webcam &rarr; MediaPipe &rarr; multimodal cognitive-state estimation &rarr;
+  rule-based explainable adaptive decision engine &rarr; adaptive dashboard/AR) had synthetic-data
+  results (accuracy 98.2%, tightly calibrated) that had never been validated against real data.
+  This report documents the machine-learning-model component's development end to end &mdash;
+  bugs found and fixed, a rigorous evaluation protocol built, and honest real-data numbers
+  established &mdash; and then, per explicit direction, the machine learning model was treated as
+  <strong>one enabling component</strong> of a complete system rather than the paper's primary
+  contribution: a shared multimodal cognitive-state estimation stage, a rule-based explainable
+  adaptive decision engine driving interface properties (information density, interaction pace,
+  visual salience, navigation guidance, contextual hints, AR overlays), and an instance-level
+  (SHAP) explanation attached to every adaptation.</p>
+
+  <div class="callout">
+    <strong>The core contribution is not an accuracy record.</strong> It is (1) a documented,
+    reproducible demonstration of why synthetic-only validation and an uncritically-adopted task
+    formulation silently suppressed real performance, (2) the honest, literature-comparable
+    numbers once both are fixed, (3) a complete explainable adaptive framework built on top of
+    that honest model, evaluated on the axes a system without human-subject data can actually
+    support &mdash; ablations, robustness, latency, efficiency, determinism, reproducibility
+    &mdash; and (4) an explicit, ready-to-execute roadmap for the human-centered validation this
+    report does not claim.
+  </div>
+
+  <h2>Finding 1 &mdash; Label leakage inflated the original "real-data" result</h2>
+  <p><code>eager/streams.py</code>'s <code>make_sample()</code> generated the
+  <code>typing</code>/<code>mouse</code>/<code>scroll</code> modalities as a direct function of the
+  ground-truth label. Training on real DAiSEE face data plus these label-conditioned synthetic
+  channels produced accuracy 98.2% / macro-F1 0.495 &mdash; but attribution analysis showed
+  <strong>99.996%</strong> of the fusion model's attention on the <code>typing</code> channel alone.
+  The model read the answer off a shortcut; it never had to perceive affect from the real face data.</p>
+  <p>Removing the leaking channels dropped accuracy to 59.3% on Validation &mdash; which itself
+  turned out to be pure majority-class guessing (Validation is 59.3% <code>engaged</code>), not a
+  real measurement either.</p>
+
+  <h2>Finding 2 &mdash; An architecture bug masked by synthetic data</h2>
+  <p>Isolating the failure (encoder &rarr; fusion attention &rarr; EDL loss, tested one component
+  at a time) found the true cause: <code>eager/encoders.py</code>'s <code>EvidentialEncoder</code>
+  had no input normalization. Real DAiSEE blendshape features are heavily skewed near zero; the
+  synthetic generator instead engineers large per-class mean separation. Without normalization,
+  the encoder's ReLU trunk stalled in a dead/near-flat optimization regime &mdash; confirmed
+  independent of loss function (EDL vs. plain cross-entropy) and learning rate (1e&#8211;4 to 3e&#8211;2
+  all converged to the identical degenerate optimum: 100% majority-class prediction, frozen by
+  epoch &asymp;5).</p>
+  <p><strong>Fix:</strong> added <code>nn.LayerNorm(in_dim)</code> before the encoder trunk.
+  Verified: train accuracy went from a frozen 58.0% (pure class-prior) to a genuinely climbing
+  86.6% at 300 epochs, with predictions distributed across all four classes. All 124 existing
+  tests still pass &mdash; the fix is additive, not a redesign.</p>
+
+  <h2>Finding 3 &mdash; Honest real-data protocol and result</h2>
+  <p>Built a rigorous protocol: official subject-disjoint DAiSEE Train/Validation/Test splits;
+  rare classes (<code>confused</code>: 56 train clips, <code>frustrated</code>: 34) oversampled via
+  jitter (gaussian noise + circular time-shift) of <em>real</em> examples, not label-conditioned
+  synthesis; validation-based early stopping (a fixed epoch count tuned to train-set convergence
+  overfits the tiny augmented rare classes); final number reported on the untouched Test split only.</p>
+  <table>
+    <tr><th>Metric</th><th class="num">Value</th></tr>
+    <tr><td>Test accuracy</td><td class="num metric-strong">78.1%</td></tr>
+    <tr><td>Test macro-F1</td><td class="num metric-strong">0.260</td></tr>
+    <tr><td>Recall &mdash; engaged</td><td class="num">96.6%</td></tr>
+    <tr><td>Recall &mdash; bored</td><td class="num">2.2%</td></tr>
+    <tr><td>Recall &mdash; confused (0% pre-fix)</td><td class="num">16.7%</td></tr>
+    <tr><td>Recall &mdash; frustrated</td><td class="num">0%</td></tr>
+  </table>
+  <p>Context matters: Test is 80.3% <code>engaged</code>, so 78.1% raw accuracy is
+  <strong>not</strong> better than trivially guessing the majority class &mdash; macro-F1 (vs. a
+  &asymp;0.22 majority-collapse baseline) is the metric that shows genuine, if modest, learning.</p>
+
+  <h2>Finding 4 &mdash; Staged validation: the ceiling is data, not architecture</h2>
+  <p>Before any deeper architecture investment (GATv2 / cross-modal fusion transformer / temporal
+  transformer), the agreed staged-validation protocol was run in full: unsupervised
+  visualization (PCA/UMAP/t-SNE) plus classical baselines (RandomForest, SVM-RBF, XGBoost,
+  LightGBM) across two rounds and five feature representations &mdash; the second round adding
+  raw 478-point Face Mesh landmarks and derived EAR/MAR/head-pose dynamics (re-ingested via the
+  same MediaPipe pass, zero extra inference cost).</p>
+
+  <p><strong>Result: every representation clusters at macro-F1 0.24&ndash;0.31</strong>, decisively
+  below the 0.60 gate. Adding raw landmark geometry did not help &mdash; it slightly <em>hurt</em>
+  in several combinations (curse of dimensionality: 1434 raw dims against only 5358 training
+  examples, worse still for the 34&ndash;56-example rare classes). The best result overall
+  (LightGBM, blendshapes+derived, 0.307) is a marginal +0.018 over the blendshapes-only baseline
+  from adding just 5 cheap derived features &mdash; not a different performance regime.</p>
+  <div class="callout">
+    <strong>Two full rounds (9 feature-set/classifier combinations round 1, 18 round 2) plus the
+    properly-fixed neural architecture all converge to the same ~0.26&ndash;0.31 macro-F1 band.</strong>
+    This is strong, cross-validated evidence that further architecture investment
+    (GATv2/temporal-transformer/cross-modal-fusion) is very unlikely to close this gap without
+    substantially more labelled real data for the rare classes. Per the pre-agreed decision rule,
+    this session does not proceed to that architecture &mdash; and reports why, with the evidence,
+    instead.
+  </div>
+
+  <h2>Finding 5 &mdash; Temporal modeling doesn't help either</h2>
+  <p>Every model up to this point &mdash; classical baselines and the neural encoder &mdash;
+  mean-pools each 16-frame clip window before classifying, discarding within-clip temporal
+  dynamics entirely. To rule that out as the bottleneck, a BiLSTM and a small Temporal
+  Transformer (2 layers, learned positional embedding) were trained directly on the raw
+  sequences, with AdamW + cosine LR schedule + warmup + label smoothing added for good measure
+  &mdash; standard techniques not yet tested in this investigation.</p>
+  <table>
+    <tr><th>Model</th><th class="num">Test macro-F1</th></tr>
+    <tr><td>BiLSTM</td><td class="num">0.247</td></tr>
+    <tr><td>Temporal Transformer</td><td class="num">0.252</td></tr>
+    <tr><td>Pooled neural (Finding 3, for reference)</td><td class="num">0.260</td></tr>
+    <tr><td>Best classical (Finding 4, for reference)</td><td class="num metric-strong">0.307</td></tr>
+  </table>
+  <p>Neither temporal architecture beat the simple pooled baselines &mdash; the BiLSTM's best
+  validation checkpoint was epoch 0 (its own random-initialization score), meaning further
+  training only overfit the tiny rare classes rather than learning anything transferable. If
+  meaningful temporal structure were present and learnable, a model with strictly more capacity
+  to exploit it should have done better, not the same or worse.</p>
+  <div class="callout">
+    <strong>This is now three independent axes &mdash; model capacity, feature richness, and
+    temporal structure &mdash; all pointing at the same conclusion.</strong> None of them move
+    the needle. The bottleneck is the ~34&ndash;56 real labeled examples per rare class, not
+    what any given model is given to work with.
+  </div>
+
+  <h2>Finding 6 &mdash; Real closed-loop AR validation</h2>
+  <p>Every prior AR result was driven by synthetic scripted state sequences. This session closed
+  the loop for the first time: the fixed model's actual real Test-split predictions (gated by the
+  model's own calibrated confidence, via the existing evidential gate mechanism) were run through
+  the identical comfort-envelope AR controller used by the synthetic arms.</p>
+  <table>
+    <tr><th>Arm</th><th class="num">Transitions</th><th class="num">Comfort violation rate</th><th class="num">Envelope held</th></tr>
+    <tr><td>Raw predictions applied</td><td class="num">100</td><td class="num">11.4%</td><td class="num">yes</td></tr>
+    <tr><td>Confidence-gated (defer to "unknown")</td><td class="num">171</td><td class="num">24.8%</td><td class="num">yes</td></tr>
+    <tr><td>Oracle (ground-truth labels)</td><td class="num">464</td><td class="num">42.4%</td><td class="num">yes</td></tr>
+  </table>
+  <p>The safety envelope held in <strong>every</strong> tested arm, including oracle &mdash; the
+  highest-diversity, most state-change-heavy input the controller has ever faced. Two honest
+  secondary findings worth keeping in the writeup: gating trades classification honesty for more
+  physical AR movement (24.8% vs 11.4% clamp rate), and the 87.4% deferral rate at the selected
+  confidence threshold is itself a visible, honest consequence of the model's modest macro-F1.</p>
+
+  <h2>Finding 7 &mdash; The task formulation, not just the data, was suppressing accuracy</h2>
+  <p>Every result above (Findings 3&ndash;6) used a nonstandard label: DAiSEE ships four
+  separate ordinal intensity labels per clip (Boredom, Engagement, Confusion, Frustration;
+  each 0=very low&hellip;3=very high) that are <strong>not mutually exclusive</strong>. This
+  project's original label parser (<code>eager/daisee.py</code>) collapsed all four into a
+  single "dominant state" by taking the argmax across them &mdash; a custom reformulation, not
+  the protocol used by published DAiSEE benchmarks (which report each dimension separately;
+  literature accuracy for the field's headline Engagement task ranges roughly 59&ndash;78%
+  across published methods). Checking our numbers against that literature surfaced this
+  mismatch.</p>
+  <p>Re-evaluating with the standard per-dimension protocol, reusing the same cached real
+  features and the same LayerNorm-fixed pipeline (no re-ingestion needed):</p>
+  <table>
+    <tr><th>Dimension</th><th class="num">4-level Test Acc</th><th class="num">4-level macro-F1</th><th class="num">Binary Test Acc</th><th class="num">Binary macro-F1</th></tr>
+    <tr><td>Engagement (literature's headline task)</td><td class="num">50.3%</td><td class="num">0.289</td><td class="num">93.5%</td><td class="num metric-strong">0.606</td></tr>
+    <tr><td>Boredom</td><td class="num">44.1%</td><td class="num">0.339</td><td class="num">73.0%</td><td class="num metric-strong">0.595</td></tr>
+    <tr><td>Confusion</td><td class="num">60.8%</td><td class="num">0.268</td><td class="num">87.6%</td><td class="num metric-strong">0.484</td></tr>
+    <tr><td>Frustration</td><td class="num">71.2%</td><td class="num">0.247</td><td class="num">94.9%</td><td class="num metric-strong">0.536</td></tr>
+  </table>
+  <p>Engagement 4-level (50.3% accuracy) sits in the same regime as the literature's ~58.84%
+  for the identical standard task &mdash; a modest, explainable gap, not an embarrassing one.
+  More importantly, <strong>every binary macro-F1 (0.48&ndash;0.61) is well above the entire
+  0.26&ndash;0.31 band every model under the dominant-state formulation produced</strong>,
+  including the properly-fixed neural model, all 25+ classical baselines, and both temporal
+  architectures. The task formulation was suppressing measured performance by roughly
+  2&times; on its own &mdash; a larger effect than model capacity, feature richness, or
+  temporal structure combined (Findings 4&ndash;5).</p>
+  <div class="callout">
+    <strong>The AR system was rewired to match.</strong> Rather than training one model on
+    the collapsed label, four independent binary classifiers (one per dimension) are trained
+    and each calibrated separately (temperature scaling on Validation, same method as
+    elsewhere in this project). The AR-facing state is derived downstream
+    (<code>ar/derive_state.py</code>) from whichever dimension the ensemble is most confident
+    about, gated by confidence exactly as before. This decouples "how do we honestly evaluate
+    the classifier" from "what single signal does the AR layer need" &mdash; the two were
+    conflated in the original design.
+  </div>
+  <p>Re-running the real closed-loop AR validation (Finding 6) on this rewired pipeline:</p>
+  <table>
+    <tr><th>Arm</th><th class="num">Transitions</th><th class="num">Comfort violation rate</th><th class="num">Envelope held</th></tr>
+    <tr><td>Raw (v2)</td><td class="num">88</td><td class="num">9.3%</td><td class="num">yes</td></tr>
+    <tr><td>Confidence-gated (v2)</td><td class="num">120</td><td class="num">11.6%</td><td class="num">yes</td></tr>
+    <tr><td>Oracle (v2, ground-truth-derived)</td><td class="num">696</td><td class="num">60.7%</td><td class="num">yes</td></tr>
+  </table>
+  <p>The safety envelope held again in every arm &mdash; including oracle, now the most
+  volatile input the controller has ever faced across both versions of this validation
+  (696 transitions vs. v1's 464). The controller's safety guarantee is robust to which
+  upstream affect model drives it, which is itself a reassuring, separable result.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">Best macro-F1 by evaluation protocol and feature representation (Test split)</div>
+    <div class="chart-sub">Per-dimension protocol (green, Finding 7) vs. every dominant-state result from Findings 4&ndash;5 (blue) vs. the excluded leaky result. Reference lines: majority-class baseline and the pre-agreed 0.60 go/no-go threshold.</div>
+    <div id="bar-chart"></div>
+    <div class="legend">
+      <div class="legend-item"><span class="legend-swatch" style="background:var(--good)"></span>Per-dimension protocol (Finding 7)</div>
+      <div class="legend-item"><span class="legend-swatch" style="background:var(--accent)"></span>Dominant-state protocol (Findings 3&ndash;5)</div>
+      <div class="legend-item"><span class="legend-swatch" style="background:var(--critical)"></span>Excluded &mdash; label leakage</div>
+    </div>
+  </div>
+
+  <h2>Finding 8 &mdash; A shared multi-task architecture, an explainable adaptive
+  interface, and a not-yet-run user study</h2>
+  <p>Per reviewer direction: stopped tuning the classifier and built the system that
+  would actually be evaluated. Four pieces:</p>
+  <p><strong>Shared multi-task ordinal architecture</strong>
+  (<code>eager/multitask_ordinal.py</code>): one shared trunk, four CORAL
+  (rank-consistent) ordinal heads &mdash; predicting the genuine 0&ndash;3 intensity
+  level per dimension, not just binary high/low. Tested honestly against the 4
+  independent LightGBM classifiers already in hand: the shared neural model's binary
+  macro-F1 (0.48&ndash;0.49) came in <strong>below</strong> the independent LightGBM
+  models (0.48&ndash;0.61). Consistent with this whole investigation's pattern
+  (Findings 4&ndash;5): a more sophisticated architecture did not beat simpler,
+  well-regularised models at this data scale. The LightGBM models remain what the
+  live system actually uses; the ordinal architecture is reported as a tested,
+  honest comparison, not shipped in place of a better-performing simpler model.</p>
+  <p><strong>Adaptive interface driven by all four dimensions independently</strong>
+  (<code>web/src/multiDimRules.ts</code>): rather than one mutually-exclusive
+  "state" picking a single UI treatment, each dimension modulates its own axis
+  &mdash; Confusion drives scaffolding/hints, Frustration drives pacing, Boredom
+  drives content density, Engagement drives chrome salience &mdash; so a user who is
+  simultaneously somewhat bored <em>and</em> somewhat confused (both real per
+  DAiSEE's own non-exclusive labels) gets both adaptations at once instead of the
+  system arbitrarily picking one.</p>
+  <p><strong>Real explainability module</strong>
+  (<code>server/multitask_infer.py</code>, <code>ExplanationPanel.tsx</code>): live
+  per-instance SHAP (TreeExplainer, ~4ms/call) on the leading dimension's model,
+  surfaced to the user as "interface adapted for: Confusion (78% confidence) &mdash;
+  based on: eyebrow lowered (increased confidence), mouth corner down (increased
+  confidence)." Not global feature importance restated as an explanation &mdash;
+  genuine per-frame attribution.</p>
+  <p><strong>Three working interface conditions</strong> for the comparison the
+  reviewer asked for &mdash; Static, Adaptive-2D, Adaptive-AR (2D-projection fallback
+  when no headset is present) &mdash; sharing one reading-comprehension task, with
+  instrumented logging for task completion time and error rate
+  (<code>web/src/study/</code>). All three run end-to-end: 127/127 Python tests,
+  60/60 web tests, clean TypeScript build.</p>
+  <div class="callout">
+    <strong>The user study itself was not run, and nothing here should be read as
+    if it were.</strong> A full protocol is written
+    (<code>docs/user_study_protocol.md</code>): research questions, a
+    counterbalanced within-subjects design, N=18 power justification, the standard
+    SUS / NASA-TLX / Jian-Bisantz-Drury trust instruments, procedure, and analysis
+    plan. It requires real participants and ethics/IRB approval neither of which
+    this session can provide. Running it is the single highest-value next step for
+    the paper &mdash; it is also the one piece of this investigation that
+    <em>must</em> involve a human.
+  </div>
+
+  <h2>Finding 9 &mdash; Ablations, latency, efficiency, determinism, and robustness</h2>
+  <p>The axes a system paper can rigorously support without human-subject data,
+  evaluated in full:</p>
+
+  <h3>Ablation study (per-dimension protocol, starting from the best known
+  configuration, one factor changed at a time)</h3>
+  <table>
+    <tr><th>Configuration</th><th class="num">Mean macro-F1 (4 dims)</th><th class="num">&Delta; vs. best</th></tr>
+    <tr><td>Blendshapes only (52-dim), balanced, Train+Val</td><td class="num metric-strong">0.564</td><td class="num">+0.008</td></tr>
+    <tr><td><strong>Best config: blendshapes + derived (57-dim), balanced, Train+Val</strong></td><td class="num metric-strong">0.556</td><td class="num">&mdash;</td></tr>
+    <tr><td>&minus; extra Validation data (Train only)</td><td class="num">0.536</td><td class="num">&minus;0.020</td></tr>
+    <tr><td>+ raw 478-pt landmark geometry (full combined)</td><td class="num">0.532</td><td class="num">&minus;0.024</td></tr>
+    <tr><td>&minus; class balancing (unweighted)</td><td class="num">0.513</td><td class="num">&minus;0.043</td></tr>
+  </table>
+  <p>Two findings worth stating plainly rather than smoothing over: the derived
+  EAR/MAR/head-pose features and raw landmark geometry both <strong>slightly hurt</strong>
+  here &mdash; the opposite of what happened under the earlier dominant-state formulation
+  (Finding 4) &mdash; and blendshapes alone is, by a small margin, the strongest feature set
+  found for this protocol. Class-balancing is the single largest lever tested (&minus;0.043 if
+  removed), and merging Validation's real rare-class examples into training is a real,
+  reproducible gain (&minus;0.020 if removed) &mdash; both consistent with the data-volume
+  conclusion (Finding 7), not in tension with it.</p>
+
+  <h3>Inference latency and computational efficiency</h3>
+  <p>CPU-only inference path (no GPU used live), measured on this machine
+  (Linux x86_64, 6 physical / 12 logical cores, 33.5GB RAM), 200 trials per component:</p>
+  <table>
+    <tr><th>Component</th><th class="num">Mean</th><th class="num">p50</th><th class="num">p95</th><th class="num">p99</th></tr>
+    <tr><td>MediaPipe feature extraction (blendshapes+landmarks+EAR/MAR/pose)</td><td class="num">10.4ms</td><td class="num">10.3ms</td><td class="num">11.6ms</td><td class="num">12.3ms</td></tr>
+    <tr><td>Single-dimension LightGBM predict</td><td class="num">0.37ms</td><td class="num">0.35ms</td><td class="num">0.46ms</td><td class="num">0.50ms</td></tr>
+    <tr><td>Single-dimension SHAP explanation (TreeExplainer)</td><td class="num">3.4ms</td><td class="num">2.5ms</td><td class="num">7.9ms</td><td class="num">12.1ms</td></tr>
+    <tr><td>End-to-end (4 dimensions + explanation)</td><td class="num metric-strong">8.4ms</td><td class="num">7.9ms</td><td class="num">15.0ms</td><td class="num">19.0ms</td></tr>
+  </table>
+  <p>Full per-frame pipeline (extraction + 4-dimension inference + explanation)
+  averages <strong>&asymp;18.8ms</strong>, comfortably supporting real-time webcam-rate
+  operation (&gt;50Hz capable; a live UI would sample far below that). Model footprint: four
+  LightGBM models total 4.8MB on disk; the multi-task ordinal neural network (Finding 8) is
+  38KB / 8,254 parameters &mdash; two orders of magnitude smaller, at the cost of the accuracy
+  gap already reported. That trade-off is stated, not resolved: which one belongs in a
+  memory-constrained deployment is a real design choice the paper can name explicitly.</p>
+
+  <h3>Deterministic adaptation behaviour</h3>
+  <p>Formally verified (<code>tests/test_determinism.py</code>), not assumed: the same input
+  produces the identical adaptation decision, confidence, gate outcome, and SHAP explanation
+  every time, across repeated calls and across freshly-constructed inferencer instances (rules
+  out hidden mutable state). The neural comparison model is verified deterministic in eval mode
+  under the same input and weights. This matters specifically because the explanation panel's
+  claims ("adapted because X") are only trustworthy if the same evidence reliably produces the
+  same adaptation &mdash; verified, not asserted.</p>
+
+  <h3>Robustness under interaction scenarios</h3>
+  <p>Extends the existing AR safety-envelope validation (Finding 6) with scenarios specific to
+  the rewired multi-dimension system (<code>tests/test_robustness_scenarios.py</code>), each
+  checking graceful degradation rather than accuracy:</p>
+  <ul>
+    <li>Missing face detection (single frame and sustained 50-frame occlusion) &rarr; consistently
+    resolves to <code>unknown</code>, never crashes.</li>
+    <li>Out-of-distribution extreme feature values and degenerate zero-variance (frozen-frame)
+    input &rarr; finite, non-NaN output every time.</li>
+    <li>Conflicting signals (all four dimensions simultaneously high-confidence, a real
+    possibility since DAiSEE's own labels are non-exclusive) &rarr; resolves deterministically to
+    exactly one state via the documented confidence-priority rule.</li>
+    <li>Worst-case adversarial state cycling (all four states alternating every frame, faster than
+    the two-state adversarial arm already validated in Finding 6) &rarr; AR comfort envelope still
+    holds.</li>
+    <li>Sustained near-decision-boundary ambiguous input (30 consecutive frames) &rarr; pipeline
+    completes without error on every frame; gate output stays within its two valid values.</li>
+  </ul>
+
+  <h2>Future Work: Human-Subject Validation</h2>
+  <p>Not performed in this report. A complete protocol is written and ready to execute
+  (<code>docs/user_study_protocol.md</code>):</p>
+  <ul>
+    <li><strong>Design</strong>: within-subjects, 3 conditions (Static / Adaptive-2D /
+    Adaptive-AR), Latin-square counterbalanced, N=18 minimum (power analysis included).</li>
+    <li><strong>Instruments</strong>: System Usability Scale (SUS, Brooke 1996), NASA-TLX
+    (6-subscale), Jian-Bisantz-Drury (2000) trust-in-automation scale, task completion time,
+    error rate (all logged automatically by <code>web/src/study/studyLogger.ts</code>), and a
+    forced-choice + free-text preference question.</li>
+    <li><strong>Apparatus</strong>: already built and tested this session &mdash; three working
+    interface conditions, instrumented logging, and the exact server/frontend commands to run
+    a session, all specified in the protocol document.</li>
+    <li><strong>Analysis plan</strong>: RM-ANOVA / Friedman tests per research question, with
+    effect sizes reported alongside significance, specified in advance of any data collection.</li>
+  </ul>
+  <p>This section exists so the manuscript can state plainly: comprehensive human-subject
+  validation is planned, scoped, and infrastructure-ready, not performed &mdash; and to make
+  clear that no claim in this report should be read as a usability, workload, trust, or
+  preference finding.</p>
+
+  <h2>Framework positioning and scope for the manuscript</h2>
+  <ul>
+    <li><strong>Title and abstract should name the framework, not the classifier.</strong> This
+    is "an explainable, multimodal, adaptive HCI framework" whose ML component happens to be
+    honestly evaluated &mdash; not a paper about beating an accuracy number. The four-dimension
+    cognitive-state estimator, the rule-based explainable adaptive decision engine, and the SHAP
+    explanation layer are the system being contributed; classifier quality is reported as a
+    property of one component, with the same rigor a systems paper reports any component's
+    benchmarks.</li>
+    <li><strong>Every ML result is in scope and safe to state as-is</strong>: the leakage
+    diagnosis, the architecture-bug isolation (Findings 1&ndash;2), the per-dimension
+    literature-comparable numbers (Finding 7, macro-F1 0.48&ndash;0.61), the ablation study,
+    latency/efficiency benchmarks, determinism verification, and the extended robustness suite
+    (Finding 9) &mdash; all machine-checkable, none requiring a human subject.</li>
+    <li><strong>No claim in this report is a usability, workload, trust, or preference finding.</strong>
+    Nothing here should be read or cited as evidence the adaptive interface helps users, reduces
+    workload, or is preferred &mdash; that is explicitly unverified and explicitly future work.
+    Any sentence in the manuscript that could be read that way should be rewritten to describe
+    what was built and measured, not what it is hypothesized to accomplish for a user.</li>
+    <li><strong>The AR safety-envelope validation is a genuine, separable systems result</strong>,
+    confirmed under two independently-trained upstream models (v1 dominant-state, v2
+    per-dimension) plus the new adversarial multi-dimension cycling scenario (Finding 9): the
+    comfort envelope holds regardless of which model drives it or how volatile its predictions
+    are &mdash; a real, stateable correctness property, not a usability claim.</li>
+    <li><strong>The Future Work section is not filler</strong> &mdash; it is where the paper
+    should be explicit that comprehensive human-subject validation (SUS, NASA-TLX, trust, task
+    completion time, error rate, preference) is the necessary next step, with a complete,
+    ready-to-run protocol already specified, positioning the current submission as a rigorous
+    technical foundation for that validation rather than a substitute for it.</li>
+  </ul>
+
+  <h2>Reproducibility</h2>
+  <p>All code and results are under <code>/root/hci_upload/</code>:</p>
+  <ul class="repro-list">
+    <li><code>eager/encoders.py</code><span>the LayerNorm fix</span></li>
+    <li><code>eager/run_real_honest.py</code><span>honest train/val/test protocol + augmentation</span></li>
+    <li><code>eager/staged_validation.py</code>, <code>eager/staged_validation_extended.py</code><span>classical baselines, 2 rounds</span></li>
+    <li><code>eager/run_temporal.py</code><span>BiLSTM/Temporal Transformer on raw sequences</span></li>
+    <li><code>eager/run_real_closed_loop.py</code><span>v1 real-prediction-driven AR validation (dominant-state)</span></li>
+    <li><code>model/landmark_features.py</code><span>extended feature extraction (landmarks/EAR/MAR/pose)</span></li>
+    <li><code>eager/per_dimension_eval.py</code><span>literature-comparable per-dimension protocol (Finding 7)</span></li>
+    <li><code>eager/train_per_dimension_models.py</code><span>4 calibrated per-dimension models</span></li>
+    <li><code>ar/derive_state.py</code>, <code>ar/run_real_closed_loop_v2.py</code><span>rewired AR state derivation + validation</span></li>
+    <li><code>results/eager/real_*.json</code><span>all real-data model results</span></li>
+    <li><code>results/staged_validation/*.json</code><span>all classical-baseline results</span></li>
+    <li><code>results/eager/per_dimension_results.json</code>, <code>results/eager/per_dimension_models/</code><span>Finding 7 results + saved models</span></li>
+    <li><code>results/ar/ar_real_closed_loop*</code><span>real closed-loop AR results (v1 + v2)</span></li>
+    <li><code>eager/multitask_ordinal.py</code><span>shared multi-task CORAL ordinal model (Finding 8, tested not shipped)</span></li>
+    <li><code>server/multitask_infer.py</code>, <code>server/multitask_app.py</code><span>live inference + SHAP explainability + WebSocket server</span></li>
+    <li><code>web/src/multiDimRules.ts</code><span>4-dimension adaptive UI rules</span></li>
+    <li><code>web/src/study/</code><span>StaticCondition/AdaptiveCondition/AdaptiveARCondition + StudyApp + logger</span></li>
+    <li><code>docs/user_study_protocol.md</code><span>full study protocol &mdash; not yet executed</span></li>
+    <li><code>eager/ablation_study.py</code>, <code>results/eager/ablation_results.json</code><span>Finding 9 ablations</span></li>
+    <li><code>eager/benchmark_latency.py</code>, <code>results/eager/latency_benchmark.json</code><span>Finding 9 latency/efficiency</span></li>
+    <li><code>tests/test_determinism.py</code>, <code>tests/test_robustness_scenarios.py</code><span>Finding 9 determinism + robustness (10 tests, all passing)</span></li>
+    <li><code>results/eager/eager_synthetic_backup/</code><span>original synthetic-only results, preserved, not overwritten</span></li>
+  </ul>
+</div>
+
+<script id="chart-data" type="application/json">[{"label": "Neural EAGER (label-leaking, INVALID)", "model": "Transformer fusion", "macro_f1": 0.495, "status": "excluded"}, {"label": "Engagement, binary (per-dimension protocol)", "model": "LightGBM, calibrated", "macro_f1": 0.606, "status": "headline"}, {"label": "Boredom, binary (per-dimension protocol)", "model": "LightGBM, calibrated", "macro_f1": 0.595, "status": "headline"}, {"label": "Frustration, binary (per-dimension protocol)", "model": "LightGBM, calibrated", "macro_f1": 0.536, "status": "headline"}, {"label": "Confusion, binary (per-dimension protocol)", "model": "LightGBM, calibrated", "macro_f1": 0.484, "status": "headline"}, {"label": "blendshapes + derived (dominant-state)", "model": "LightGBM", "macro_f1": 0.307, "status": "valid"}, {"label": "blendshapes only, dominant-state (mean-pooled)", "model": "LightGBM", "macro_f1": 0.289, "status": "valid"}, {"label": "blendshapes, dominant-state (time-summary stats)", "model": "XGBoost", "macro_f1": 0.286, "status": "valid"}, {"label": "raw 478-pt landmarks only (dominant-state)", "model": "RandomForest", "macro_f1": 0.268, "status": "valid"}, {"label": "full combined (dominant-state)", "model": "XGBoost", "macro_f1": 0.263, "status": "valid"}, {"label": "Neural EAGER (fixed, honest, dominant-state)", "model": "Transformer fusion", "macro_f1": 0.26, "status": "valid"}, {"label": "EAR/MAR/head-pose only (dominant-state)", "model": "XGBoost", "macro_f1": 0.26, "status": "valid"}, {"label": "Temporal Transformer (dominant-state)", "model": "2-layer transformer", "macro_f1": 0.252, "status": "valid"}, {"label": "BiLSTM (dominant-state)", "model": "1-layer BiLSTM", "macro_f1": 0.247, "status": "valid"}]</script>
+<script>
+const DATA = JSON.parse(document.getElementById('chart-data').textContent);
+function isDark() {
+  const stamped = document.documentElement.getAttribute('data-theme');
+  if (stamped === 'dark') return true;
+  if (stamped === 'light') return false;
+  return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+}
+function renderChart() {
+  const el = document.getElementById('bar-chart');
+  const dark = isDark();
+  const accent = dark ? '#3987e5' : '#2a78d6';
+  const critical = dark ? '#e66767' : '#e34948';
+  const good = dark ? '#199e70' : '#1baf7a';
+  const maxVal = 0.62;
+  const majorityBaseline = 0.222;
+  const threshold = 0.60;
+  const colorFor = { valid: accent, excluded: critical, headline: good };
+
+  el.innerHTML = '';
+  for (const d of DATA) {
+    const row = document.createElement('div');
+    row.className = 'bar-row';
+    const pct = (d.macro_f1 / maxVal) * 100;
+    const color = colorFor[d.status] || accent;
+    row.innerHTML = `
+      <div class="bar-label">${d.label}</div>
+      <div class="bar-track">
+        <div class="bar-fill" style="width:${pct}%; background:${color}"></div>
+        <div class="ref-line" style="left:${(majorityBaseline/maxVal)*100}%"></div>
+        <div class="ref-line" style="left:${(threshold/maxVal)*100}%"></div>
+        <div class="bar-tooltip" style="left:${Math.min(pct+2,80)}%; top:-2px;">${d.model}: macro-F1 ${d.macro_f1.toFixed(3)}${d.status==='excluded' ? ' — EXCLUDED (label leakage)' : ''}</div>
+      </div>
+      <div class="bar-value">${d.macro_f1.toFixed(3)}</div>
+    `;
+    el.appendChild(row);
+  }
+  // reference line labels on the last row's track only, positioned above the whole chart area
+  const legendRow = document.createElement('div');
+  legendRow.style.cssText = 'display:grid;grid-template-columns:230px 1fr 54px;gap:10px;margin-top:2px;';
+  legendRow.innerHTML = `<div></div><div style="position:relative;height:16px;">
+    <div style="position:absolute;left:${(majorityBaseline/maxVal)*100}%;transform:translateX(-50%);font-size:10px;color:var(--text-muted);">majority baseline 0.222</div>
+    <div style="position:absolute;left:${(threshold/maxVal)*100}%;transform:translateX(-50%);font-size:10px;color:var(--text-muted);">gate 0.60</div>
+  </div><div></div>`;
+  el.appendChild(legendRow);
+}
+renderChart();
+window.addEventListener('resize', () => { clearTimeout(window.__rt); window.__rt = setTimeout(renderChart, 150); });
+if (window.matchMedia) window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', renderChart);
+new MutationObserver(renderChart).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+</script>

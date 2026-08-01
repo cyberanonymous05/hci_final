@@ -1,0 +1,12 @@
+torch==2.13.0
+mediapipe==0.10.35
+numpy==2.5.1
+scikit-learn==1.9.0
+pyyaml==6.0.3
+fastapi==0.139.2
+uvicorn[standard]==0.51.0
+websockets==16.1.1
+httpx==0.28.1
+pytest==9.1.1
+opencv-python==5.0.0.93
+pandas==3.0.3

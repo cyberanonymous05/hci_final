@@ -1,0 +1,34 @@
+{
+  "Engagement": {
+    "test_accuracy": 0.9422645739910314,
+    "test_macro_f1": 0.5663516112664755,
+    "test_ece_before": 0.01855395587010602,
+    "test_ece_after": 0.05345103797083489,
+    "test_brier": 0.10259762832044649,
+    "temperature": 1.7000000000000002
+  },
+  "Boredom": {
+    "test_accuracy": 0.7225336322869955,
+    "test_macro_f1": 0.5670953652026207,
+    "test_ece_before": 0.0258779496077236,
+    "test_ece_after": 0.10210244268431604,
+    "test_brier": 0.3966649022463389,
+    "temperature": 2.45
+  },
+  "Confusion": {
+    "test_accuracy": 0.8783632286995515,
+    "test_macro_f1": 0.49370611445259216,
+    "test_ece_before": 0.056816144363224144,
+    "test_ece_after": 0.07119250954903451,
+    "test_brier": 0.21782032343397353,
+    "temperature": 1.2000000000000002
+  },
+  "Frustration": {
+    "test_accuracy": 0.9489910313901345,
+    "test_macro_f1": 0.5178192208193366,
+    "test_ece_before": 0.030366306758440112,
+    "test_ece_after": 0.052850032583778024,
+    "test_brier": 0.10850047211150518,
+    "temperature": 1.6500000000000001
+  }
+}

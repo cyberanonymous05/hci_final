@@ -1,0 +1,245 @@
+{
+  "generated_utc": "2026-07-23T06:13:15Z",
+  "note": "v2: AR state derived from FOUR independent per-dimension calibrated models (literature-comparable protocol), not the collapsed dominant-state model used in run_real_closed_loop.py (v1). Same controller, same no-cross-clip-hysteresis rationale as v1.",
+  "per_dimension_test_macro_f1": {
+    "Engagement": 0.5663516112664755,
+    "Boredom": 0.5670953652026207,
+    "Confusion": 0.49370611445259216,
+    "Frustration": 0.5178192208193366
+  },
+  "gate_tau": 0.6,
+  "gate_tau_sweep": [
+    {
+      "tau": 0.1,
+      "cost": 0.12036389083275018
+    },
+    {
+      "tau": 0.2,
+      "cost": 0.12036389083275018
+    },
+    {
+      "tau": 0.30000000000000004,
+      "cost": 0.12036389083275018
+    },
+    {
+      "tau": 0.4,
+      "cost": 0.12036389083275018
+    },
+    {
+      "tau": 0.5,
+      "cost": 0.11490552834149755
+    },
+    {
+      "tau": 0.6,
+      "cost": 0.11420573827851643
+    },
+    {
+      "tau": 0.7000000000000001,
+      "cost": 0.11770468859342197
+    },
+    {
+      "tau": 0.8,
+      "cost": 0.12078376487053885
+    },
+    {
+      "tau": 0.9,
+      "cost": 0.14443666899930022
+    }
+  ],
+  "deferred_fraction": 0.02522421524663677,
+  "arms": {
+    "v2_raw": {
+      "config": {
+        "frames": 1784,
+        "fps": 90.0,
+        "min_dwell_ms": 0.0,
+        "seed": 42,
+        "envelope": {
+          "depth_m": [
+            0.5,
+            3.0
+          ],
+          "max_depth_delta_m_per_frame": 0.015,
+          "max_lateral_delta_deg_per_frame": 0.9
+        }
+      },
+      "controller": {
+        "frames": 1784,
+        "comfort_violation_rate": 0.0930493273542601,
+        "clamp_counts": {
+          "depth": 0,
+          "angular_size": 0,
+          "depth_slew": 166,
+          "lateral_slew": 82,
+          "opacity_slew": 71
+        }
+      },
+      "smoothness": {
+        "steps": 1783,
+        "max_depth_delta_m": 0.015000000000000124,
+        "p95_depth_delta_m": 0.015000000000000124,
+        "mean_depth_delta_m": 0.0013881099270891828,
+        "max_lateral_delta_deg": 0.8999999999999986,
+        "p95_lateral_delta_deg": 0.8999999999999986,
+        "mean_lateral_delta_deg": 0.06197420078519342,
+        "moving_frame_ratio": 0.09254066180594504
+      },
+      "state_distribution": {
+        "focus": 0.9702914798206415,
+        "boredom": 0.02017937219730943,
+        "confusion": 0.008408071748878924,
+        "frustration": 0.0011210762331838565
+      },
+      "transitions": 88,
+      "depth_range_m": [
+        1.515,
+        2.4
+      ],
+      "envelope_respected": true,
+      "controller_cost": {
+        "frames": 1784,
+        "p50_ms": 0.003199,
+        "p95_ms": 0.004956649999999999,
+        "p99_ms": 0.006863040000000001,
+        "max_ms": 0.016289,
+        "mean_ms": 0.003634040919282511,
+        "std_ms": 0.001083835614907425,
+        "fps_from_p50": 312597.68677711784,
+        "budget_compliance": 1.0,
+        "dropped_ratio": 0.0,
+        "budget_ms": 11.11111111111111,
+        "note": "Per-frame cost of the adaptation controller only, measured on the machine named in the results header. Excludes rendering. The frame budget shown is the 90 Hz period for reference; this is a component cost, not an end-to-end frame time.",
+        "budget_fraction_p99": 0.0006176736000000001
+      }
+    },
+    "v2_gated": {
+      "config": {
+        "frames": 1784,
+        "fps": 90.0,
+        "min_dwell_ms": 0.0,
+        "seed": 42,
+        "envelope": {
+          "depth_m": [
+            0.5,
+            3.0
+          ],
+          "max_depth_delta_m_per_frame": 0.015,
+          "max_lateral_delta_deg_per_frame": 0.9
+        }
+      },
+      "controller": {
+        "frames": 1784,
+        "comfort_violation_rate": 0.11547085201793722,
+        "clamp_counts": {
+          "depth": 0,
+          "angular_size": 0,
+          "depth_slew": 206,
+          "lateral_slew": 111,
+          "opacity_slew": 100
+        }
+      },
+      "smoothness": {
+        "steps": 1783,
+        "max_depth_delta_m": 0.015000000000000124,
+        "p95_depth_delta_m": 0.015000000000000124,
+        "mean_depth_delta_m": 0.0017246214245653494,
+        "max_lateral_delta_deg": 0.8999999999999986,
+        "p95_lateral_delta_deg": 0.8999999999999986,
+        "mean_lateral_delta_deg": 0.0821648906337632,
+        "moving_frame_ratio": 0.11497476163768929
+      },
+      "state_distribution": {
+        "focus": 0.9590807174888023,
+        "unknown": 0.0252242152466368,
+        "confusion": 0.00616591928251121,
+        "boredom": 0.008408071748878924,
+        "frustration": 0.0011210762331838565
+      },
+      "transitions": 120,
+      "depth_range_m": [
+        1.515,
+        2.4
+      ],
+      "envelope_respected": true,
+      "controller_cost": {
+        "frames": 1784,
+        "p50_ms": 0.002775,
+        "p95_ms": 0.0046194,
+        "p99_ms": 0.0053751000000000024,
+        "max_ms": 0.062669,
+        "mean_ms": 0.003133564461883408,
+        "std_ms": 0.0015721823063388181,
+        "fps_from_p50": 360360.36036036036,
+        "budget_compliance": 1.0,
+        "dropped_ratio": 0.0,
+        "budget_ms": 11.11111111111111,
+        "note": "Per-frame cost of the adaptation controller only, measured on the machine named in the results header. Excludes rendering. The frame budget shown is the 90 Hz period for reference; this is a component cost, not an end-to-end frame time.",
+        "budget_fraction_p99": 0.0004837590000000002
+      }
+    },
+    "v2_oracle": {
+      "config": {
+        "frames": 1784,
+        "fps": 90.0,
+        "min_dwell_ms": 0.0,
+        "seed": 42,
+        "envelope": {
+          "depth_m": [
+            0.5,
+            3.0
+          ],
+          "max_depth_delta_m_per_frame": 0.015,
+          "max_lateral_delta_deg_per_frame": 0.9
+        }
+      },
+      "controller": {
+        "frames": 1784,
+        "comfort_violation_rate": 0.6070627802690582,
+        "clamp_counts": {
+          "depth": 0,
+          "angular_size": 0,
+          "depth_slew": 1079,
+          "lateral_slew": 814,
+          "opacity_slew": 792
+        }
+      },
+      "smoothness": {
+        "steps": 1783,
+        "max_depth_delta_m": 0.015000000000000124,
+        "p95_depth_delta_m": 0.015000000000000124,
+        "mean_depth_delta_m": 0.009094223219293388,
+        "max_lateral_delta_deg": 0.8999999999999986,
+        "p95_lateral_delta_deg": 0.8999999999999986,
+        "mean_lateral_delta_deg": 0.5017947279865388,
+        "moving_frame_ratio": 0.606842400448682
+      },
+      "state_distribution": {
+        "focus": 0.7096412556053812,
+        "boredom": 0.17656950672645785,
+        "frustration": 0.04484304932735434,
+        "confusion": 0.06894618834080732
+      },
+      "transitions": 696,
+      "depth_range_m": [
+        1.515,
+        2.4
+      ],
+      "envelope_respected": true,
+      "controller_cost": {
+        "frames": 1784,
+        "p50_ms": 0.0032265,
+        "p95_ms": 0.005523,
+        "p99_ms": 0.00634351,
+        "max_ms": 0.010882,
+        "mean_ms": 0.003605884529147982,
+        "std_ms": 0.0009777300814780225,
+        "fps_from_p50": 309933.3643266697,
+        "budget_compliance": 1.0,
+        "dropped_ratio": 0.0,
+        "budget_ms": 11.11111111111111,
+        "note": "Per-frame cost of the adaptation controller only, measured on the machine named in the results header. Excludes rendering. The frame budget shown is the 90 Hz period for reference; this is a component cost, not an end-to-end frame time.",
+        "budget_fraction_p99": 0.0005709159000000001
+      }
+    }
+  }
+}

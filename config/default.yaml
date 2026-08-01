@@ -1,0 +1,47 @@
+seed: 42
+window: 16
+states: [boredom, frustration, focus, unknown]
+model:
+  d_model: 64
+  n_heads: 4
+  n_layers: 2
+  n_emotions: 7
+paths:
+  fer2013_dir: data/raw/fer2013
+  affwild2_dir: data/raw/affwild2
+  results_dir: results
+ar:
+  # Canonical AR state set — EAGER's 4 classes (aliased to spatial-intent names) + unknown.
+  # The alias map that normalises the WS `state` into this set lives in
+  # web/src/ar/arRules.json, the single source of truth shared with the Python harness.
+  states: [focus, boredom, frustration, confusion, unknown]
+  target_hz: 90
+  min_dwell_ms: 600
+  # Ignore model output below this confidence before physically moving content in the
+  # user's field of view. 0.0 disables the gate; EAGER's own gate uses eager.tau.
+  min_confidence: 0.0
+  simulation:
+    frames: 10000
+    mean_dwell_frames: 90
+  paths:
+    rules_json: web/src/ar/arRules.json
+    results_dir: results/ar
+eager:
+  states: [engaged, bored, confused, frustrated]
+  modalities: [face, gaze, blink, headpose, typing, mouse, scroll]
+  feat_dims:
+    face: 52
+    gaze: 2
+    blink: 1
+    headpose: 3
+    typing: 4
+    mouse: 5
+    scroll: 4
+  d_model: 64
+  window: 16
+  tau: 0.6
+  kl_anneal_epochs: 10
+  deep_sup_beta: 0.3
+  paths:
+    daisee_dir: data/raw/daisee
+    results_dir: results/eager

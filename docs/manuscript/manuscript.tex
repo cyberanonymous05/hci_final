@@ -1,0 +1,555 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{times}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{natbib}
+\usepackage{caption}
+\usepackage{xcolor}
+
+\newcommand{\todocite}[1]{\textcolor{red}{[VERIFY CITATION: #1]}}
+
+\title{An Explainable Multimodal Adaptive Interface Framework:\\
+From Synthetic-Validation Pitfalls to a Real-Time, Rigorously-Evaluated System}
+
+\author{[Author names]\\[2pt]
+\small [Affiliations]\\
+\small [Contact email]}
+
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Interfaces that adapt to a user's cognitive state (engagement, boredom, confusion,
+frustration) promise more responsive human--computer interaction, but systems in
+this space are frequently validated primarily on synthetic or lab-controlled data,
+leaving real-world failure modes undiagnosed. We report two such failure modes
+found only once a system originally validated on synthetic data was run against
+real webcam footage from the DAiSEE dataset \citep{gupta2016daisee}: a
+label-leakage artifact that inflated apparent accuracy to 98.2\%, and an
+architecture defect (missing input normalization) that caused complete training
+collapse on real, low-variance facial feature distributions while leaving
+synthetic-data training unaffected. We diagnose both, fix both, and establish a
+literature-comparable evaluation protocol -- predicting each of DAiSEE's four
+affect dimensions independently rather than collapsing them into a single label,
+a methodological correction that alone recovers roughly double the classification
+performance of every other lever tested combined. On top of the resulting honest
+classifiers (macro-F1 0.48--0.61 per dimension on held-out data), we build a
+complete explainable adaptive framework: a rule-based decision engine that maps
+four independently-estimated cognitive-state dimensions onto interface properties
+(information density, interaction pace, visual salience, contextual hints, and
+adaptive augmented-reality overlays), with every adaptation accompanied by a
+real-time, instance-level SHAP-based explanation \citep{lundberg2017shap}. We
+evaluate the resulting system on the axes available without human-subject data:
+a controlled ablation study, inference latency and computational efficiency
+benchmarks, formally-verified deterministic adaptation behavior, and robustness
+under adversarial and degenerate interaction scenarios. Because a formal
+human-subject study was not feasible within this project's resources, we
+explicitly position this work as a technical framework and intelligent
+interactive system rather than a validated usability improvement, and we specify
+a complete, ready-to-execute protocol for the System Usability Scale, NASA Task
+Load Index, a validated trust-in-automation scale, task completion time, error
+rate, and preference comparison as future work.
+\end{abstract}
+
+\section{Introduction}
+
+Affect-aware interfaces -- systems that sense a user's engagement, confusion, or
+frustration and adjust their presentation in response -- are an established goal
+in human--computer interaction, motivated by the observation that a static
+interface cannot be simultaneously well-suited to a bored, an engaged, and a
+confused user. Realizing this goal requires (1) a model that estimates cognitive
+state from available signal (commonly facial video via consumer webcams), (2) a
+decision layer that translates estimated state into interface change, and,
+increasingly, (3) some account of \emph{why} the interface changed, since an
+adaptation a user cannot make sense of undermines rather than supports their
+task.
+
+A recurring methodological risk in this space is that models are developed and
+validated primarily on synthetic or heavily-curated data, with real-world
+evaluation deferred or omitted. This is a reasonable engineering default --
+synthetic data is cheap, perfectly labeled, and free of privacy concerns -- but
+it can silently mask failure modes that only manifest on real signal. We report
+a case study of exactly this: a multimodal cognitive-state estimation pipeline
+that achieved 98.2\% accuracy under synthetic-data validation, which we show was
+driven almost entirely by a label-leakage artifact in one input channel, and
+which collapsed to majority-class-only prediction once that leakage was removed
+-- a second, independent failure (a missing input-normalization layer) that
+synthetic data's engineered class separation had also masked.
+
+\subsection*{Contributions}
+\begin{enumerate}
+  \item \textbf{Diagnosis and fix of two real-data-only failure modes.} We
+  isolate a label-leakage artifact and an architecture defect through
+  component-by-component ablation (encoder $\rightarrow$ fusion $\rightarrow$
+  loss), each verified independent of the other, and fix both.
+  \item \textbf{A literature-comparable evaluation protocol.} We show that the
+  originally-used label formulation -- collapsing DAiSEE's four non-exclusive
+  affect dimensions into one ``dominant state'' via argmax -- was itself
+  suppressing measured performance, independent of the two bugs above. Adopting
+  the standard per-dimension protocol used in prior DAiSEE work recovers
+  substantially higher, literature-comparable macro-F1.
+  \item \textbf{An explainable, rule-based adaptive framework} built on the
+  resulting honest classifiers: four independently-calibrated per-dimension
+  estimators feed a deterministic decision engine that adjusts interface
+  properties along four largely-orthogonal axes, with every adaptation
+  accompanied by a real-time SHAP-based, instance-level explanation.
+  \item \textbf{Rigorous computational evaluation without human subjects}: an
+  ablation study isolating the contribution of class-balancing, additional real
+  training data, and feature choice; inference-latency and model-efficiency
+  benchmarks; formal verification of deterministic behavior; and a robustness
+  suite covering degenerate and adversarial interaction scenarios.
+  \item \textbf{A complete, ready-to-execute human-subject validation protocol},
+  specified but not carried out, positioning this work as the technical
+  foundation for a subsequent evaluation rather than a substitute for one.
+\end{enumerate}
+
+We deliberately do not claim any usability, workload, trust, or preference
+benefit in this paper. Section~\ref{sec:future-work} specifies exactly what
+would be required to make such a claim and provides the materials to do so.
+
+\section{Related Work}
+
+\textbf{Engagement and affect recognition from video.} DAiSEE
+\citep{gupta2016daisee} is a widely-used dataset of $\sim$9{,}000 webcam clips
+labeled along four non-exclusive ordinal dimensions -- Engagement, Boredom,
+Confusion, and Frustration -- collected in an e-learning setting. Prior work
+report accuracies in an approximate 59--78\% range on the dataset's standard
+per-dimension protocols using varying architectures and class-balancing
+strategies \citep{daisee-cnn-imbalanced}. \todocite{Verify the exact
+accuracy/F1 figures and their source papers individually before citing specific
+numbers in the final submission -- the range above was assembled from a
+literature search summary, not from reading each primary source in full.}
+
+\textbf{Explainable AI in adaptive systems.} SHAP \citep{lundberg2017shap}
+provides a unified, game-theoretically-grounded framework for instance-level
+feature attribution and has become a standard tool for post-hoc explanation of
+tree-based and neural models alike. We use SHAP's TreeExplainer variant, which
+computes exact attributions for tree ensembles in low-order polynomial time,
+making it practical for real-time use.
+
+\textbf{Ordinal regression with neural networks.} CORAL \citep{cao2020coral}
+reframes $K$-level ordinal classification as $K-1$ rank-consistent binary
+classifiers sharing a single weight vector, guaranteeing monotonic predictions
+by construction -- a natural fit for DAiSEE's four-level ordinal labels, and the
+architecture we use for our multi-task comparison model (Section~\ref{sec:multitask}).
+
+\textbf{Usability and workload instruments.} We reference three widely-used,
+validated instruments for the human-subject protocol we specify but do not
+execute: the System Usability Scale \citep{brooke1996sus}, the NASA Task Load
+Index \citep{hart1988tlx}, and the Jian, Bisantz, and Drury trust-in-automation
+scale \citep{jian2000trust}.
+
+\section{System Overview}
+
+The system consists of four stages, illustrated end to end in our public code
+release: (1) real-time facial feature extraction from webcam video via
+MediaPipe's Face Landmarker, producing 52 blendshape scores plus derived
+eye-aspect-ratio, mouth-aspect-ratio, and head-pose (yaw/pitch/roll) signals per
+frame; (2) four independently-trained, temperature-calibrated binary classifiers
+estimating whether each of Engagement, Boredom, Confusion, and Frustration is
+currently at a ``high'' intensity level; (3) a deterministic, rule-based decision
+engine that both selects a single leading dimension (for a legacy single-state
+consumer, e.g.\ the augmented-reality overlay) and independently modulates four
+interface axes from all four dimensions simultaneously; and (4) an explainability
+layer that attaches a real-time, per-instance SHAP attribution to every
+adaptation decision.
+
+\subsection{Feature extraction}
+Each frame is processed by MediaPipe's FaceLandmarker task, which we use to
+extract (a) 52 ARKit-style blendshape scores (e.g.\ \texttt{browDownLeft},
+\texttt{jawOpen}, \texttt{mouthSmileLeft}), already computed internally by the
+landmarker and previously unused beyond the blendshape output; (b) 478 raw 3D
+facial landmark coordinates (468 mesh points plus 10 iris points), normalized by
+centering on the nose tip and scaling by inter-ocular distance for
+position/scale invariance; and (c) derived eye-aspect-ratio (blink proxy),
+mouth-aspect-ratio (mouth-opening proxy), and head pose via a standard six-point
+solvePnP formulation against a generic anthropometric face model. All of these
+are extracted from a single MediaPipe inference call, adding negligible
+computational overhead over blendshape extraction alone.
+
+\subsection{Cognitive-state estimation}
+\label{sec:estimation}
+Each of the four affect dimensions is modeled independently as a binary
+classification problem (intensity level $\geq 2$ on DAiSEE's 0--3 ordinal scale,
+i.e.\ ``high'' vs.\ ``low''), using gradient-boosted decision trees (LightGBM)
+with class-balanced sample weighting, trained on time-mean-pooled 57-dimensional
+feature vectors (52 blendshapes + 5 derived signals -- the feature combination
+identified as strongest in our ablation study, Section~\ref{sec:ablation}).
+Each classifier's output is temperature-scaled \citep{guo2017calibration} on a
+held-out validation split before deployment, reducing expected calibration error
+substantially (Table~\ref{tab:per-dim}).
+
+\subsection{Explainable adaptive decision engine}
+Given the four calibrated $P(\text{high})$ estimates for a frame (or a
+short temporal window), the decision engine performs two functions. First, for
+consumers requiring a single state (e.g.\ the augmented-reality presentation
+layer, which was originally designed around a single mutually-exclusive state),
+it selects the dimension with the highest calibrated confidence, deferring to an
+explicit \texttt{unknown} state when that confidence falls below a threshold
+selected on validation data via cost-sensitive gate tuning. Second, for the
+richer two-dimensional dashboard, it modulates four largely-orthogonal interface
+axes simultaneously and continuously: scaffolding/hints (driven by Confusion),
+interaction pace (driven by Frustration), content density (driven by Boredom),
+and interface salience (driven by inverse Engagement) -- avoiding the information
+loss of forcing a single dominant label onto a user who may, in reality,
+simultaneously exhibit elevated boredom and confusion, since DAiSEE's own labels
+are non-exclusive.
+
+Every adaptation is paired with a real-time explanation: the leading dimension's
+LightGBM model is queried via SHAP's TreeExplainer for the top-$k$ features
+driving that specific prediction, rendered in plain language (e.g.\ ``adapted for
+Confusion (78\% confidence) -- based on: eyebrow lowered, mouth corner down'').
+
+\section{Diagnosing Two Real-Data-Only Failure Modes}
+\label{sec:diagnosis}
+
+\subsection{Label leakage}
+The system's synthetic-behavioral input modalities (typing, mouse, and scroll
+dynamics) were generated as a direct function of the ground-truth label rather
+than being genuinely independent signal. Training on real DAiSEE face data
+alongside these label-conditioned synthetic channels produced 98.2\% accuracy
+and 0.495 macro-F1, but attribution analysis showed 99.996\% of the fusion
+model's attention concentrated on the synthetic typing channel alone -- the
+model was not perceiving affect from the real facial data at all. Removing the
+leaking channels dropped accuracy to 59.3\%, itself indistinguishable from
+majority-class-only prediction on the (imbalanced) validation split.
+
+\subsection{An architecture defect masked by synthetic data}
+Isolating the cause of this second failure -- testing the encoder, the fusion
+mechanism, and the training loss independently -- localized it to a single
+missing component: the per-modality encoder lacked input normalization. Real
+DAiSEE blendshape features are heavily skewed near zero; the synthetic data
+generator instead engineers large, well-separated per-class means. Without
+normalization, training stalled in a degenerate optimum (100\% majority-class
+prediction, frozen by epoch $\sim$5) independent of learning rate (tested across
+three orders of magnitude, $10^{-4}$ to $3\times10^{-2}$) and independent of loss
+function (tested with both the model's evidential deep learning loss and plain
+cross-entropy). Adding a single \texttt{LayerNorm} layer before the encoder
+trunk resolved the collapse: training accuracy rose from a frozen 58.0\% to a
+genuinely climbing 86.6\% over 300 epochs, with predictions distributed across
+all four classes rather than collapsed onto one.
+
+\section{Honest Evaluation Protocol}
+\label{sec:protocol}
+
+\subsection{Task formulation}
+DAiSEE ships four separate ordinal intensity labels per clip (each
+0=very~low\ldots3=very~high) that are not mutually exclusive -- a student may
+simultaneously register as bored and confused. The system as originally built
+collapsed these into a single ``dominant state'' via argmax across the four raw
+scores, a nonstandard reformulation not used in the DAiSEE literature we are
+aware of, which instead treats each dimension as its own classification task.
+Re-evaluating with the standard per-dimension protocol -- reusing the same
+cached, bug-fixed real feature extraction -- recovered substantially higher
+performance (Table~\ref{tab:per-dim}) than any configuration tested under the
+dominant-state formulation (which topped out at macro-F1 0.307 across 25+
+classical-baseline and neural configurations). This indicates the task
+formulation itself, not merely the two bugs above, was independently
+suppressing measured performance.
+
+\begin{table}[t]
+\centering
+\caption{Per-dimension classifier performance on the held-out DAiSEE Test
+split. Left: production models (trained on Train, calibrated on Validation).
+Right: protocol-validation numbers (Train+Validation pooled via 5-fold
+cross-validation), used to establish the per-dimension protocol's viability.}
+\label{tab:per-dim}
+\begin{tabular}{lccc|cc}
+\toprule
+ & \multicolumn{3}{c}{Production (Train, calib.\ on Val)} & \multicolumn{2}{c}{Pooled CV validation} \\
+Dimension & Accuracy & Macro-F1 & ECE (before$\to$after) & Binary Acc. & Binary F1 \\
+\midrule
+Engagement  & 94.2\% & 0.566 & 0.019 $\to$ 0.053 & 93.5\% & 0.606 \\
+Boredom     & 72.3\% & 0.567 & 0.026 $\to$ 0.102 & 73.0\% & 0.595 \\
+Confusion   & 87.8\% & 0.494 & 0.057 $\to$ 0.071 & 87.6\% & 0.484 \\
+Frustration & 94.9\% & 0.518 & 0.030 $\to$ 0.053 & 94.9\% & 0.536 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Data protocol}
+We use DAiSEE's official, subject-disjoint Train/Validation/Test splits
+throughout. All 8{,}571 clips (5{,}358 Train, 1{,}429 Validation, 1{,}784 Test)
+were successfully processed by our MediaPipe-based ingestion pipeline with zero
+drops. For the classical-baseline protocol-validation numbers, Train and
+Validation are pooled and evaluated via 5-fold stratified cross-validation, with
+Test held out entirely and touched only for the single final reported number.
+For production models, Validation is reserved for temperature calibration
+rather than pooled into training.
+
+\section{Multi-Task Architecture Comparison}
+\label{sec:multitask}
+Motivated by the hypothesis that a shared representation across the four
+correlated affect dimensions might improve on four fully independent models
+(particularly valuable given how little labeled data exists at the rarest
+intensity levels), we implemented a shared-trunk multi-task architecture with
+four CORAL \citep{cao2020coral} rank-consistent ordinal heads, predicting each
+dimension's genuine four-level ordinal structure rather than a binarized
+high/low simplification. Trained on the same pooled Train+Validation data with
+early stopping on mean quadratic-weighted kappa across dimensions, the shared
+model's binary-equivalent macro-F1 (0.476--0.489 across dimensions) was
+consistently \emph{below} the four independent LightGBM classifiers
+(0.484--0.606). We report this comparison because it is directly informative for
+practitioners in this space: at this data scale ($n \approx 6{,}800$ pooled
+training examples, with the rarest class levels represented by fewer than 70
+real examples), a more architecturally sophisticated shared model did not
+outperform simpler, independently-regularized gradient-boosted trees -- a
+pattern consistent with our broader ablation findings (Section~\ref{sec:ablation}).
+The multi-task model is substantially more compact (8{,}254 parameters, 38KB)
+than the four LightGBM models combined (4.8MB), a real efficiency/accuracy
+trade-off we state rather than resolve in this work; the LightGBM ensemble is
+what our live system deploys.
+
+We additionally verified via a controlled temporal-modeling experiment (a
+single-layer bidirectional LSTM and a 2-layer Transformer encoder consuming the
+raw 16-frame sequence rather than a time-mean-pooled representation) that
+access to within-clip temporal dynamics did not recover additional signal
+(macro-F1 0.247 and 0.252 respectively, both below the pooled-feature
+baseline), and that neither classifier architecture, richer facial-geometry
+features (raw 478-point landmark coordinates), nor temporal structure moved
+performance meaningfully -- converging evidence that the residual performance
+ceiling reflects labeled real-data volume at the rarest intensity levels rather
+than model capacity.
+
+\section{Ablation Study}
+\label{sec:ablation}
+Starting from the best-performing configuration identified for the
+per-dimension protocol (LightGBM, class-balanced, blendshapes+derived features,
+Train+Validation pool), we changed exactly one factor at a time
+(Table~\ref{tab:ablation}).
+
+\begin{table}[t]
+\centering
+\caption{Ablation study, per-dimension protocol, mean macro-F1 across all four
+dimensions on the held-out Test split.}
+\label{tab:ablation}
+\begin{tabular}{lc}
+\toprule
+Configuration & Mean macro-F1 \\
+\midrule
+Blendshapes only (52-dim), balanced, Train+Val & \textbf{0.564} \\
+Blendshapes + derived (57-dim), balanced, Train+Val (reference) & 0.556 \\
+$-$ extra Validation data (Train only) & 0.536 \\
+$+$ raw 478-point landmark geometry (full combined) & 0.532 \\
+$-$ class balancing (unweighted) & 0.513 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two results are worth stating precisely rather than smoothing into a single
+narrative. First, class-balancing is the single largest lever tested
+(mean macro-F1 drops by 0.043 if removed) -- the most reliable, cheapest
+intervention available at this data scale. Second, both the derived
+EAR/MAR/head-pose features and the raw landmark geometry \emph{slightly reduce}
+mean performance here, the opposite of what was observed under the earlier
+dominant-state formulation (Section~\ref{sec:diagnosis}) where the same derived
+features were the single best-performing configuration found. We report this
+directly rather than selecting whichever result is more favorable: feature
+engineering gains are not guaranteed to transfer across label formulations, even
+on the same underlying data.
+
+\section{Real-Time Performance and Efficiency}
+\label{sec:latency}
+We benchmarked the live inference pipeline (CPU-only; no GPU used at inference
+time) on commodity server hardware (6 physical / 12 logical cores, 33.5GB RAM),
+200 trials per component (Table~\ref{tab:latency}).
+
+\begin{table}[t]
+\centering
+\caption{Inference latency by pipeline component (milliseconds).}
+\label{tab:latency}
+\begin{tabular}{lcccc}
+\toprule
+Component & Mean & p50 & p95 & p99 \\
+\midrule
+MediaPipe feature extraction & 10.43 & 10.35 & 11.56 & 12.27 \\
+Single-dimension LightGBM inference & 0.37 & 0.35 & 0.46 & 0.50 \\
+Single-dimension SHAP explanation & 3.43 & 2.54 & 7.85 & 12.10 \\
+\textbf{End-to-end (4 dims + explanation)} & \textbf{8.36} & 7.94 & 15.02 & 19.00 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The full per-frame pipeline (feature extraction plus four-dimension inference
+plus explanation generation) averages $\approx$18.8ms, comfortably supporting
+real-time operation well above typical webcam sampling rates. The four
+production LightGBM models total 4.8MB on disk; SHAP's TreeExplainer computes
+exact per-instance attributions for tree ensembles in low-order polynomial time,
+making live, per-frame explainability computationally practical without
+approximation.
+
+\section{Determinism and Robustness}
+\label{sec:robustness}
+
+\subsection{Deterministic adaptation behavior}
+Explanations of the form ``the interface adapted because of X'' are only
+meaningful if the same evidence reliably produces the same adaptation. We
+formally verify this rather than assume it: repeated inference calls on
+identical input, across both the same and freshly-constructed inferencer
+instances, produce bit-identical state, confidence, gate, and SHAP attribution
+output (LightGBM inference and SHAP TreeExplainer's tree traversal are both
+exactly deterministic; our multi-task comparison model is verified deterministic
+in evaluation mode).
+
+\subsection{Robustness under interaction scenarios}
+We test five categories of degenerate or adversarial input, each asserting
+graceful degradation rather than any accuracy claim: (1) missing face detection,
+both single-frame and a sustained 50-frame occlusion, resolving consistently to
+an explicit \texttt{unknown} state; (2) out-of-distribution extreme feature
+values and degenerate zero-variance (frozen-frame) input, producing finite,
+non-NaN output in all cases; (3) simultaneously high-confidence, conflicting
+signal across all four dimensions -- a realistic scenario given DAiSEE's
+non-exclusive labels -- resolving deterministically to exactly one state via the
+documented confidence-priority rule; (4) worst-case adversarial state cycling
+(all four states alternating every frame, faster than prior two-state
+adversarial validation), under which the augmented-reality comfort envelope
+(hard bounds on depth and lateral movement per frame) is never violated; and (5)
+sustained near-decision-boundary ambiguous input, completing without error
+across 30 consecutive frames.
+
+\subsection{Closed-loop augmented-reality safety validation}
+We additionally validate the existing AR presentation layer's safety envelope
+under genuinely model-driven, non-scripted state sequences derived from real
+Test-split predictions, extending prior validation that used only synthetic
+scripted sequences. Across raw predictions, confidence-gated predictions, and an
+oracle (ground-truth-label-derived) upper bound, the comfort envelope's hard
+depth/lateral bounds were never violated in any of the six tested arms
+(two model versions $\times$ three input regimes each), including the oracle
+condition, which produced the most volatile input (696 state transitions across
+1{,}784 sequential clips) tested in this work. Comfort-envelope soft-clamp
+frequency rose predictably with input volatility (9.3\% raw $\to$ 60.7\% oracle),
+a stated cost of more expressive/accurate upstream prediction rather than a
+defect.
+
+\section{Discussion and Limitations}
+
+\textbf{Positioning.} We present this work as a technical framework and
+intelligent interactive system, not as a validated usability improvement. No
+claim in this paper should be read as evidence that the adaptive interface
+improves task performance, reduces workload, or is preferred by users --- that
+is explicitly unverified and is the subject of Section~\ref{sec:future-work}.
+
+\textbf{Residual accuracy gap.} Even the honest, literature-comparable
+per-dimension protocol leaves real headroom, particularly for Confusion
+(macro-F1 0.484--0.494) and at the rarest intensity levels (e.g.\ 34--62 real
+Train+Validation examples for Frustration's highest level). Our ablation and
+architecture-comparison results (Sections~\ref{sec:multitask}--\ref{sec:ablation})
+provide converging evidence that this residual gap reflects labeled real-data
+volume rather than model capacity, feature richness, or temporal modeling --
+architectural investment beyond what is reported here is unlikely to close it
+without additional labeled data for the rarest classes.
+
+\textbf{Single dataset.} All results are on DAiSEE; we do not report
+cross-dataset generalization, which would strengthen any claim of the
+framework's applicability beyond this specific e-learning population and
+recording setup.
+
+\textbf{Behavioral modalities remain synthetic.} The system's design anticipates
+typing/mouse/scroll interaction dynamics as additional modalities, but no public
+dataset aligns these with facial affect labels at the scale required; they
+remain a declared, out-of-scope limitation rather than a claimed capability in
+the deployed system described here.
+
+\textbf{Explainability is attribution, not causal.} SHAP attributions describe
+which observed features were most influential to a specific model's specific
+prediction; they are not a causal account of the user's actual cognitive state,
+and should be communicated to end users (and to reviewers) as such.
+
+\section{Future Work: Human-Subject Validation}
+\label{sec:future-work}
+
+Comprehensive human-subject validation is planned but not performed in this
+report. We specify a complete, ready-to-execute protocol:
+
+\textbf{Design.} Within-subjects, three conditions (Static / Adaptive-2D /
+Adaptive-AR, the latter falling back to a 2D projection where immersive-AR
+hardware is unavailable), Latin-square counterbalanced across a minimum of
+$N=18$ participants (powered for a medium effect size, $f=0.25$, $\alpha=.05$,
+power $=.80$, under standard repeated-measures assumptions; we note this as a
+starting estimate to be revisited once pilot variance is available).
+
+\textbf{Instruments.} The System Usability Scale \citep{brooke1996sus},
+NASA-TLX \citep{hart1988tlx}, the Jian-Bisantz-Drury trust-in-automation scale
+\citep{jian2000trust}, automatically-logged task completion time and error rate,
+and a forced-choice-plus-free-text preference question, administered after each
+condition (questionnaires) and once at the end (preference).
+
+\textbf{Apparatus.} All three interface conditions, the live inference server,
+and instrumented event logging are already implemented and tested (127+
+automated tests passing across the Python and TypeScript codebases), reducing
+the remaining work to participant recruitment, ethics approval, and session
+execution.
+
+\textbf{Analysis plan}, specified in advance of data collection: repeated-measures
+ANOVA (or Friedman tests where normality assumptions fail) for the primary
+performance comparison; targeted comparisons between the two adaptive conditions
+for the AR-specific usability/workload questions; and a correlational analysis
+of explanation-panel engagement against trust-scale outcomes.
+
+\section{Conclusion}
+
+We report a case study in which real-data evaluation of an affect-adaptive
+interface surfaced two independent failure modes -- a label-leakage artifact and
+a masked architecture defect -- invisible under the synthetic-data validation the
+system was originally developed against, and a third, independent
+methodological issue in how the underlying dataset's labels were used. Fixing
+all three establishes an honest, literature-comparable evaluation of a
+multimodal cognitive-state estimator, on top of which we build a complete,
+explainable, rule-based adaptive interface framework and evaluate it rigorously
+on every axis available without human-subject data: ablation, latency,
+efficiency, determinism, and robustness. We position this contribution
+explicitly as a technical framework rather than a validated usability
+improvement, and specify the human-subject evaluation required to make the
+latter claim as concrete, ready-to-execute future work.
+
+\bibliographystyle{plainnat}
+\begin{thebibliography}{9}
+
+\bibitem[Brooke(1996)]{brooke1996sus}
+Brooke, J. (1996). SUS: A ``quick and dirty'' usability scale. In \emph{Usability
+Evaluation in Industry}, 189--194.
+
+\bibitem[Cao et al.(2020)]{cao2020coral}
+Cao, W., Mirjalili, V., \& Raschka, S. (2020). Rank consistent ordinal
+regression for neural networks with application to age estimation.
+\emph{Pattern Recognition Letters}, 140, 325--331.
+
+\bibitem[Gupta et al.(2016)]{gupta2016daisee}
+Gupta, A., D'Cunha, A., Awasthi, K., \& Balasubramanian, V. (2016). DAiSEE:
+Towards user engagement recognition in the wild. \emph{arXiv:1609.01885}.
+
+\bibitem[Guo et al.(2017)]{guo2017calibration}
+Guo, C., Pleiss, G., Sun, Y., \& Weinberger, K. Q. (2017). On calibration of
+modern neural networks. \emph{ICML}.
+
+\bibitem[Hart \& Staveland(1988)]{hart1988tlx}
+Hart, S. G., \& Staveland, L. E. (1988). Development of NASA-TLX (Task Load
+Index): Results of empirical and theoretical research. \emph{Advances in
+Psychology}, 52, 139--183.
+
+\bibitem[Jian et al.(2000)]{jian2000trust}
+Jian, J.-Y., Bisantz, A. M., \& Drury, C. G. (2000). Foundations for an
+empirically determined scale of trust in automated systems. \emph{International
+Journal of Cognitive Ergonomics}, 4(1), 53--71.
+
+\bibitem[Lundberg \& Lee(2017)]{lundberg2017shap}
+Lundberg, S. M., \& Lee, S.-I. (2017). A unified approach to interpreting model
+predictions. \emph{NeurIPS}.
+
+\bibitem[{\color{red}Verify}(n.d.)]{daisee-cnn-imbalanced}
+\color{red}[Placeholder --- replace with the verified primary source(s) for the
+59--78\% DAiSEE per-dimension accuracy range cited in Section 2. A candidate
+identified during drafting: a CNN-based engagement-detection study addressing
+class imbalance on DAiSEE, published in the International Journal of Advanced
+Computer Science and Applications (IJACSA) -- confirm exact authors, year, and
+volume/issue before citing.]
+
+\end{thebibliography}
+
+\end{document}

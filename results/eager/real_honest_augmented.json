@@ -1,0 +1,23 @@
+{
+  "variant": "real-only (face/gaze/blink/headpose) + rare-class synthetic augmentation + val-early-stopping",
+  "train_counts_real": {
+    "0": 4245,
+    "1": 1023,
+    "2": 56,
+    "3": 34
+  },
+  "train_counts_augmented": {
+    "0": 4245,
+    "1": 1023,
+    "2": 1023,
+    "3": 1023
+  },
+  "val_accuracy": 0.5472358292512246,
+  "val_macro_f1": 0.2378155378693627,
+  "test_accuracy": 0.780829596412556,
+  "test_macro_f1": 0.26036775628004,
+  "test_ece_before": 0.10247633913573662,
+  "test_ece_after": 0.15991533278683912,
+  "test_brier": 0.3944319525163336,
+  "temperature_fit_on_val": 1.2000000000000002
+}

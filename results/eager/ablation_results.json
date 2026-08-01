@@ -1,0 +1,110 @@
+{
+  "generated_utc": "2026-07-23T07:27:19Z",
+  "ablations": {
+    "best config (blendshapes+derived, balanced, Train+Val)": {
+      "per_dimension": {
+        "Engagement": {
+          "accuracy": 0.9349775784753364,
+          "macro_f1": 0.6063877540151705
+        },
+        "Boredom": {
+          "accuracy": 0.7303811659192825,
+          "macro_f1": 0.5951757210353377
+        },
+        "Confusion": {
+          "accuracy": 0.8761210762331838,
+          "macro_f1": 0.48437350826738645
+        },
+        "Frustration": {
+          "accuracy": 0.9489910313901345,
+          "macro_f1": 0.536381212392944
+        }
+      },
+      "mean_macro_f1": 0.5555795489277097
+    },
+    "- class balancing (unweighted)": {
+      "per_dimension": {
+        "Engagement": {
+          "accuracy": 0.9489910313901345,
+          "macro_f1": 0.5079515662175883
+        },
+        "Boredom": {
+          "accuracy": 0.7640134529147982,
+          "macro_f1": 0.5788033313761415
+        },
+        "Confusion": {
+          "accuracy": 0.9108744394618834,
+          "macro_f1": 0.47667937811674976
+        },
+        "Frustration": {
+          "accuracy": 0.9545964125560538,
+          "macro_f1": 0.4883854316030972
+        }
+      },
+      "mean_macro_f1": 0.5129549268283942
+    },
+    "- extra Val data (Train only)": {
+      "per_dimension": {
+        "Engagement": {
+          "accuracy": 0.9422645739910314,
+          "macro_f1": 0.5663516112664755
+        },
+        "Boredom": {
+          "accuracy": 0.7225336322869955,
+          "macro_f1": 0.5670953652026207
+        },
+        "Confusion": {
+          "accuracy": 0.8783632286995515,
+          "macro_f1": 0.49370611445259216
+        },
+        "Frustration": {
+          "accuracy": 0.9489910313901345,
+          "macro_f1": 0.5178192208193366
+        }
+      },
+      "mean_macro_f1": 0.5362430779352563
+    },
+    "- derived features (blendshapes only)": {
+      "per_dimension": {
+        "Engagement": {
+          "accuracy": 0.9394618834080718,
+          "macro_f1": 0.6039564884931304
+        },
+        "Boredom": {
+          "accuracy": 0.7365470852017937,
+          "macro_f1": 0.5985329464602067
+        },
+        "Confusion": {
+          "accuracy": 0.8783632286995515,
+          "macro_f1": 0.5096212918663318
+        },
+        "Frustration": {
+          "accuracy": 0.9478699551569507,
+          "macro_f1": 0.5437151932676044
+        }
+      },
+      "mean_macro_f1": 0.5639564800218183
+    },
+    "+ raw landmark geometry (full combined)": {
+      "per_dimension": {
+        "Engagement": {
+          "accuracy": 0.9445067264573991,
+          "macro_f1": 0.5831923253920492
+        },
+        "Boredom": {
+          "accuracy": 0.7079596412556054,
+          "macro_f1": 0.5536262369402403
+        },
+        "Confusion": {
+          "accuracy": 0.897982062780269,
+          "macro_f1": 0.49411361440902435
+        },
+        "Frustration": {
+          "accuracy": 0.9501121076233184,
+          "macro_f1": 0.49819062157284766
+        }
+      },
+      "mean_macro_f1": 0.5322806995785404
+    }
+  }
+}

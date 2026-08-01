@@ -1,0 +1,31 @@
+{
+  "source": "daisee",
+  "train": {
+    "split": "Train",
+    "clips_requested": 5358,
+    "clips_used": 5358,
+    "dropped_no_video": 0,
+    "dropped_no_face": 0,
+    "seconds": 1086.89,
+    "states": [
+      "engaged",
+      "bored",
+      "confused",
+      "frustrated"
+    ]
+  },
+  "val": {
+    "split": "Validation",
+    "clips_requested": 1429,
+    "clips_used": 1429,
+    "dropped_no_video": 0,
+    "dropped_no_face": 0,
+    "seconds": 296.02,
+    "states": [
+      "engaged",
+      "bored",
+      "confused",
+      "frustrated"
+    ]
+  }
+}

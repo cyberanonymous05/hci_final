@@ -1,0 +1,64 @@
+{
+  "_comment": "Shared by the TypeScript AR runtime (web/src/ar/) and the Python eval harness (ar/). Single source of truth — do not fork.",
+  "aliases": {
+    "bored": "boredom",
+    "frustrated": "frustration",
+    "confused": "confusion",
+    "engaged": "focus"
+  },
+  "envelope": {
+    "depth_m": [0.5, 3.0],
+    "min_angular_size_deg": 1.2,
+    "max_angular_size_deg": 18.0,
+    "max_depth_delta_m_per_frame": 0.015,
+    "max_lateral_delta_deg_per_frame": 0.9,
+    "max_opacity_delta_per_frame": 0.04
+  },
+  "states": {
+    "frustration": {
+      "anchor": "head",
+      "depth_m": 0.75,
+      "angular_size_deg": 11.0,
+      "lateral_offset_deg": 0.0,
+      "panels": 1,
+      "opacity": 0.95,
+      "damping": 0.85
+    },
+    "confusion": {
+      "anchor": "body",
+      "depth_m": 0.95,
+      "angular_size_deg": 8.5,
+      "lateral_offset_deg": 6.0,
+      "panels": 3,
+      "opacity": 0.9,
+      "damping": 0.7
+    },
+    "boredom": {
+      "anchor": "body",
+      "depth_m": 1.6,
+      "angular_size_deg": 5.5,
+      "lateral_offset_deg": 22.0,
+      "panels": 4,
+      "opacity": 0.7,
+      "damping": 0.25
+    },
+    "focus": {
+      "anchor": "world",
+      "depth_m": 2.4,
+      "angular_size_deg": 4.0,
+      "lateral_offset_deg": 34.0,
+      "panels": 2,
+      "opacity": 0.35,
+      "damping": 0.9
+    },
+    "unknown": {
+      "anchor": "world",
+      "depth_m": 1.5,
+      "angular_size_deg": 6.0,
+      "lateral_offset_deg": 18.0,
+      "panels": 2,
+      "opacity": 0.6,
+      "damping": 0.5
+    }
+  }
+}

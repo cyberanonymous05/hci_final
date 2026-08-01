@@ -1,0 +1,20 @@
+{
+  "leaky": {
+    "variant": "leaky-7modality (reproduces --real default)",
+    "leak_behavior": true,
+    "accuracy": 0.9818054583624912,
+    "macro_f1": 0.4952103845865257,
+    "ece_before": 0.46422633105345423,
+    "ece_after": 0.062493586139799086,
+    "brier": 0.3487897098871075
+  },
+  "face_only_effective": {
+    "variant": "face-only-effective (behavior=label-independent noise)",
+    "leak_behavior": false,
+    "accuracy": 0.5934219734079776,
+    "macro_f1": 0.18620992534036013,
+    "ece_before": 0.07060644787620884,
+    "ece_after": 0.026019236063773685,
+    "brier": 0.593140215038752
+  }
+}

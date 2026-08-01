@@ -1,0 +1,149 @@
+{
+  "generated_utc": "2026-07-23T05:59:55Z",
+  "results": {
+    "Engagement": {
+      "pool_counts_4level": {
+        "0": 57,
+        "1": 356,
+        "2": 3430,
+        "3": 2944
+      },
+      "test_counts_4level": {
+        "0": 4,
+        "1": 84,
+        "2": 882,
+        "3": 814
+      },
+      "4level": {
+        "cv_macro_f1_mean": 0.36469310076891126,
+        "cv_macro_f1_std": 0.027893435660258484,
+        "test_accuracy": 0.5028026905829597,
+        "test_macro_f1": 0.2888310435365462,
+        "test_balanced_accuracy": 0.28603986639700923,
+        "test_mcc": 0.06301855023620988,
+        "test_cohen_kappa": 0.06132889151475018
+      },
+      "pool_counts_binary": {
+        "0": 413,
+        "1": 6374
+      },
+      "binary": {
+        "cv_macro_f1_mean": 0.5944977061692291,
+        "cv_macro_f1_std": 0.023137153736259256,
+        "test_accuracy": 0.9349775784753364,
+        "test_macro_f1": 0.6063877540151705,
+        "test_balanced_accuracy": 0.5940984133790738,
+        "test_mcc": 0.21591509660323177,
+        "test_cohen_kappa": 0.21349954393432657
+      }
+    },
+    "Boredom": {
+      "pool_counts_4level": {
+        "0": 2879,
+        "1": 2072,
+        "2": 1548,
+        "3": 288
+      },
+      "test_counts_4level": {
+        "0": 823,
+        "1": 584,
+        "2": 338,
+        "3": 39
+      },
+      "4level": {
+        "cv_macro_f1_mean": 0.43029519027122864,
+        "cv_macro_f1_std": 0.008096041957008561,
+        "test_accuracy": 0.4405829596412556,
+        "test_macro_f1": 0.338589938563872,
+        "test_balanced_accuracy": 0.33038242435920906,
+        "test_mcc": 0.13260733107241984,
+        "test_cohen_kappa": 0.13236971769385242
+      },
+      "pool_counts_binary": {
+        "0": 4951,
+        "1": 1836
+      },
+      "binary": {
+        "cv_macro_f1_mean": 0.6928733691045406,
+        "cv_macro_f1_std": 0.014261027451012747,
+        "test_accuracy": 0.7303811659192825,
+        "test_macro_f1": 0.5951757210353377,
+        "test_balanced_accuracy": 0.5950835063032696,
+        "test_mcc": 0.1903520937038194,
+        "test_cohen_kappa": 0.1903518240351446
+      }
+    },
+    "Confusion": {
+      "pool_counts_4level": {
+        "0": 4558,
+        "1": 1567,
+        "2": 584,
+        "3": 78
+      },
+      "test_counts_4level": {
+        "0": 1200,
+        "1": 427,
+        "2": 136,
+        "3": 21
+      },
+      "4level": {
+        "cv_macro_f1_mean": 0.32955171247588355,
+        "cv_macro_f1_std": 0.020752644998523036,
+        "test_accuracy": 0.6076233183856502,
+        "test_macro_f1": 0.2677600175372646,
+        "test_balanced_accuracy": 0.27207466593194657,
+        "test_mcc": 0.08002824805011773,
+        "test_cohen_kappa": 0.07736863880844014
+      },
+      "pool_counts_binary": {
+        "0": 6125,
+        "1": 662
+      },
+      "binary": {
+        "cv_macro_f1_mean": 0.5806020331796762,
+        "cv_macro_f1_std": 0.01076004011919022,
+        "test_accuracy": 0.8761210762331838,
+        "test_macro_f1": 0.48437350826738645,
+        "test_balanced_accuracy": 0.4918414964042296,
+        "test_mcc": -0.023489078496025977,
+        "test_cohen_kappa": -0.021599883916170848
+      }
+    },
+    "Frustration": {
+      "pool_counts_4level": {
+        "0": 5241,
+        "1": 1212,
+        "2": 272,
+        "3": 62
+      },
+      "test_counts_4level": {
+        "0": 1388,
+        "1": 316,
+        "2": 57,
+        "3": 23
+      },
+      "4level": {
+        "cv_macro_f1_mean": 0.28449768188192154,
+        "cv_macro_f1_std": 0.01962222475190249,
+        "test_accuracy": 0.7118834080717489,
+        "test_macro_f1": 0.24672792712405894,
+        "test_balanced_accuracy": 0.253187356363769,
+        "test_mcc": 0.03038005216098472,
+        "test_cohen_kappa": 0.028673421288180068
+      },
+      "pool_counts_binary": {
+        "0": 6453,
+        "1": 334
+      },
+      "binary": {
+        "cv_macro_f1_mean": 0.561103028066308,
+        "cv_macro_f1_std": 0.015180549365269668,
+        "test_accuracy": 0.9489910313901345,
+        "test_macro_f1": 0.536381212392944,
+        "test_balanced_accuracy": 0.5265551643192488,
+        "test_mcc": 0.10191144839894004,
+        "test_cohen_kappa": 0.0818893362891916
+      }
+    }
+  }
+}

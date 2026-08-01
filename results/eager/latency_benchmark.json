@@ -1,0 +1,50 @@
+{
+  "generated_utc": "2026-07-23T07:27:48Z",
+  "hardware": {
+    "platform": "Linux-6.17.0-35-generic-x86_64-with-glibc2.35",
+    "processor": "x86_64",
+    "cpu_count_logical": 12,
+    "cpu_count_physical": 6,
+    "total_ram_gb": 33.5,
+    "python_version": "3.11.13"
+  },
+  "note": "CPU-only inference path (LightGBM + SHAP TreeExplainer); no GPU used live.",
+  "components_ms": {
+    "mediapipe_feature_extraction": {
+      "mean_ms": 10.429609302664176,
+      "p50_ms": 10.345395538024604,
+      "p95_ms": 11.559038038831204,
+      "p99_ms": 12.269930727779863,
+      "n_trials": 200
+    },
+    "single_dim_lgbm_predict": {
+      "mean_ms": 0.3698621818330139,
+      "p50_ms": 0.3462934400886297,
+      "p95_ms": 0.4599037463776766,
+      "p99_ms": 0.5022940854541956,
+      "n_trials": 200
+    },
+    "single_dim_shap_explain": {
+      "mean_ms": 3.428411289351061,
+      "p50_ms": 2.544530085287988,
+      "p95_ms": 7.852790888864545,
+      "p99_ms": 12.097041411325325,
+      "n_trials": 200
+    },
+    "end_to_end_infer_4dim_plus_explanation": {
+      "mean_ms": 8.364344259025529,
+      "p50_ms": 7.938353926874697,
+      "p95_ms": 15.024931787047525,
+      "p99_ms": 18.99712375830858,
+      "n_trials": 200
+    }
+  },
+  "model_sizes_bytes": {
+    "engagement": 1293381,
+    "boredom": 1219630,
+    "confusion": 1227672,
+    "frustration": 1214421,
+    "multitask_ordinal_pt": 38841
+  },
+  "multitask_ordinal_param_count": 8254
+}

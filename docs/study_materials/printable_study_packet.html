@@ -1,0 +1,342 @@
+<title>Study Packet — Static / Adaptive / Adaptive-AR Interface Evaluation</title>
+<style>
+:root {
+  --paper:      #eef1ef;
+  --paper-2:    #e4e8e5;
+  --ink:        #17211f;
+  --ink-soft:   #46524e;
+  --ink-faint:  #7c8985;
+  --accent:     #2f6b62;
+  --accent-soft:#e3ece9;
+  --rule:       #c9d1cd;
+  --rule-strong:#9fada7;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    --paper:      #12171a;
+    --paper-2:    #1a2124;
+    --ink:        #e7ece9;
+    --ink-soft:   #b6c0bb;
+    --ink-faint:  #7c8985;
+    --accent:     #6fbfae;
+    --accent-soft:#1c2f2b;
+    --rule:       #2a3330;
+    --rule-strong:#3a4642;
+  }
+}
+:root[data-theme="dark"] {
+  --paper:      #12171a;
+  --paper-2:    #1a2124;
+  --ink:        #e7ece9;
+  --ink-soft:   #b6c0bb;
+  --ink-faint:  #7c8985;
+  --accent:     #6fbfae;
+  --accent-soft:#1c2f2b;
+  --rule:       #2a3330;
+  --rule-strong:#3a4642;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper-2);
+  color: var(--ink);
+  font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+}
+.sheet {
+  max-width: 720px;
+  margin: 0 auto;
+  background: var(--paper);
+  padding: 56px 64px 72px;
+}
+.sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+.label {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  text-transform: uppercase; letter-spacing: 0.08em; font-size: 11px; color: var(--ink-faint);
+}
+
+.masthead { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 14px;
+  border-bottom: 2px solid var(--accent); margin-bottom: 6px; }
+.masthead h1 { font-size: 15px; margin: 0; font-weight: 600; letter-spacing: 0.01em; }
+.masthead .section-tag { font-family: -apple-system, sans-serif; font-size: 11px; text-transform: uppercase;
+  letter-spacing: 0.1em; color: var(--accent); }
+
+.fields { display: flex; gap: 28px; margin: 18px 0 34px; font-family: -apple-system, sans-serif; font-size: 13px; }
+.field { flex: 1; }
+.field .label { display: block; margin-bottom: 5px; }
+.field .line { border-bottom: 1px solid var(--rule-strong); height: 22px; }
+
+h2.doc-title { font-size: 26px; margin: 4px 0 2px; text-wrap: balance; font-weight: 700; }
+.doc-sub { color: var(--ink-soft); font-size: 13.5px; margin: 0 0 28px; font-family: -apple-system, sans-serif; }
+
+h3 { font-size: 15px; margin: 30px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--rule); }
+p { line-height: 1.65; font-size: 14.5px; margin: 0 0 13px; }
+.citation { font-family: -apple-system, sans-serif; font-size: 11.5px; color: var(--ink-faint); font-style: italic; margin: -6px 0 16px; }
+
+ul.consent-list, ol { line-height: 1.65; font-size: 14.5px; padding-left: 22px; margin: 0 0 14px; }
+ul.consent-list li, ol li { margin-bottom: 6px; }
+
+.blank { border: none; border-bottom: 1px solid var(--rule-strong); display: inline-block; min-width: 220px; height: 1em; }
+.blank.short { min-width: 100px; }
+.sig-row { display: flex; gap: 40px; margin: 22px 0 4px; font-family: -apple-system, sans-serif; font-size: 13.5px; }
+.sig-row .blank { min-width: 260px; }
+
+.note-box {
+  background: var(--accent-soft); border-left: 3px solid var(--accent); border-radius: 6px;
+  padding: 12px 16px; font-family: -apple-system, sans-serif; font-size: 12.5px; color: var(--ink-soft);
+  margin: 18px 0; line-height: 1.55;
+}
+.note-box strong { color: var(--ink); }
+
+table.likert { width: 100%; border-collapse: collapse; margin: 4px 0 22px; font-family: -apple-system, sans-serif; }
+table.likert th, table.likert td { padding: 9px 6px; border-bottom: 1px solid var(--rule); text-align: center; }
+table.likert th { font-size: 10.5px; color: var(--ink-faint); font-weight: 500; }
+table.likert td:first-child, table.likert th:first-child { text-align: left; font-size: 13px; color: var(--ink); width: 46%; }
+table.likert .n { color: var(--ink-faint); font-size: 10px; display: block; }
+.radio { width: 15px; height: 15px; border-radius: 50%; border: 1.4px solid var(--rule-strong); display: inline-block; }
+
+.scale-anchors { display: flex; justify-content: space-between; font-family: -apple-system, sans-serif;
+  font-size: 11.5px; color: var(--ink-soft); margin-bottom: 4px; }
+.slider-track { height: 1px; background: var(--rule-strong); position: relative; margin: 0 0 26px; }
+.slider-track::before, .slider-track::after { content: ""; position: absolute; top: -4px; width: 1px; height: 9px; background: var(--rule-strong); }
+.slider-track::before { left: 0; } .slider-track::after { right: 0; }
+.tlx-item { margin-bottom: 22px; }
+.tlx-item .q { font-size: 14px; margin-bottom: 10px; }
+
+.answer-box { border: 1px solid var(--rule); border-radius: 6px; height: 90px; margin: 8px 0 18px; }
+
+.pagebreak { break-before: page; page-break-before: always; }
+.footer-note { font-family: -apple-system, sans-serif; font-size: 11px; color: var(--ink-faint);
+  margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--rule); line-height: 1.5; }
+
+@media print {
+  body { background: white; }
+  .sheet { max-width: none; padding: 0.6in 0.75in; box-shadow: none; }
+  .no-print { display: none; }
+}
+@media screen {
+  .sheet { box-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 12px 40px rgba(0,0,0,0.10); margin: 32px auto; border-radius: 4px; }
+}
+</style>
+
+<!-- ============ PAGE 1: CONSENT FORM ============ -->
+<div class="sheet">
+  <div class="masthead">
+    <h1>Interface Evaluation Study</h1>
+    <span class="section-tag">Informed Consent</span>
+  </div>
+  <h2 class="doc-title">Informed Consent Form</h2>
+  <p class="doc-sub">Evaluating Static, Adaptive, and Adaptive-AR Interfaces for a Reading-Comprehension Task</p>
+
+  <div class="fields">
+    <div class="field"><span class="label">Researcher</span><div class="line"></div></div>
+    <div class="field"><span class="label">Institution / affiliation</span><div class="line"></div></div>
+  </div>
+  <div class="fields">
+    <div class="field"><span class="label">Contact</span><div class="line"></div></div>
+  </div>
+
+  <h3>What this study involves</h3>
+  <p>You will be asked to complete a short reading-comprehension task <strong>three times</strong>,
+  once using each of three interface versions. One version adapts to signals read from your face
+  via your device's webcam (e.g. attention, confusion) while you work; the webcam feed is processed
+  locally in real time and is <strong>not recorded or stored</strong> — only the derived numerical
+  signals (which dimension the system detected and its confidence) and your task responses are
+  logged. After each version, you will fill out three short questionnaires about your experience.
+  At the end, you will answer one final question about which version you preferred.</p>
+  <p><strong>Estimated time:</strong> 45–60 minutes.</p>
+
+  <h3>Your rights</h3>
+  <ul class="consent-list">
+    <li>Participation is entirely <strong>voluntary</strong>. You may stop at any time, for any
+    reason, with no penalty and no need to explain.</li>
+    <li>You may skip any question you do not want to answer.</li>
+    <li>You may withdraw your data from the study at any point up until it is anonymized/aggregated,
+    by contacting the researcher above.</li>
+  </ul>
+
+  <h3>What is collected</h3>
+  <ul class="consent-list">
+    <li>Your responses to the reading-comprehension questions (correct/incorrect, and timing).</li>
+    <li>Your questionnaire responses (usability, workload, trust, preference).</li>
+    <li>System log data: which interface adaptation was shown and when, and the system's stated
+    confidence — <strong>no video or images are saved</strong>.</li>
+    <li>Optional: basic demographic information (age range, occupation/field) — you may decline.</li>
+  </ul>
+
+  <h3>Risks, benefits, and data handling</h3>
+  <p>This study poses minimal risk — a screen-based reading task comparable to normal computer use.
+  There is no direct benefit to you; the study contributes to research on adaptive interfaces. Your
+  data will be identified only by a participant code (not your name) in all analysis and any
+  resulting publication.</p>
+
+  <div class="note-box"><strong>Before use:</strong> add your institution's IRB/ethics approval
+  number once obtained, and adjust the data-retention language above to match your institution's
+  policy.</div>
+
+  <h3>Consent</h3>
+  <p>By signing below, I confirm I have read the information above, had the chance to ask
+  questions, understand my participation is voluntary, and agree to take part in this study.</p>
+
+  <div class="sig-row">
+    <div>Participant signature <span class="blank"></span></div>
+    <div>Date <span class="blank short"></span></div>
+  </div>
+  <div class="sig-row">
+    <div>Participant name (printed) <span class="blank"></span></div>
+    <div>Participant ID <span class="blank short"></span></div>
+  </div>
+  <div class="sig-row">
+    <div>Researcher signature <span class="blank"></span></div>
+    <div>Date <span class="blank short"></span></div>
+  </div>
+</div>
+
+<!-- ============ PAGE 2+: QUESTIONNAIRE PACKET (fill 3x, once per condition) ============ -->
+<div class="sheet pagebreak">
+  <div class="masthead">
+    <h1>Interface Evaluation Study</h1>
+    <span class="section-tag">Post-Condition Questionnaire</span>
+  </div>
+  <h2 class="doc-title">Post-Condition Questionnaire Packet</h2>
+  <p class="doc-sub">Fill out one copy immediately after completing EACH interface condition (3 copies total).</p>
+
+  <div class="fields">
+    <div class="field"><span class="label">Participant ID</span><div class="line"></div></div>
+    <div class="field"><span class="label">Condition just completed</span><div class="line"></div></div>
+    <div class="field"><span class="label">Date</span><div class="line"></div></div>
+  </div>
+  <p class="citation">Condition: circle one — Static / Adaptive-2D / Adaptive-AR</p>
+
+  <h3>Part 1 — System Usability Scale</h3>
+  <p class="citation">Brooke, J. (1996). SUS: A "quick and dirty" usability scale.</p>
+  <p>For each statement, circle the response that best reflects your immediate reaction. There are
+  no right or wrong answers.</p>
+  <table class="likert">
+    <tr><th></th><th>Strongly<br>disagree</th><th></th><th></th><th></th><th>Strongly<br>agree</th></tr>
+    <tr><td>1. I think that I would like to use this system frequently.</td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td></tr>
+    <tr><td>2. I found the system unnecessarily complex.</td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td></tr>
+    <tr><td>3. I thought the system was easy to use.</td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td></tr>
+    <tr><td>4. I think that I would need the support of a technical person to use this system.</td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td></tr>
+    <tr><td>5. I found the various functions in this system were well integrated.</td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td></tr>
+    <tr><td>6. I thought there was too much inconsistency in this system.</td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td></tr>
+    <tr><td>7. I would imagine that most people would learn to use this system very quickly.</td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td></tr>
+    <tr><td>8. I found the system very cumbersome to use.</td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td></tr>
+    <tr><td>9. I felt very confident using the system.</td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td></tr>
+    <tr><td>10. I needed to learn a lot of things before I could get going with this system.</td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td></tr>
+  </table>
+  <div class="note-box"><strong>Scoring (researcher only):</strong> odd items → rating−1; even
+  items → 5−rating. Sum all 10, ×2.5 → SUS score /100.</div>
+</div>
+
+<div class="sheet pagebreak">
+  <div class="masthead">
+    <h1>Interface Evaluation Study</h1>
+    <span class="section-tag">Post-Condition Questionnaire · Part 2</span>
+  </div>
+  <h3 style="margin-top:0; border:none;">Part 2 — NASA Task Load Index (Raw TLX)</h3>
+  <p class="citation">Hart, S. G., &amp; Staveland, L. E. (1988). Development of NASA-TLX.</p>
+  <p>For each scale, mark an X at the point that best reflects your experience during the task you
+  just completed.</p>
+
+  <div class="tlx-item">
+    <div class="q">Mental Demand — How mentally demanding was the task?</div>
+    <div class="scale-anchors"><span>Very Low</span><span>Very High</span></div>
+    <div class="slider-track"></div>
+  </div>
+  <div class="tlx-item">
+    <div class="q">Physical Demand — How physically demanding was the task?</div>
+    <div class="scale-anchors"><span>Very Low</span><span>Very High</span></div>
+    <div class="slider-track"></div>
+  </div>
+  <div class="tlx-item">
+    <div class="q">Temporal Demand — How hurried or rushed was the pace of the task?</div>
+    <div class="scale-anchors"><span>Very Low</span><span>Very High</span></div>
+    <div class="slider-track"></div>
+  </div>
+  <div class="tlx-item">
+    <div class="q">Performance — How successful were you in accomplishing what you were asked to do?</div>
+    <div class="scale-anchors"><span>Perfect</span><span>Failure</span></div>
+    <div class="slider-track"></div>
+  </div>
+  <div class="tlx-item">
+    <div class="q">Effort — How hard did you have to work to accomplish your level of performance?</div>
+    <div class="scale-anchors"><span>Very Low</span><span>Very High</span></div>
+    <div class="slider-track"></div>
+  </div>
+  <div class="tlx-item">
+    <div class="q">Frustration — How insecure, discouraged, irritated, stressed, and annoyed were you?</div>
+    <div class="scale-anchors"><span>Very Low</span><span>Very High</span></div>
+    <div class="slider-track"></div>
+  </div>
+  <div class="note-box"><strong>Scoring (researcher only):</strong> measure each mark's position
+  along its 100mm line (0–100), average the six subscales for the raw TLX score. Full weighted TLX
+  needs an additional 15 pairwise-comparison step — state clearly in the paper which variant was
+  used if omitted.</div>
+</div>
+
+<div class="sheet pagebreak">
+  <div class="masthead">
+    <h1>Interface Evaluation Study</h1>
+    <span class="section-tag">Post-Condition Questionnaire · Part 3</span>
+  </div>
+  <h3 style="margin-top:0; border:none;">Part 3 — Trust in Automation</h3>
+  <p class="citation">Adapted from Jian, Bisantz &amp; Drury (2000).</p>
+  <p>Rate your agreement with each statement about the system you just used.</p>
+  <table class="likert">
+    <tr><th></th><th>Not at<br>all<span class="n">1</span></th><th><span class="n">2</span></th><th><span class="n">3</span></th><th><span class="n">4</span></th><th><span class="n">5</span></th><th><span class="n">6</span></th><th>Extremely<span class="n">7</span></th></tr>
+    <tr><td>1. The system is deceptive.</td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td></tr>
+    <tr><td>2. The system behaves in an underhanded manner.</td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td></tr>
+    <tr><td>3. I am suspicious of the system's intent, action, or outputs.</td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td></tr>
+    <tr><td>4. I am wary of the system.</td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td></tr>
+    <tr><td>5. The system's actions will have a harmful or injurious outcome.</td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td></tr>
+    <tr><td>6. I am confident in the system.</td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td></tr>
+    <tr><td>7. The system provides security.</td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td></tr>
+    <tr><td>8. The system has integrity.</td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td></tr>
+    <tr><td>9. The system is dependable.</td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td></tr>
+    <tr><td>10. The system is reliable.</td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td></tr>
+    <tr><td>11. I can trust the system.</td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td></tr>
+    <tr><td>12. I am familiar with the system.</td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td><td><span class="radio"></span></td></tr>
+  </table>
+  <div class="note-box"><strong>Scoring (researcher only):</strong> items 1–5 are distrust items —
+  reverse-score (8−rating) before averaging with items 6–12 into a single trust composite. Item 12
+  (familiarity) is sometimes reported separately rather than folded into the composite — decide
+  before analysis and state the choice in the paper.</div>
+</div>
+
+<!-- ============ FINAL PAGE: PREFERENCE FORM ============ -->
+<div class="sheet pagebreak">
+  <div class="masthead">
+    <h1>Interface Evaluation Study</h1>
+    <span class="section-tag">Final Preference</span>
+  </div>
+  <h2 class="doc-title">Final Preference Questionnaire</h2>
+  <p class="doc-sub">Complete this once, after all three conditions.</p>
+
+  <div class="fields">
+    <div class="field"><span class="label">Participant ID</span><div class="line"></div></div>
+    <div class="field"><span class="label">Date</span><div class="line"></div></div>
+  </div>
+
+  <h3 style="border:none;">1. Which interface did you prefer overall?</h3>
+  <p class="sans" style="font-size:14px;">Static&nbsp;&nbsp;/&nbsp;&nbsp;Adaptive-2D&nbsp;&nbsp;/&nbsp;&nbsp;Adaptive-AR&nbsp;&nbsp;/&nbsp;&nbsp;No preference</p>
+
+  <h3 style="border:none;">2. Why?</h3>
+  <div class="answer-box"></div>
+
+  <h3 style="border:none;">3. Rank all three, most to least preferred (1 = most preferred)</h3>
+  <p class="sans" style="font-size:14px;">Static: <span class="blank short"></span> &nbsp; Adaptive-2D: <span class="blank short"></span> &nbsp; Adaptive-AR: <span class="blank short"></span></p>
+
+  <h3 style="border:none;">4. If you noticed the interface changing, did you understand why?</h3>
+  <p class="sans" style="font-size:14px;">Always / Usually / Sometimes / Rarely / Never / Did not notice changes</p>
+
+  <h3 style="border:none;">5. Did seeing an explanation for the adaptation change how much you trusted it?</h3>
+  <p class="sans" style="font-size:14px;">Increased a lot / Increased a little / No effect / Decreased a little / Decreased a lot</p>
+
+  <h3 style="border:none;">6. Any other comments?</h3>
+  <div class="answer-box"></div>
+
+  <div class="footer-note">Researcher: after this form, debrief the participant — explain the
+  adaptation mechanism and explanation panel if they had questions — and thank them for
+  participating.</div>
+</div>

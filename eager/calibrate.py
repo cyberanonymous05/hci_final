@@ -1,0 +1,39 @@
+import numpy as np
+
+def _softmax(z):
+    z = z - z.max(axis=1, keepdims=True)
+    e = np.exp(z)
+    return e / e.sum(axis=1, keepdims=True)
+
+def ece(probs, labels, n_bins=10):
+    conf = probs.max(axis=1)
+    pred = probs.argmax(axis=1)
+    correct = (pred == labels).astype(np.float64)
+    bins = np.linspace(0.0, 1.0, n_bins + 1)
+    e = 0.0
+    N = len(labels)
+    for i in range(n_bins):
+        lo, hi = bins[i], bins[i + 1]
+        mask = (conf > lo) & (conf <= hi) if i > 0 else (conf >= lo) & (conf <= hi)
+        if mask.sum() == 0:
+            continue
+        acc = correct[mask].mean()
+        avg_conf = conf[mask].mean()
+        e += (mask.sum() / N) * abs(acc - avg_conf)
+    return float(e)
+
+def brier(probs, labels, K):
+    onehot = np.eye(K)[labels]
+    return float(((probs - onehot) ** 2).sum(axis=1).mean())
+
+def apply_temperature(logits, T):
+    return _softmax(logits / T)
+
+def fit_temperature(logits, labels):
+    best_T, best_nll = 1.0, np.inf
+    for T in np.linspace(0.05, 5.0, 100):
+        p = apply_temperature(logits, T)
+        nll = -np.log(p[np.arange(len(labels)), labels] + 1e-12).mean()
+        if nll < best_nll:
+            best_nll, best_T = nll, float(T)
+    return best_T

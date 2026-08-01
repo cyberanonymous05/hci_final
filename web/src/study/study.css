@@ -1,0 +1,34 @@
+/* Minimal, functional styling for the three study conditions -- enough for a
+   real study session to run and look intentional, not a design pass. */
+
+.study-app { max-width: 640px; margin: 0 auto; padding: 24px; font-family: system-ui, sans-serif; }
+.condition { display: flex; flex-direction: column; gap: 12px; }
+
+.task-start-btn { padding: 10px 20px; font-size: 16px; cursor: pointer; align-self: flex-start; }
+
+.task-section, .task-question { border: 1px solid #ddd; border-radius: 8px; padding: 16px; }
+.task-section[data-slow-pace="true"] { transition: opacity 400ms ease; }
+.task-scaffold-badge { display: inline-block; background: #eef6ff; color: #2a78d6; font-size: 12px;
+  padding: 2px 8px; border-radius: 999px; margin-bottom: 8px; }
+.task-hint { font-size: 13px; color: #52514e; font-style: italic; }
+.task-extension { background: #f7f5ff; border-left: 3px solid #4a3aa7; padding: 8px 12px;
+  font-size: 13.5px; margin-top: 10px; }
+.task-choices { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.task-choices button { text-align: left; padding: 8px 12px; cursor: pointer; }
+.task-done { padding: 16px; background: #f1f0ee; border-radius: 8px; }
+
+.explanation-panel { border-top: 1px dashed #ccc; padding-top: 10px; font-size: 13px; color: #52514e; }
+.explanation-panel--empty { font-style: italic; }
+.explanation-panel__headline { font-weight: 600; color: #0b0b0b; }
+.explanation-panel__evidence { margin: 6px 0; padding-left: 18px; }
+.ev-pos { color: #1baf7a; } .ev-neg { color: #e34948; }
+.explanation-panel__all summary { cursor: pointer; color: #85837c; }
+
+.condition--adaptive-2d { --scaffold: 0; --density: 0; }
+.condition--adaptive-2d .task-section { border-left-width: calc(2px + var(--scaffold) * 4px); }
+
+.ar-capability-note { font-size: 12px; color: #85837c; }
+.ar-projection { transform-origin: top left; }
+
+.study-done pre { background: #f1f0ee; padding: 12px; border-radius: 8px; overflow-x: auto;
+  max-height: 300px; font-size: 12px; }

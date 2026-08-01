@@ -1,0 +1,35 @@
+{
+  "generated_utc": "2026-07-23T05:12:45Z",
+  "results": [
+    {
+      "model": "BiLSTM",
+      "best_epoch": 0,
+      "fit_seconds": 70.3,
+      "val_accuracy": 0.5157452764170749,
+      "val_macro_f1": 0.2560149643244163,
+      "test_accuracy": 0.6317264573991032,
+      "test_macro_f1": 0.2465911929705616,
+      "test_ece": 0.3485751951556035,
+      "test_brier": 0.7092096188425115
+    },
+    {
+      "model": "TemporalTransformer",
+      "best_epoch": 5,
+      "fit_seconds": 256.2,
+      "val_accuracy": 0.5661301609517145,
+      "val_macro_f1": 0.2396239121865863,
+      "test_accuracy": 0.7073991031390134,
+      "test_macro_f1": 0.25159636859806817,
+      "test_ece": 0.22859218303999557,
+      "test_brier": 0.5186540825192667
+    }
+  ],
+  "comparison": {
+    "pooled_neural_test_macro_f1": 0.26,
+    "best_classical_test_macro_f1": 0.307,
+    "best_temporal_model": "TemporalTransformer",
+    "best_temporal_test_macro_f1": 0.25159636859806817,
+    "improvement_over_pooled_neural": -0.008403631401931844,
+    "improvement_over_best_classical": -0.05540363140193183
+  }
+}

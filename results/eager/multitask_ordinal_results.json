@@ -1,0 +1,33 @@
+{
+  "generated_utc": "2026-07-23T06:34:45Z",
+  "test_metrics": {
+    "Engagement": {
+      "accuracy": 0.4557174887892377,
+      "macro_f1": 0.17499149594548627,
+      "qwk": 0.04942410317629031,
+      "binary_accuracy": 0.9506726457399103,
+      "binary_macro_f1": 0.48735632183908045
+    },
+    "Boredom": {
+      "accuracy": 0.49271300448430494,
+      "macro_f1": 0.2692191695635155,
+      "qwk": 0.16724697990607484,
+      "binary_accuracy": 0.7903587443946188,
+      "binary_macro_f1": 0.47576080431701256
+    },
+    "Confusion": {
+      "accuracy": 0.672645739910314,
+      "macro_f1": 0.20107238605898123,
+      "qwk": 0.0,
+      "binary_accuracy": 0.9119955156950673,
+      "binary_macro_f1": 0.4769862210495456
+    },
+    "Frustration": {
+      "accuracy": 0.7780269058295964,
+      "macro_f1": 0.21878940731399749,
+      "qwk": 0.0,
+      "binary_accuracy": 0.9551569506726457,
+      "binary_macro_f1": 0.48853211009174313
+    }
+  }
+}
