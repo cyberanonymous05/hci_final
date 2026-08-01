@@ -1,0 +1,289 @@
+{
+  "protocol": "Per-dimension configuration selected on Validation by improve_weak_dimensions; temperature by ECE and threshold by macro-F1, both on Validation; Test evaluated once.",
+  "dimensions": {
+    "Engagement": {
+      "config": {
+        "aggregation": "mean_std",
+        "model": "extra_trees",
+        "resampler": "smote"
+      },
+      "n_features": 114,
+      "calibrator": "platt",
+      "temperature_ece": 0.45,
+      "temperature_nll_for_reference": 0.55,
+      "platt_A": 1.0,
+      "platt_B": -1.0,
+      "validation_ece_temperature": 0.027623439582630756,
+      "validation_ece_platt": 0.009228401527856837,
+      "threshold": 0.367,
+      "validation": {
+        "n": 1429,
+        "positive_rate": 0.8838348495451365,
+        "accuracy": 0.8152554233729881,
+        "balanced_accuracy": 0.6312542330843565,
+        "macro_f1": 0.6114031907179116,
+        "mcc": 0.22969952997091383,
+        "roc_auc": 0.6844933176888075,
+        "brier": 0.22873820772805387,
+        "ece": 0.009228401527856837,
+        "majority_accuracy": 0.8838348495451365,
+        "majority_macro_f1": 0.46916790490341753,
+        "per_class": {
+          "low": {
+            "precision": 0.2850877192982456,
+            "recall": 0.39156626506024095,
+            "f1": 0.3299492385786802,
+            "support": 166
+          },
+          "high": {
+            "precision": 0.9159034138218152,
+            "recall": 0.8709422011084719,
+            "f1": 0.8928571428571429,
+            "support": 1263
+          }
+        }
+      },
+      "test": {
+        "n": 1784,
+        "positive_rate": 0.9506726457399103,
+        "accuracy": 0.8850896860986547,
+        "balanced_accuracy": 0.6540523156089193,
+        "macro_f1": 0.5961460950224995,
+        "mcc": 0.21781070718315473,
+        "roc_auc": 0.7834208833619211,
+        "brier": 0.2108148694639619,
+        "ece": 0.07106352074524976,
+        "majority_accuracy": 0.9506726457399103,
+        "majority_macro_f1": 0.48735632183908045,
+        "per_class": {
+          "low": {
+            "precision": 0.18716577540106952,
+            "recall": 0.3977272727272727,
+            "f1": 0.2545454545454545,
+            "support": 88
+          },
+          "high": {
+            "precision": 0.9668127739511584,
+            "recall": 0.910377358490566,
+            "f1": 0.9377467354995445,
+            "support": 1696
+          }
+        }
+      },
+      "fit_seconds": 1.1
+    },
+    "Boredom": {
+      "config": {
+        "aggregation": "mean",
+        "model": "lightgbm_deep",
+        "resampler": "undersample"
+      },
+      "n_features": 57,
+      "calibrator": "platt",
+      "temperature_ece": 3.05,
+      "temperature_nll_for_reference": 3.2,
+      "platt_A": 0.45,
+      "platt_B": -0.6999999999999996,
+      "validation_ece_temperature": 0.023504350068693804,
+      "validation_ece_platt": 0.007249798639730165,
+      "threshold": 0.4032,
+      "validation": {
+        "n": 1429,
+        "positive_rate": 0.42477256822953113,
+        "accuracy": 0.6668999300209937,
+        "balanced_accuracy": 0.6708193540887537,
+        "macro_f1": 0.6650218261472516,
+        "mcc": 0.3377498762256348,
+        "roc_auc": 0.7162704377557851,
+        "brier": 0.2125551262428572,
+        "ece": 0.007249798639730165,
+        "majority_accuracy": 0.5752274317704689,
+        "majority_macro_f1": 0.36517103509551313,
+        "per_class": {
+          "low": {
+            "precision": 0.742296918767507,
+            "recall": 0.6447688564476886,
+            "f1": 0.6901041666666666,
+            "support": 822
+          },
+          "high": {
+            "precision": 0.5916083916083916,
+            "recall": 0.6968698517298187,
+            "f1": 0.6399394856278366,
+            "support": 607
+          }
+        }
+      },
+      "test": {
+        "n": 1784,
+        "positive_rate": 0.21132286995515695,
+        "accuracy": 0.6782511210762332,
+        "balanced_accuracy": 0.5998993286692721,
+        "macro_f1": 0.5808462843258607,
+        "mcc": 0.17690160623678922,
+        "roc_auc": 0.6362578920479074,
+        "brier": 0.180101193397947,
+        "ece": 0.039079291225851236,
+        "majority_accuracy": 0.7886771300448431,
+        "majority_macro_f1": 0.44092760890003135,
+        "per_class": {
+          "low": {
+            "precision": 0.8367016976556184,
+            "recall": 0.7356076759061834,
+            "f1": 0.7829046898638427,
+            "support": 1407
+          },
+          "high": {
+            "precision": 0.31992687385740404,
+            "recall": 0.46419098143236076,
+            "f1": 0.3787878787878788,
+            "support": 377
+          }
+        }
+      },
+      "fit_seconds": 1.2
+    },
+    "Confusion": {
+      "config": {
+        "aggregation": "mean",
+        "model": "extra_trees",
+        "resampler": "smote"
+      },
+      "n_features": 57,
+      "calibrator": "platt",
+      "temperature_ece": 0.35000000000000003,
+      "temperature_nll_for_reference": 0.4,
+      "platt_A": 0.19999999999999998,
+      "platt_B": -1.9,
+      "validation_ece_temperature": 0.021478482186791173,
+      "validation_ece_platt": 0.0004055679063544591,
+      "threshold": 0.1267,
+      "validation": {
+        "n": 1429,
+        "positive_rate": 0.11546536039188243,
+        "accuracy": 0.8397480755773268,
+        "balanced_accuracy": 0.5906118143459915,
+        "macro_f1": 0.5937402622231989,
+        "mcc": 0.1878508171721155,
+        "roc_auc": 0.6555331799002685,
+        "brier": 0.10114368717239805,
+        "ece": 0.0004055679063544591,
+        "majority_accuracy": 0.8845346396081175,
+        "majority_macro_f1": 0.46936502042331973,
+        "per_class": {
+          "low": {
+            "precision": 0.9052466718872357,
+            "recall": 0.9145569620253164,
+            "f1": 0.9098780007870917,
+            "support": 1264
+          },
+          "high": {
+            "precision": 0.2894736842105263,
+            "recall": 0.26666666666666666,
+            "f1": 0.277602523659306,
+            "support": 165
+          }
+        }
+      },
+      "test": {
+        "n": 1784,
+        "positive_rate": 0.08800448430493274,
+        "accuracy": 0.8323991031390134,
+        "balanced_accuracy": 0.5052771894659782,
+        "macro_f1": 0.5048377589335858,
+        "mcc": 0.010027136546613757,
+        "roc_auc": 0.4890052028077154,
+        "brier": 0.08118577007901791,
+        "ece": 0.02914560264044575,
+        "majority_accuracy": 0.9119955156950673,
+        "majority_macro_f1": 0.4769862210495456,
+        "per_class": {
+          "low": {
+            "precision": 0.9129353233830846,
+            "recall": 0.9022741241548863,
+            "f1": 0.9075734157650696,
+            "support": 1627
+          },
+          "high": {
+            "precision": 0.09659090909090909,
+            "recall": 0.10828025477707007,
+            "f1": 0.1021021021021021,
+            "support": 157
+          }
+        }
+      },
+      "fit_seconds": 1.0
+    },
+    "Frustration": {
+      "config": {
+        "aggregation": "mean",
+        "model": "lightgbm_default",
+        "resampler": "undersample"
+      },
+      "n_features": 57,
+      "calibrator": "platt",
+      "temperature_ece": 4.8500000000000005,
+      "temperature_nll_for_reference": 5.0,
+      "platt_A": 0.07500000000000001,
+      "platt_B": -2.55,
+      "validation_ece_temperature": 0.00861381891923597,
+      "validation_ece_platt": 0.0005756946806399368,
+      "threshold": 0.0917,
+      "validation": {
+        "n": 1429,
+        "positive_rate": 0.06997900629811056,
+        "accuracy": 0.8915325402379286,
+        "balanced_accuracy": 0.5717832957110609,
+        "macro_f1": 0.5734615866046583,
+        "mcc": 0.14701991335375172,
+        "roc_auc": 0.6115124153498871,
+        "brier": 0.06452338997345015,
+        "ece": 0.0005756946806399368,
+        "majority_accuracy": 0.9300209937018894,
+        "majority_macro_f1": 0.4818709209572154,
+        "per_class": {
+          "low": {
+            "precision": 0.9400299850074962,
+            "recall": 0.9435665914221218,
+            "f1": 0.9417949680811115,
+            "support": 1329
+          },
+          "high": {
+            "precision": 0.21052631578947367,
+            "recall": 0.2,
+            "f1": 0.20512820512820512,
+            "support": 100
+          }
+        }
+      },
+      "test": {
+        "n": 1784,
+        "positive_rate": 0.04484304932735426,
+        "accuracy": 0.9310538116591929,
+        "balanced_accuracy": 0.5112089201877934,
+        "macro_f1": 0.5126408393615061,
+        "mcc": 0.02784127959898,
+        "roc_auc": 0.6113116197183098,
+        "brier": 0.043121300695975986,
+        "ece": 0.02332949376082102,
+        "majority_accuracy": 0.9551569506726457,
+        "majority_macro_f1": 0.48853211009174313,
+        "per_class": {
+          "low": {
+            "precision": 0.9561454125793422,
+            "recall": 0.9724178403755869,
+            "f1": 0.9642129764329357,
+            "support": 1704
+          },
+          "high": {
+            "precision": 0.0784313725490196,
+            "recall": 0.05,
+            "f1": 0.061068702290076333,
+            "support": 80
+          }
+        }
+      },
+      "fit_seconds": 0.4
+    }
+  }
+}
