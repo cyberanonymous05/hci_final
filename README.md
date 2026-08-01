@@ -80,6 +80,10 @@ Then, by paper section:
 | Per-class metrics vs trivial baselines | `python -m eager.per_class_analysis` |
 | Calibration / ECE diagnosis | `python -m eager.calibration_analysis` |
 | Improvement grid (aggregation x model x resampling) | `python -m eager.improve_weak_dimensions` |
+| Final per-dimension models | `python -m eager.train_final_models` |
+| Four-level eval (comparable to published work) | `python -m eager.four_level_eval` |
+| Cross-dataset (open dataset) | `python -m eager.run_cross_dataset_se --root <dir>` |
+| Paper figures | `python make_paper_figures.py` |
 | Ablation study | `python -m eager.ablation_study` |
 | Multi-task ordinal comparison | `python -m eager.multitask_ordinal` |
 | Latency benchmark | `python -m eager.benchmark_latency` |
@@ -96,6 +100,25 @@ uninformative -- a classifier that ignores its input entirely scores 79-96%.
 majority-class baseline alongside ROC-AUC and MCC, which are the threshold-free
 and chance-corrected checks. Read those, not accuracy.
 
+Headline results on DAiSEE Test, after per-dimension selection on Validation:
+
+| Dimension | ROC-AUC | MCC | 'high' recall |
+|---|---|---|---|
+| Engagement | 0.783 | 0.218 | 0.910 |
+| Boredom | 0.636 | 0.177 | 0.464 |
+| Frustration | 0.611 | 0.028 | 0.050 |
+| Confusion | 0.489 | 0.010 | 0.108 |
+
+Confusion is at chance and stayed there across all 48 configurations tried, as
+well as under CORAL, BiLSTM, Transformer and raw-landmark variants.
+
+On the four-level task published benchmarks use, Engagement reaches 51.7%
+against a 49.4% majority rate -- roughly twelve points below the published state
+of the art (66.6%). The gap is the input representation: 57 hand-designed
+blendshape features, chosen for 10.4 ms CPU extraction and per-feature
+nameability, against deep encoders over raw frames. See
+`eager/four_level_eval.py`.
+
 ## Serve + demo
 
     uvicorn server.multitask_app:app --port 8000
@@ -106,11 +129,10 @@ reference; the study conditions and the paper both use `multitask_app`.
 
 ## Tests
 
-    python -m pytest          # 165 passed, 1 skipped
+    python -m pytest          # 166 passed
     cd web && npx vitest run  # 60 passed
 
-The one skip needs the raw DAiSEE videos and is skipped automatically when they
-are absent.
+(One test needs the raw DAiSEE videos and skips automatically when absent.)
 
 ## Layout
 
