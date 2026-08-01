@@ -6,11 +6,11 @@
 \usepackage{booktabs}
 \usepackage{graphicx}
 \usepackage{hyperref}
+\usepackage{url}
 \usepackage{natbib}
 \usepackage{caption}
 \usepackage{xcolor}
 
-\newcommand{\todocite}[1]{\textcolor{red}{[VERIFY CITATION: #1]}}
 
 \title{An Explainable Multimodal Adaptive Interface Framework:\\
 From Synthetic-Validation Pitfalls to a Real-Time, Rigorously-Evaluated System}
@@ -115,23 +115,73 @@ would be required to make such a claim and provides the materials to do so.
 
 \section{Related Work}
 
-\textbf{Engagement and affect recognition from video.} DAiSEE
-\citep{gupta2016daisee} is a widely-used dataset of $\sim$9{,}000 webcam clips
-labeled along four non-exclusive ordinal dimensions -- Engagement, Boredom,
-Confusion, and Frustration -- collected in an e-learning setting. Prior work
-report accuracies in an approximate 59--78\% range on the dataset's standard
-per-dimension protocols using varying architectures and class-balancing
-strategies \citep{daisee-cnn-imbalanced}. \todocite{Verify the exact
-accuracy/F1 figures and their source papers individually before citing specific
-numbers in the final submission -- the range above was assembled from a
-literature search summary, not from reading each primary source in full.}
+\textbf{Affective computing and learning-centred states.} The proposition that
+interactive systems should sense and respond to user affect dates to Picard's
+formulation of affective computing \citep{picard1997affective}. In learning
+contexts specifically, D'Mello and Graesser \citep{dmello2012dynamics} document
+that boredom, confusion, frustration and engagement are the states that actually
+recur during complex learning, and that they follow characteristic transition
+dynamics rather than occurring independently -- which is why DAiSEE annotates all
+four as non-exclusive dimensions rather than as a single mutually-exclusive
+label.
+
+\textbf{Engagement recognition from video.} DAiSEE \citep{gupta2016daisee} is a
+widely-used dataset of $\sim$9{,}000 webcam clips labeled along four
+non-exclusive ordinal dimensions -- Engagement, Boredom, Confusion, and
+Frustration -- collected in an e-learning setting. Dewan et al.\
+\citep{dewan2019engagement} survey the broader engagement-detection literature
+and note the field's recurring difficulty with severely imbalanced labels. Work
+in this space spans hybrid ResNet/TCN architectures with explicit class-balancing
+\citep{abedi2021improving}, in-the-wild engagement prediction and localisation
+\citep{kaur2018prediction}, unobtrusive assessment of distance learners
+\citep{booth2017active}, and depth-sensor-based attention estimation from facial
+and body features \citep{zaletelj2017predicting}.
+
+\textbf{Facial feature extraction.} The Facial Action Coding System
+\citep{ekman1978facial} established the anatomically-grounded vocabulary of
+facial movement that modern blendshape representations approximate. We extract
+features with MediaPipe \citep{lugaresi2019mediapipe}, whose Face Landmarker
+builds on real-time monocular face-mesh geometry \citep{kartynnik2019real} to
+produce 52 blendshape coefficients on commodity CPUs; OpenFace
+\citep{baltru2018openface} is the established alternative toolkit, which we do
+not use here because its per-frame cost is incompatible with our latency budget.
+
+\textbf{Adaptive and user-modelling interfaces.} Adapting an interface to an
+inferred model of the user is a long-standing goal \citep{fischer2001user}, and
+SUPPLE \citep{gajos2010automatically} demonstrated that automatically generated,
+personalised interfaces can measurably outperform manually designed ones.
+Adaptation carries a well-documented cost: unpredictable interface change
+violates the consistency and visibility principles articulated by Norman
+\citep{norman2013design}. Our confidence gate and hysteresis mechanism
+(Section~\ref{sec:robustness}) exist specifically to bound that cost, and our
+peripheral, non-modal presentation of adaptations follows the peripheral-
+interaction design tradition \citep{bakker2015peripheral}. McDuff and Czerwinski
+\citep{mcduff2018designing} survey the design space for emotionally responsive
+agents and the risks of acting on noisy affect estimates.
 
 \textbf{Explainable AI in adaptive systems.} SHAP \citep{lundberg2017shap}
 provides a unified, game-theoretically-grounded framework for instance-level
 feature attribution and has become a standard tool for post-hoc explanation of
-tree-based and neural models alike. We use SHAP's TreeExplainer variant, which
-computes exact attributions for tree ensembles in low-order polynomial time,
-making it practical for real-time use.
+tree-based and neural models alike, alongside earlier local surrogate approaches
+such as LIME \citep{ribeiro2016should}. We use SHAP's TreeExplainer variant,
+which computes exact attributions for tree ensembles in low-order polynomial
+time, making it practical for real-time use. The broader case for explainability
+as a system requirement rather than a diagnostic afterthought is set out by the
+DARPA XAI programme \citep{gunning2019darpa}; Miller \citep{miller2019explanation}
+argues from the social sciences that useful explanations are contrastive and
+selective rather than exhaustive, and Wang et al.\ \citep{wang2019designing}
+translate that into concrete design guidance for user-facing XAI. Our decision to
+surface only the top-$k$ attributions for the single leading dimension, rather
+than all attributions for all four, follows directly from that guidance. Trust in
+automation is itself moderated by many factors beyond accuracy
+\citep{hancock2011meta}, which is why we treat the trust scale as a planned
+measurement rather than an assumed benefit.
+
+\textbf{Model families.} Our production classifiers are gradient-boosted decision
+trees \citep{ke2017lightgbm}, chosen for exact-attribution compatibility with
+TreeExplainer and for CPU inference well inside our latency budget. Our
+multi-task comparison model uses self-attention \citep{vaswani2017attention} over
+the per-frame feature sequence.
 
 \textbf{Ordinal regression with neural networks.} CORAL \citep{cao2020coral}
 reframes $K$-level ordinal classification as $K-1$ rank-consistent binary
@@ -509,46 +559,126 @@ improvement, and specify the human-subject evaluation required to make the
 latter claim as concrete, ready-to-execute future work.
 
 \bibliographystyle{plainnat}
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
+
+\bibitem[Abedi \& Khan(2021)]{abedi2021improving}
+Abedi, A., \& Khan, S. S. (2021). Improving state-of-the-art in detecting student engagement with ResNet and TCN hybrid network. In Proceedings of the 18th Conference on Robots and Vision (CRV) (pp. 151--157). IEEE.
+\url{https://doi.org/10.1109/CRV52889.2021.00028}
+
+\bibitem[Bakker \& Eggen(2015)]{bakker2015peripheral}
+Bakker, S., van den Hoven, E., \& Eggen, B. (2015). Peripheral interaction: Characteristics and considerations. Personal and Ubiquitous Computing, 19(1), 239--254.
+\url{https://doi.org/10.1007/s00779-014-0775-2}
+
+\bibitem[Baltru\v{s}aitis et al.(2018)]{baltru2018openface}
+Baltru\v{s}aitis, T., Zadeh, A., Lim, Y. C., \& Morency, L.-P. (2018). OpenFace 2.0: Facial behavior analysis toolkit. In Proceedings of the 13th IEEE International Conference on Automatic Face \& Gesture Recognition (FG 2018) (pp. 59--66). IEEE.
+\url{https://doi.org/10.1109/FG.2018.00019}
+
+\bibitem[Booth et al.(2017)]{booth2017active}
+Booth, B. M., Ali, A. M., Narayanan, S. S., Bennett, I., \& Farag, A. A. (2017). Toward active and unobtrusive engagement assessment of distance learners. In Proceedings of the Seventh International Conference on Affective Computing and Intelligent Interaction (ACII) (pp. 470--476). IEEE.
+\url{https://doi.org/10.1109/ACII.2017.8273641}
 
 \bibitem[Brooke(1996)]{brooke1996sus}
-Brooke, J. (1996). SUS: A ``quick and dirty'' usability scale. In \emph{Usability
-Evaluation in Industry}, 189--194.
+Brooke, J. (1996). SUS: A ``quick and dirty'' usability scale. In P. W. Jordan, B. Thomas, B. A. Weerdmeester, \& I. L. McClelland (Eds.), Usability evaluation in industry (pp. 189--194). Taylor \& Francis.
+\url{https://doi.org/10.1201/9781498710411-35}
 
 \bibitem[Cao et al.(2020)]{cao2020coral}
-Cao, W., Mirjalili, V., \& Raschka, S. (2020). Rank consistent ordinal
-regression for neural networks with application to age estimation.
-\emph{Pattern Recognition Letters}, 140, 325--331.
+Cao, W., Mirjalili, V., \& Raschka, S. (2020). Rank consistent ordinal regression for neural networks with application to age estimation. Pattern Recognition Letters, 140, 325--331.
+\url{https://doi.org/10.1016/j.patrec.2020.11.008}
 
-\bibitem[Gupta et al.(2016)]{gupta2016daisee}
-Gupta, A., D'Cunha, A., Awasthi, K., \& Balasubramanian, V. (2016). DAiSEE:
-Towards user engagement recognition in the wild. \emph{arXiv:1609.01885}.
+\bibitem[D'Mello \& Graesser(2012)]{dmello2012dynamics}
+D'Mello, S., \& Graesser, A. (2012). Dynamics of affective states during complex learning. Learning and Instruction, 22(2), 145--157.
+\url{https://doi.org/10.1016/j.learninstruc.2011.10.001}
+
+\bibitem[Dewan et al.(2019)]{dewan2019engagement}
+Dewan, M. A. A., Murshed, M., \& Lin, F. (2019). Engagement detection in online learning: A review. Smart Learning Environments, 6(1), 1--20.
+\url{https://doi.org/10.1186/s40561-018-0080-z}
+
+\bibitem[Ekman \& Friesen(1978)]{ekman1978facial}
+Ekman, P., \& Friesen, W. V. (1978). Facial action coding system: A technique for the measurement of facial movement. Consulting Psychologists Press.
+\url{https://doi.org/10.1037/t27734-000}
+
+\bibitem[Fischer(2001)]{fischer2001user}
+Fischer, G. (2001). User modeling in human--computer interaction. User Modeling and User-Adapted Interaction, 11(1--2), 65--86.
+\url{https://doi.org/10.1023/A:1011145532042}
+
+\bibitem[Gajos et al.(2010)]{gajos2010automatically}
+Gajos, K. Z., Weld, D. S., \& Wobbrock, J. O. (2010). Automatically generating personalized user interfaces with SUPPLE. Artificial Intelligence, 174(12--13), 910--950.
+\url{https://doi.org/10.1016/j.artint.2010.05.005}
+
+\bibitem[Gunning \& Aha(2019)]{gunning2019darpa}
+Gunning, D., \& Aha, D. W. (2019). DARPA's Explainable Artificial Intelligence (XAI) program. AI Magazine, 40(2), 44--58.
+\url{https://doi.org/10.1609/aimag.v40i2.2850}
 
 \bibitem[Guo et al.(2017)]{guo2017calibration}
-Guo, C., Pleiss, G., Sun, Y., \& Weinberger, K. Q. (2017). On calibration of
-modern neural networks. \emph{ICML}.
+Guo, C., Pleiss, G., Sun, Y., \& Weinberger, K. Q. (2017). On calibration of modern neural networks. In Proceedings of the 34th International Conference on Machine Learning (ICML) (pp. 1321--1330). PMLR.
+\url{https://doi.org/10.48550/arXiv.1706.04599}
+
+\bibitem[Gupta et al.(2016)]{gupta2016daisee}
+Gupta, A., D'Cunha, A., Awasthi, K., \& Balasubramanian, V. (2016). DAiSEE: Towards user engagement recognition in the wild. arXiv:1609.01885.
+\url{https://doi.org/10.48550/arXiv.1609.01885}
+
+\bibitem[Hancock et al.(2011)]{hancock2011meta}
+Hancock, P. A., Billings, D. R., Schaefer, K. E., Chen, J. Y. C., de Visser, E. J., \& Parasuraman, R. (2011). A meta-analysis of factors affecting trust in human--robot interaction. Human Factors, 53(5), 517--527.
+\url{https://doi.org/10.1177/0018720811417254}
 
 \bibitem[Hart \& Staveland(1988)]{hart1988tlx}
-Hart, S. G., \& Staveland, L. E. (1988). Development of NASA-TLX (Task Load
-Index): Results of empirical and theoretical research. \emph{Advances in
-Psychology}, 52, 139--183.
+Hart, S. G., \& Staveland, L. E. (1988). Development of NASA-TLX (Task Load Index): Results of empirical and theoretical research. Advances in Psychology, 52, 139--183.
+\url{https://doi.org/10.1016/S0166-4115(08)62386-9}
 
 \bibitem[Jian et al.(2000)]{jian2000trust}
-Jian, J.-Y., Bisantz, A. M., \& Drury, C. G. (2000). Foundations for an
-empirically determined scale of trust in automated systems. \emph{International
-Journal of Cognitive Ergonomics}, 4(1), 53--71.
+Jian, J.-Y., Bisantz, A. M., \& Drury, C. G. (2000). Foundations for an empirically determined scale of trust in automated systems. International Journal of Cognitive Ergonomics, 4(1), 53--71.
+\url{https://doi.org/10.1207/S15327566IJCE0401_04}
+
+\bibitem[Kartynnik et al.(2019)]{kartynnik2019real}
+Kartynnik, Y., Ablavatski, A., Grishchenko, I., \& Grundmann, M. (2019). Real-time facial surface geometry from monocular video on mobile GPUs. arXiv:1907.06724.
+\url{https://doi.org/10.48550/arXiv.1907.06724}
+
+\bibitem[Kaur et al.(2018)]{kaur2018prediction}
+Kaur, A., Mustafa, A., Mehta, L., \& Dhall, A. (2018). Prediction and localization of student engagement in the wild. In Proceedings of the Digital Image Computing: Techniques and Applications (DICTA) (pp. 1--8). IEEE.
+\url{https://doi.org/10.1109/DICTA.2018.8615851}
+
+\bibitem[Ke et al.(2017)]{ke2017lightgbm}
+Ke, G., Meng, Q., Finley, T., Wang, T., Chen, W., Ma, W., Ye, Q., \& Liu, T.-Y. (2017). LightGBM: A highly efficient gradient boosting decision tree. In Advances in Neural Information Processing Systems 30 (NeurIPS) (pp. 3146--3154).
+\url{https://proceedings.neurips.cc/paper/2017/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html}
+
+\bibitem[Lugaresi et al.(2019)]{lugaresi2019mediapipe}
+Lugaresi, C., Tang, J., Nash, H., McClanahan, C., Uboweja, E., Hays, M., Zhang, F., Chang, C.-L., Yong, M. G., Lee, J., Chang, W.-T., Hua, W., Georg, M., \& Grundmann, M. (2019). MediaPipe: A framework for building perception pipelines. arXiv:1906.08172.
+\url{https://doi.org/10.48550/arXiv.1906.08172}
 
 \bibitem[Lundberg \& Lee(2017)]{lundberg2017shap}
-Lundberg, S. M., \& Lee, S.-I. (2017). A unified approach to interpreting model
-predictions. \emph{NeurIPS}.
+Lundberg, S. M., \& Lee, S.-I. (2017). A unified approach to interpreting model predictions. In Advances in Neural Information Processing Systems 30 (NeurIPS) (pp. 4765--4774).
+\url{https://doi.org/10.48550/arXiv.1705.07874}
 
-\bibitem[{\color{red}Verify}(n.d.)]{daisee-cnn-imbalanced}
-\color{red}[Placeholder --- replace with the verified primary source(s) for the
-59--78\% DAiSEE per-dimension accuracy range cited in Section 2. A candidate
-identified during drafting: a CNN-based engagement-detection study addressing
-class imbalance on DAiSEE, published in the International Journal of Advanced
-Computer Science and Applications (IJACSA) -- confirm exact authors, year, and
-volume/issue before citing.]
+\bibitem[McDuff \& Czerwinski(2018)]{mcduff2018designing}
+McDuff, D., \& Czerwinski, M. (2018). Designing emotionally sentient agents. Communications of the ACM, 61(12), 74--83.
+\url{https://doi.org/10.1145/3186591}
+
+\bibitem[Miller(2019)]{miller2019explanation}
+Miller, T. (2019). Explanation in artificial intelligence: Insights from the social sciences. Artificial Intelligence, 267, 1--38.
+\url{https://doi.org/10.1016/j.artint.2018.07.007}
+
+\bibitem[Norman(2013)]{norman2013design}
+Norman, D. A. (2013). The design of everyday things (Revised and expanded ed.). Basic Books.
+
+\bibitem[Picard(1997)]{picard1997affective}
+Picard, R. W. (1997). Affective computing. MIT Press.
+\url{https://doi.org/10.7551/mitpress/1140.001.0001}
+
+\bibitem[Ribeiro et al.(2016)]{ribeiro2016should}
+Ribeiro, M. T., Singh, S., \& Guestrin, C. (2016). ``Why should I trust you?'': Explaining the predictions of any classifier. In Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining (pp. 1135--1144). ACM.
+\url{https://doi.org/10.1145/2939672.2939778}
+
+\bibitem[Vaswani et al.(2017)]{vaswani2017attention}
+Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, \L{}., \& Polosukhin, I. (2017). Attention is all you need. In Advances in Neural Information Processing Systems 30 (NeurIPS) (pp. 5998--6008).
+\url{https://doi.org/10.48550/arXiv.1706.03762}
+
+\bibitem[Wang et al.(2019)]{wang2019designing}
+Wang, D., Yang, Q., Abdul, A., \& Lim, B. Y. (2019). Designing theory-driven user-centric explainable AI. In Proceedings of the 2019 CHI Conference on Human Factors in Computing Systems (pp. 1--15). ACM.
+\url{https://doi.org/10.1145/3290605.3300831}
+
+\bibitem[Zaletelj \& Ko\v{s}ir(2017)]{zaletelj2017predicting}
+Zaletelj, J., \& Ko\v{s}ir, A. (2017). Predicting students' attention in the classroom from Kinect facial and body features. EURASIP Journal on Image and Video Processing, 2017(1), 1--12.
+\url{https://doi.org/10.1186/s13640-017-0228-8}
 
 \end{thebibliography}
 
