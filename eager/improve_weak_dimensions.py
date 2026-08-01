@@ -158,6 +158,29 @@ def score(y: np.ndarray, p: np.ndarray, threshold: float) -> dict:
     }
 
 
+def oof_probabilities(make, resample, X: np.ndarray, y: np.ndarray, n_splits: int = 5):
+    """Out-of-fold probabilities over the pooled training set.
+
+    Needed whenever Train and Validation are pooled for fitting: Validation is
+    then part of the training data, so scoring or threshold-selecting on it
+    measures memorisation rather than generalisation. Each fold is resampled
+    independently, inside the fold, so resampling cannot leak across folds
+    either.
+    """
+    from sklearn.model_selection import StratifiedKFold
+
+    oof = np.zeros(len(y), dtype=float)
+    skf = StratifiedKFold(n_splits=n_splits, shuffle=True, random_state=SEED)
+    for tr_idx, va_idx in skf.split(X, y):
+        Xtr, ytr = X[tr_idx], y[tr_idx]
+        if resample is not None:
+            Xtr, ytr = resample(Xtr, ytr)
+        m = make()
+        m.fit(Xtr, ytr)
+        oof[va_idx] = m.predict_proba(X[va_idx])[:, 1]
+    return oof
+
+
 def run_dimension(dim: str, data: dict, pool_train_val: bool) -> dict:
     y = {
         s: (data[s]["labels"][dim].to_numpy() >= HIGH_THRESHOLD).astype(int)
@@ -178,8 +201,14 @@ def run_dimension(dim: str, data: dict, pool_train_val: bool) -> dict:
                     Xf, yf = (X_fit, y_fit) if resample is None else resample(X_fit, y_fit)
                     model = make()
                     model.fit(Xf, yf)
-                    p_va = model.predict_proba(X["Validation"])[:, 1]
                     p_te = model.predict_proba(X["Test"])[:, 1]
+                    # Selection signal must come from data the model did not fit.
+                    if pool_train_val:
+                        y_sel = y_fit
+                        p_sel = oof_probabilities(make, resample, X_fit, y_fit)
+                    else:
+                        y_sel = y["Validation"]
+                        p_sel = model.predict_proba(X["Validation"])[:, 1]
                 except Exception as exc:
                     attempts.append({
                         "aggregation": agg_name, "model": model_name,
@@ -187,13 +216,16 @@ def run_dimension(dim: str, data: dict, pool_train_val: bool) -> dict:
                     })
                     continue
 
-                t = best_threshold(y["Validation"], p_va)
+                t = best_threshold(y_sel, p_sel)
+                p_va, y_va_sel = p_sel, y_sel
                 attempts.append({
                     "aggregation": agg_name,
                     "model": model_name,
                     "resampler": res_name,
                     "n_features": int(X_fit.shape[1]),
-                    "validation": score(y["Validation"], p_va, t),
+                    "selection_source": "out-of-fold on Train+Validation" if pool_train_val
+                                        else "held-out Validation",
+                    "validation": score(y_va_sel, p_va, t),
                     "test_at_0.5": score(y["Test"], p_te, 0.5),
                     "test_at_val_threshold": score(y["Test"], p_te, t),
                     "test_oracle_threshold": score(
@@ -201,7 +233,7 @@ def run_dimension(dim: str, data: dict, pool_train_val: bool) -> dict:
                 })
 
     valid = [a for a in attempts if "error" not in a]
-    # Validation macro-F1 selects; ties broken by Validation AUC so a config that
+    # Selection macro-F1 decides; ties broken by Validation AUC so a config that
     # merely lands a lucky threshold does not beat one that discriminates better.
     best = max(
         valid,

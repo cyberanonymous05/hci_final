@@ -1,0 +1,142 @@
+{
+  "protocol": "DAiSEE-trained per-dimension classifiers applied unchanged to an independent open dataset. No fine-tuning, no re-calibration, no threshold re-selection.",
+  "caveats": [
+    "single frames, not 10-second clips: temporal features undefined",
+    "categorical taxonomy, not DAiSEE's ordinal intensity scale",
+    "Boredom excluded: no defensible mapping onto DAiSEE's scale"
+  ],
+  "provenance": {
+    "source": "kaggle:joyee19/studentengagement",
+    "root": "/tmp/se/Student-engagement-dataset",
+    "images_found": 2120,
+    "images_used": 2002,
+    "dropped_unreadable": 0,
+    "dropped_no_face": 118,
+    "feature_dim": 57,
+    "class_counts": {
+      "bored": 351,
+      "confused": 369,
+      "drowsy": 232,
+      "engaged": 347,
+      "frustrated": 343,
+      "looking away": 360
+    },
+    "seconds": 17.68
+  },
+  "dimensions": {
+    "Engagement": {
+      "n": 2002,
+      "positive_rate": 0.528971028971029,
+      "accuracy": 0.521978021978022,
+      "balanced_accuracy": 0.5008822024419284,
+      "macro_f1": 0.43460596966035,
+      "mcc": 0.0025703636693168515,
+      "roc_auc": 0.5459331068246019,
+      "brier": 0.34162757996873416,
+      "ece": 0.2934676271375011,
+      "majority_baseline_accuracy": 0.528971028971029,
+      "majority_baseline_macro_f1": 0.3459653707938582,
+      "per_class": {
+        "low": {
+          "precision": 0.4742647058823529,
+          "recall": 0.13679745493107104,
+          "f1": 0.2123456790123457,
+          "support": 943
+        },
+        "high": {
+          "precision": 0.5294797687861271,
+          "recall": 0.8649669499527857,
+          "f1": 0.6568662603083543,
+          "support": 1059
+        }
+      },
+      "confusion_matrix": [
+        [
+          129,
+          814
+        ],
+        [
+          143,
+          916
+        ]
+      ],
+      "excluded_unmapped_images": 0
+    },
+    "Confusion": {
+      "n": 1299,
+      "positive_rate": 0.2840646651270208,
+      "accuracy": 0.7128560431100847,
+      "balanced_accuracy": 0.49866684150712476,
+      "macro_f1": 0.41877103013945116,
+      "mcc": -0.017733381168786082,
+      "roc_auc": 0.42052626977882684,
+      "brier": 0.2610248285594895,
+      "ece": 0.2329308910055643,
+      "majority_baseline_accuracy": 0.7159353348729792,
+      "majority_baseline_macro_f1": 0.41722745625841184,
+      "per_class": {
+        "low": {
+          "precision": 0.7153905645784996,
+          "recall": 0.9946236559139785,
+          "f1": 0.832208726945569,
+          "support": 930
+        },
+        "high": {
+          "precision": 0.16666666666666666,
+          "recall": 0.0027100271002710027,
+          "f1": 0.005333333333333333,
+          "support": 369
+        }
+      },
+      "confusion_matrix": [
+        [
+          925,
+          5
+        ],
+        [
+          368,
+          1
+        ]
+      ],
+      "excluded_unmapped_images": 703
+    },
+    "Frustration": {
+      "n": 1273,
+      "positive_rate": 0.2694422623723488,
+      "accuracy": 0.7329143754909663,
+      "balanced_accuracy": 0.5043731778425656,
+      "macro_f1": 0.4313977929584866,
+      "mcc": 0.08003006712131716,
+      "roc_auc": 0.5621837675162231,
+      "brier": 0.2236628550608087,
+      "ece": 0.1619652753573298,
+      "majority_baseline_accuracy": 0.7305577376276512,
+      "majority_baseline_macro_f1": 0.4221516114389469,
+      "per_class": {
+        "low": {
+          "precision": 0.7322834645669292,
+          "recall": 1.0,
+          "f1": 0.8454545454545455,
+          "support": 930
+        },
+        "high": {
+          "precision": 1.0,
+          "recall": 0.008746355685131196,
+          "f1": 0.017341040462427744,
+          "support": 343
+        }
+      },
+      "confusion_matrix": [
+        [
+          930,
+          0
+        ],
+        [
+          340,
+          3
+        ]
+      ],
+      "excluded_unmapped_images": 729
+    }
+  }
+}

@@ -1,0 +1,5919 @@
+{
+  "protocol": "Levers selected on Validation, reported on Test. The oracle threshold is a labelled upper bound, not a claimable result.",
+  "seed": 42,
+  "pool_train_val": true,
+  "dimensions": {
+    "Engagement": {
+      "n_test": 1784,
+      "test_positive_rate": 0.9506726457399103,
+      "n_attempts": 48,
+      "n_failed": 0,
+      "attempts": [
+        {
+          "aggregation": "mean",
+          "model": "lightgbm_default",
+          "resampler": "class_weight",
+          "n_features": 57,
+          "validation": {
+            "threshold": 0.19,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.596364345621221,
+            "mcc": 0.19703529601718514,
+            "roc_auc": 0.7356480488850772
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.19,
+            "macro_f1": 0.528416600581549,
+            "mcc": 0.12992373016660275,
+            "roc_auc": 0.7356480488850772
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.615,
+            "macro_f1": 0.6160705108438689,
+            "mcc": 0.2324642805882559,
+            "roc_auc": 0.7356480488850772
+          }
+        },
+        {
+          "aggregation": "mean",
+          "model": "lightgbm_default",
+          "resampler": "smote",
+          "n_features": 57,
+          "validation": {
+            "threshold": 0.3212,
+            "macro_f1": 0.9879137834582069,
+            "mcc": 0.9759737756029024,
+            "roc_auc": 0.9997615163742858
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.6064292467696186,
+            "mcc": 0.2222941488791044,
+            "roc_auc": 0.7261537843053174
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.3212,
+            "macro_f1": 0.6142440004426775,
+            "mcc": 0.2285377781241507,
+            "roc_auc": 0.7261537843053174
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.3365,
+            "macro_f1": 0.6234723413379074,
+            "mcc": 0.24694468267581476,
+            "roc_auc": 0.7261537843053174
+          }
+        },
+        {
+          "aggregation": "mean",
+          "model": "lightgbm_default",
+          "resampler": "undersample",
+          "n_features": 57,
+          "validation": {
+            "threshold": 0.0402,
+            "macro_f1": 0.7287503996163682,
+            "mcc": 0.5190405230435506,
+            "roc_auc": 0.905097825983268
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.48537482094935935,
+            "mcc": 0.16700136078669814,
+            "roc_auc": 0.7581207118353345
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.0402,
+            "macro_f1": 0.5722207235560351,
+            "mcc": 0.14607438902904105,
+            "roc_auc": 0.7581207118353345
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.0108,
+            "macro_f1": 0.5909267294599075,
+            "mcc": 0.19742836811446,
+            "roc_auc": 0.7581207118353345
+          }
+        },
+        {
+          "aggregation": "mean",
+          "model": "lightgbm_shallow",
+          "resampler": "class_weight",
+          "n_features": 57,
+          "validation": {
+            "threshold": 0.3079,
+            "macro_f1": 0.8027190876350541,
+            "mcc": 0.6224042571378987,
+            "roc_auc": 0.9444333152085779
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.583953775735742,
+            "mcc": 0.22882479053296914,
+            "roc_auc": 0.7780606775300171
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.3079,
+            "macro_f1": 0.6311956951026856,
+            "mcc": 0.26370652910589687,
+            "roc_auc": 0.7780606775300171
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.2965,
+            "macro_f1": 0.6424638962569997,
+            "mcc": 0.2849341410524099,
+            "roc_auc": 0.7780606775300171
+          }
+        },
+        {
+          "aggregation": "mean",
+          "model": "lightgbm_shallow",
+          "resampler": "smote",
+          "n_features": 57,
+          "validation": {
+            "threshold": 0.337,
+            "macro_f1": 0.7166352111045684,
+            "mcc": 0.4461359222991079,
+            "roc_auc": 0.8817264306632707
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5734535642313079,
+            "mcc": 0.1848882902189719,
+            "roc_auc": 0.7273129288164666
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.337,
+            "macro_f1": 0.5984599333767603,
+            "mcc": 0.20534067514380808,
+            "roc_auc": 0.7273129288164666
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.2087,
+            "macro_f1": 0.6199605900836129,
+            "mcc": 0.24334264803730793,
+            "roc_auc": 0.7273129288164666
+          }
+        },
+        {
+          "aggregation": "mean",
+          "model": "lightgbm_shallow",
+          "resampler": "undersample",
+          "n_features": 57,
+          "validation": {
+            "threshold": 0.1135,
+            "macro_f1": 0.6548255960365306,
+            "mcc": 0.3179029842007199,
+            "roc_auc": 0.8406595503152754
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.4941633058440316,
+            "mcc": 0.1613881352022215,
+            "roc_auc": 0.7534573327615781
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.1135,
+            "macro_f1": 0.5853426547604722,
+            "mcc": 0.170724191491539,
+            "roc_auc": 0.7534573327615781
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.1261,
+            "macro_f1": 0.5949460643157003,
+            "mcc": 0.1906095966352925,
+            "roc_auc": 0.7534573327615781
+          }
+        },
+        {
+          "aggregation": "mean",
+          "model": "lightgbm_deep",
+          "resampler": "class_weight",
+          "n_features": 57,
+          "validation": {
+            "threshold": 0.6534,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5795216094936695,
+            "mcc": 0.17836464763878085,
+            "roc_auc": 0.7477755145797598
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.6534,
+            "macro_f1": 0.5910962816003847,
+            "mcc": 0.18446950449550728,
+            "roc_auc": 0.7477755145797598
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.8036,
+            "macro_f1": 0.6389232464524254,
+            "mcc": 0.28380599041766585,
+            "roc_auc": 0.7477755145797598
+          }
+        },
+        {
+          "aggregation": "mean",
+          "model": "lightgbm_deep",
+          "resampler": "smote",
+          "n_features": 57,
+          "validation": {
+            "threshold": 0.6028,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5998803827751196,
+            "mcc": 0.20768177138463306,
+            "roc_auc": 0.7322510184391081
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.6028,
+            "macro_f1": 0.6040717287092383,
+            "mcc": 0.222712972321273,
+            "roc_auc": 0.7322510184391081
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.372,
+            "macro_f1": 0.6266087034714352,
+            "mcc": 0.2543543321076072,
+            "roc_auc": 0.7322510184391081
+          }
+        },
+        {
+          "aggregation": "mean",
+          "model": "lightgbm_deep",
+          "resampler": "undersample",
+          "n_features": 57,
+          "validation": {
+            "threshold": 0.0033,
+            "macro_f1": 0.8041433320147954,
+            "mcc": 0.6644280932010359,
+            "roc_auc": 0.9343359184958361
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.4919592602519432,
+            "mcc": 0.15548172894764278,
+            "roc_auc": 0.7588309391080618
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.0033,
+            "macro_f1": 0.5853517472500743,
+            "mcc": 0.1715557230573986,
+            "roc_auc": 0.7588309391080618
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.01,
+            "macro_f1": 0.5936096873782334,
+            "mcc": 0.18911976564414004,
+            "roc_auc": 0.7588309391080618
+          }
+        },
+        {
+          "aggregation": "mean",
+          "model": "random_forest",
+          "resampler": "class_weight",
+          "n_features": 57,
+          "validation": {
+            "threshold": 0.7691,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.48735632183908045,
+            "mcc": 0.0,
+            "roc_auc": 0.7560536824614066
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.7691,
+            "macro_f1": 0.5860788863109049,
+            "mcc": 0.20324965196369624,
+            "roc_auc": 0.7560536824614066
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.8445,
+            "macro_f1": 0.6221739821040928,
+            "mcc": 0.24740746000277425,
+            "roc_auc": 0.7560536824614066
+          }
+        },
+        {
+          "aggregation": "mean",
+          "model": "random_forest",
+          "resampler": "smote",
+          "n_features": 57,
+          "validation": {
+            "threshold": 0.6187,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.6027315914489311,
+            "mcc": 0.20782529633678665,
+            "roc_auc": 0.7590620979845626
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.6187,
+            "macro_f1": 0.5635350797952424,
+            "mcc": 0.16811605842156777,
+            "roc_auc": 0.7590620979845626
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.4599,
+            "macro_f1": 0.6081691028118535,
+            "mcc": 0.21638615091344834,
+            "roc_auc": 0.7590620979845626
+          }
+        },
+        {
+          "aggregation": "mean",
+          "model": "random_forest",
+          "resampler": "undersample",
+          "n_features": 57,
+          "validation": {
+            "threshold": 0.2337,
+            "macro_f1": 0.7889736647797194,
+            "mcc": 0.6278124400450575,
+            "roc_auc": 0.9446407959629491
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.48522197947153634,
+            "mcc": 0.17421647884975014,
+            "roc_auc": 0.7467771762435678
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.2337,
+            "macro_f1": 0.5689915966386555,
+            "mcc": 0.1382524581469071,
+            "roc_auc": 0.7467771762435678
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.2739,
+            "macro_f1": 0.5908670699726936,
+            "mcc": 0.18562265931922597,
+            "roc_auc": 0.7467771762435678
+          }
+        },
+        {
+          "aggregation": "mean",
+          "model": "extra_trees",
+          "resampler": "class_weight",
+          "n_features": 57,
+          "validation": {
+            "threshold": 1.0,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.48735632183908045,
+            "mcc": 0.0,
+            "roc_auc": 0.7658427583619211
+          },
+          "test_at_val_threshold": {
+            "threshold": 1.0,
+            "macro_f1": 0.04700854700854701,
+            "mcc": 0.0,
+            "roc_auc": 0.7658427583619211
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.8566,
+            "macro_f1": 0.6132478719879579,
+            "mcc": 0.23358245847461076,
+            "roc_auc": 0.7658427583619211
+          }
+        },
+        {
+          "aggregation": "mean",
+          "model": "extra_trees",
+          "resampler": "smote",
+          "n_features": 57,
+          "validation": {
+            "threshold": 1.0,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.6127170868347339,
+            "mcc": 0.2258030006082953,
+            "roc_auc": 0.7889251447255575
+          },
+          "test_at_val_threshold": {
+            "threshold": 1.0,
+            "macro_f1": 0.04700854700854701,
+            "mcc": 0.0,
+            "roc_auc": 0.7889251447255575
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.4588,
+            "macro_f1": 0.6204157196348286,
+            "mcc": 0.24737403907676764,
+            "roc_auc": 0.7889251447255575
+          }
+        },
+        {
+          "aggregation": "mean",
+          "model": "extra_trees",
+          "resampler": "undersample",
+          "n_features": 57,
+          "validation": {
+            "threshold": 0.0033,
+            "macro_f1": 0.9949278577386551,
+            "mcc": 0.9899067576453289,
+            "roc_auc": 0.9996041171813144
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.4951856553557475,
+            "mcc": 0.1696822881082913,
+            "roc_auc": 0.7610855756861064
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.0033,
+            "macro_f1": 0.48735632183908045,
+            "mcc": 0.0,
+            "roc_auc": 0.7610855756861064
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.3115,
+            "macro_f1": 0.6066837914468388,
+            "mcc": 0.2247250252938568,
+            "roc_auc": 0.7610855756861064
+          }
+        },
+        {
+          "aggregation": "mean",
+          "model": "logistic",
+          "resampler": "class_weight",
+          "n_features": 57,
+          "validation": {
+            "threshold": 0.2577,
+            "macro_f1": 0.5892514017514018,
+            "mcc": 0.18946100608061836,
+            "roc_auc": 0.6991242881263773
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5376395534290271,
+            "mcc": 0.2059480259989742,
+            "roc_auc": 0.7873539343910806
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.2577,
+            "macro_f1": 0.6199356652763277,
+            "mcc": 0.24036409191200864,
+            "roc_auc": 0.7873539343910806
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.3166,
+            "macro_f1": 0.626166202731696,
+            "mcc": 0.26055166014910636,
+            "roc_auc": 0.7873539343910806
+          }
+        },
+        {
+          "aggregation": "mean_std",
+          "model": "lightgbm_default",
+          "resampler": "class_weight",
+          "n_features": 114,
+          "validation": {
+            "threshold": 0.4405,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.577048072827827,
+            "mcc": 0.16285303788707467,
+            "roc_auc": 0.790851468696398
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.4405,
+            "macro_f1": 0.555027722668058,
+            "mcc": 0.125260086325766,
+            "roc_auc": 0.790851468696398
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.6682,
+            "macro_f1": 0.632669149267868,
+            "mcc": 0.26857448995889116,
+            "roc_auc": 0.790851468696398
+          }
+        },
+        {
+          "aggregation": "mean_std",
+          "model": "lightgbm_default",
+          "resampler": "smote",
+          "n_features": 114,
+          "validation": {
+            "threshold": 0.5619,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5861648720700758,
+            "mcc": 0.17249980608855117,
+            "roc_auc": 0.7409077508576329
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.5619,
+            "macro_f1": 0.5989500889137637,
+            "mcc": 0.1988651753281155,
+            "roc_auc": 0.7409077508576329
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.432,
+            "macro_f1": 0.5996013359809493,
+            "mcc": 0.2022013208861937,
+            "roc_auc": 0.7409077508576329
+          }
+        },
+        {
+          "aggregation": "mean_std",
+          "model": "lightgbm_default",
+          "resampler": "undersample",
+          "n_features": 114,
+          "validation": {
+            "threshold": 0.0269,
+            "macro_f1": 0.7749040721547306,
+            "mcc": 0.5960366931912463,
+            "roc_auc": 0.9212431674441233
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.49940245478036177,
+            "mcc": 0.19944965873422643,
+            "roc_auc": 0.7814242066895368
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.0269,
+            "macro_f1": 0.6133254156769596,
+            "mcc": 0.22916770530897335,
+            "roc_auc": 0.7814242066895368
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.0305,
+            "macro_f1": 0.6160885381974689,
+            "mcc": 0.23534271791988892,
+            "roc_auc": 0.7814242066895368
+          }
+        },
+        {
+          "aggregation": "mean_std",
+          "model": "lightgbm_shallow",
+          "resampler": "class_weight",
+          "n_features": 114,
+          "validation": {
+            "threshold": 0.2801,
+            "macro_f1": 0.8304151337966957,
+            "mcc": 0.6678792599753172,
+            "roc_auc": 0.9604546451840617
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5925669000380636,
+            "mcc": 0.25256050295914717,
+            "roc_auc": 0.808144832761578
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.2801,
+            "macro_f1": 0.6174957118353345,
+            "mcc": 0.23499142367066894,
+            "roc_auc": 0.808144832761578
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.3722,
+            "macro_f1": 0.6227630126341543,
+            "mcc": 0.2568713225152987,
+            "roc_auc": 0.808144832761578
+          }
+        },
+        {
+          "aggregation": "mean_std",
+          "model": "lightgbm_shallow",
+          "resampler": "smote",
+          "n_features": 114,
+          "validation": {
+            "threshold": 0.3405,
+            "macro_f1": 0.7543932458037795,
+            "mcc": 0.5170492314425221,
+            "roc_auc": 0.9097482566846959
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5659716533056083,
+            "mcc": 0.1657752642525032,
+            "roc_auc": 0.7360232632933106
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.3405,
+            "macro_f1": 0.5957195014478157,
+            "mcc": 0.19205847111207738,
+            "roc_auc": 0.7360232632933106
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.2732,
+            "macro_f1": 0.6062256530791211,
+            "mcc": 0.21842394161462164,
+            "roc_auc": 0.7360232632933106
+          }
+        },
+        {
+          "aggregation": "mean_std",
+          "model": "lightgbm_shallow",
+          "resampler": "undersample",
+          "n_features": 114,
+          "validation": {
+            "threshold": 0.1506,
+            "macro_f1": 0.6685366340765737,
+            "mcc": 0.3697460751560216,
+            "roc_auc": 0.8518682807238455
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.497861046248143,
+            "mcc": 0.19058896392255495,
+            "roc_auc": 0.7811226951114922
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.1506,
+            "macro_f1": 0.6099054283059093,
+            "mcc": 0.23414316174261626,
+            "roc_auc": 0.7811226951114922
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.0543,
+            "macro_f1": 0.6247907996599096,
+            "mcc": 0.27193177877533437,
+            "roc_auc": 0.7811226951114922
+          }
+        },
+        {
+          "aggregation": "mean_std",
+          "model": "lightgbm_deep",
+          "resampler": "class_weight",
+          "n_features": 114,
+          "validation": {
+            "threshold": 0.8765,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5591356012408644,
+            "mcc": 0.16218317874724567,
+            "roc_auc": 0.7871730274442539
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.8765,
+            "macro_f1": 0.6303685067337577,
+            "mcc": 0.2732598341764281,
+            "roc_auc": 0.7871730274442539
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.8401,
+            "macro_f1": 0.6441315844300919,
+            "mcc": 0.29145785006387215,
+            "roc_auc": 0.7871730274442539
+          }
+        },
+        {
+          "aggregation": "mean_std",
+          "model": "lightgbm_deep",
+          "resampler": "smote",
+          "n_features": 114,
+          "validation": {
+            "threshold": 0.8431,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.6052473526157737,
+            "mcc": 0.21595065681303616,
+            "roc_auc": 0.7397419060891938
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.8431,
+            "macro_f1": 0.5742531850037778,
+            "mcc": 0.17765463352240157,
+            "roc_auc": 0.7397419060891938
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.5128,
+            "macro_f1": 0.6092928423717021,
+            "mcc": 0.22287878433531014,
+            "roc_auc": 0.7397419060891938
+          }
+        },
+        {
+          "aggregation": "mean_std",
+          "model": "lightgbm_deep",
+          "resampler": "undersample",
+          "n_features": 114,
+          "validation": {
+            "threshold": 0.0033,
+            "macro_f1": 0.7981638418079096,
+            "mcc": 0.6590018604664019,
+            "roc_auc": 0.9487117114538917
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.4983344148821112,
+            "mcc": 0.1838061185057318,
+            "roc_auc": 0.7803320647512865
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.0033,
+            "macro_f1": 0.6005035466143753,
+            "mcc": 0.20267377787848334,
+            "roc_auc": 0.7803320647512865
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.0167,
+            "macro_f1": 0.6021341201900807,
+            "mcc": 0.23451037643336872,
+            "roc_auc": 0.7803320647512865
+          }
+        },
+        {
+          "aggregation": "mean_std",
+          "model": "random_forest",
+          "resampler": "class_weight",
+          "n_features": 114,
+          "validation": {
+            "threshold": 0.7712,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.48735632183908045,
+            "mcc": 0.0,
+            "roc_auc": 0.7759768975128645
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.7712,
+            "macro_f1": 0.5530140014738394,
+            "mcc": 0.1312576763244851,
+            "roc_auc": 0.7759768975128645
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.8369,
+            "macro_f1": 0.6229849407436125,
+            "mcc": 0.24770125734944173,
+            "roc_auc": 0.7759768975128645
+          }
+        },
+        {
+          "aggregation": "mean_std",
+          "model": "random_forest",
+          "resampler": "smote",
+          "n_features": 114,
+          "validation": {
+            "threshold": 0.6622,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5861648720700758,
+            "mcc": 0.17249980608855117,
+            "roc_auc": 0.7731460388078903
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.6622,
+            "macro_f1": 0.5860483267062533,
+            "mcc": 0.23166879358750378,
+            "roc_auc": 0.7731460388078903
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.5399,
+            "macro_f1": 0.6050999341953689,
+            "mcc": 0.21207642099438292,
+            "roc_auc": 0.7731460388078903
+          }
+        },
+        {
+          "aggregation": "mean_std",
+          "model": "random_forest",
+          "resampler": "undersample",
+          "n_features": 114,
+          "validation": {
+            "threshold": 0.1727,
+            "macro_f1": 0.8354545059528983,
+            "mcc": 0.6761313893964964,
+            "roc_auc": 0.9610007726869474
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.49993043449794167,
+            "mcc": 0.19270755213132468,
+            "roc_auc": 0.7758261417238421
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.1727,
+            "macro_f1": 0.5504878909161316,
+            "mcc": 0.14313688589315357,
+            "roc_auc": 0.7758261417238421
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.234,
+            "macro_f1": 0.6219093669578536,
+            "mcc": 0.24457962048826917,
+            "roc_auc": 0.7758261417238421
+          }
+        },
+        {
+          "aggregation": "mean_std",
+          "model": "extra_trees",
+          "resampler": "class_weight",
+          "n_features": 114,
+          "validation": {
+            "threshold": 1.0,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.48735632183908045,
+            "mcc": 0.0,
+            "roc_auc": 0.7960743192538592
+          },
+          "test_at_val_threshold": {
+            "threshold": 1.0,
+            "macro_f1": 0.04700854700854701,
+            "mcc": 0.0,
+            "roc_auc": 0.7960743192538592
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.834,
+            "macro_f1": 0.6518201988659709,
+            "mcc": 0.30375015052887244,
+            "roc_auc": 0.7960743192538592
+          }
+        },
+        {
+          "aggregation": "mean_std",
+          "model": "extra_trees",
+          "resampler": "smote",
+          "n_features": 114,
+          "validation": {
+            "threshold": 1.0,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.6092928423717021,
+            "mcc": 0.22287878433531014,
+            "roc_auc": 0.8018834423241854
+          },
+          "test_at_val_threshold": {
+            "threshold": 1.0,
+            "macro_f1": 0.04700854700854701,
+            "mcc": 0.0,
+            "roc_auc": 0.8018834423241854
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.5524,
+            "macro_f1": 0.6187828991904373,
+            "mcc": 0.23769754829427453,
+            "roc_auc": 0.8018834423241854
+          }
+        },
+        {
+          "aggregation": "mean_std",
+          "model": "extra_trees",
+          "resampler": "undersample",
+          "n_features": 114,
+          "validation": {
+            "threshold": 0.0033,
+            "macro_f1": 0.9983004786965183,
+            "mcc": 0.9966067185816749,
+            "roc_auc": 0.9996041171813144
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.4854232086439671,
+            "mcc": 0.1892288446383164,
+            "roc_auc": 0.7926839890651802
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.0033,
+            "macro_f1": 0.48735632183908045,
+            "mcc": 0.0,
+            "roc_auc": 0.7926839890651802
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.2525,
+            "macro_f1": 0.62826383137873,
+            "mcc": 0.25731695242869046,
+            "roc_auc": 0.7926839890651802
+          }
+        },
+        {
+          "aggregation": "mean_std",
+          "model": "logistic",
+          "resampler": "class_weight",
+          "n_features": 114,
+          "validation": {
+            "threshold": 0.2399,
+            "macro_f1": 0.6207905910188471,
+            "mcc": 0.2504708488099509,
+            "roc_auc": 0.7436921080998579
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5586998466333548,
+            "mcc": 0.24112662153533226,
+            "roc_auc": 0.8146440823327615
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.2399,
+            "macro_f1": 0.6619894743599981,
+            "mcc": 0.3250157311797043,
+            "roc_auc": 0.8146440823327615
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.2212,
+            "macro_f1": 0.6737447422429033,
+            "mcc": 0.3475192756050081,
+            "roc_auc": 0.8146440823327615
+          }
+        },
+        {
+          "aggregation": "rich",
+          "model": "lightgbm_default",
+          "resampler": "class_weight",
+          "n_features": 285,
+          "validation": {
+            "threshold": 0.6082,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5468630937261875,
+            "mcc": 0.10755856588809436,
+            "roc_auc": 0.7831930746140652
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.6082,
+            "macro_f1": 0.5636554534119991,
+            "mcc": 0.13157364922818368,
+            "roc_auc": 0.7831930746140652
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.7742,
+            "macro_f1": 0.6259844648058364,
+            "mcc": 0.26212959083230447,
+            "roc_auc": 0.7831930746140652
+          }
+        },
+        {
+          "aggregation": "rich",
+          "model": "lightgbm_default",
+          "resampler": "smote",
+          "n_features": 285,
+          "validation": {
+            "threshold": 0.7538,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5586805324300924,
+            "mcc": 0.1386319808843961,
+            "roc_auc": 0.7164451114922813
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.7538,
+            "macro_f1": 0.5854408970308795,
+            "mcc": 0.17332285515636517,
+            "roc_auc": 0.7164451114922813
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.6856,
+            "macro_f1": 0.5943918150814702,
+            "mcc": 0.18878840478656927,
+            "roc_auc": 0.7164451114922813
+          }
+        },
+        {
+          "aggregation": "rich",
+          "model": "lightgbm_default",
+          "resampler": "undersample",
+          "n_features": 285,
+          "validation": {
+            "threshold": 0.0201,
+            "macro_f1": 0.7985249987815661,
+            "mcc": 0.6513821961107343,
+            "roc_auc": 0.9327714659111506
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5066528502679576,
+            "mcc": 0.19248051281205297,
+            "roc_auc": 0.7763052101200685
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.0201,
+            "macro_f1": 0.6061199659897499,
+            "mcc": 0.2130106190593611,
+            "roc_auc": 0.7763052101200685
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.0607,
+            "macro_f1": 0.6122780327533527,
+            "mcc": 0.25737873445295445,
+            "roc_auc": 0.7763052101200685
+          }
+        },
+        {
+          "aggregation": "rich",
+          "model": "lightgbm_shallow",
+          "resampler": "class_weight",
+          "n_features": 285,
+          "validation": {
+            "threshold": 0.3037,
+            "macro_f1": 0.8575650935720098,
+            "mcc": 0.7307455002359267,
+            "roc_auc": 0.9724169838498888
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5946390443764787,
+            "mcc": 0.24640171874237,
+            "roc_auc": 0.7988917774442539
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.3037,
+            "macro_f1": 0.6029528583559317,
+            "mcc": 0.2059889619047504,
+            "roc_auc": 0.7988917774442539
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.3659,
+            "macro_f1": 0.6180432820469763,
+            "mcc": 0.24169117679793667,
+            "roc_auc": 0.7988917774442539
+          }
+        },
+        {
+          "aggregation": "rich",
+          "model": "lightgbm_shallow",
+          "resampler": "smote",
+          "n_features": 285,
+          "validation": {
+            "threshold": 0.4061,
+            "macro_f1": 0.7763958081350599,
+            "mcc": 0.5603689932845191,
+            "roc_auc": 0.9335250741684077
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5869102814709509,
+            "mcc": 0.18060556369144093,
+            "roc_auc": 0.729014794168096
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.4061,
+            "macro_f1": 0.5931556618636529,
+            "mcc": 0.18655712064846833,
+            "roc_auc": 0.729014794168096
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.3927,
+            "macro_f1": 0.6008509389671362,
+            "mcc": 0.20319210281218464,
+            "roc_auc": 0.729014794168096
+          }
+        },
+        {
+          "aggregation": "rich",
+          "model": "lightgbm_shallow",
+          "resampler": "undersample",
+          "n_features": 285,
+          "validation": {
+            "threshold": 0.1483,
+            "macro_f1": 0.692758132240603,
+            "mcc": 0.41827509540190344,
+            "roc_auc": 0.8730694750498431
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.502125943711917,
+            "mcc": 0.18773554878243,
+            "roc_auc": 0.765403891509434
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.1483,
+            "macro_f1": 0.6063524108025605,
+            "mcc": 0.2285458519680232,
+            "roc_auc": 0.765403891509434
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.1257,
+            "macro_f1": 0.6116952170309874,
+            "mcc": 0.2309877082088499,
+            "roc_auc": 0.765403891509434
+          }
+        },
+        {
+          "aggregation": "rich",
+          "model": "lightgbm_deep",
+          "resampler": "class_weight",
+          "n_features": 285,
+          "validation": {
+            "threshold": 0.9299,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.528416600581549,
+            "mcc": 0.12992373016660275,
+            "roc_auc": 0.7856453687821612
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.9299,
+            "macro_f1": 0.6136019059995668,
+            "mcc": 0.2421949182080592,
+            "roc_auc": 0.7856453687821612
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.8833,
+            "macro_f1": 0.6208834314657549,
+            "mcc": 0.24218389889379088,
+            "roc_auc": 0.7856453687821612
+          }
+        },
+        {
+          "aggregation": "rich",
+          "model": "lightgbm_deep",
+          "resampler": "smote",
+          "n_features": 285,
+          "validation": {
+            "threshold": 0.8999,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.556758833548916,
+            "mcc": 0.14901227412222476,
+            "roc_auc": 0.7078553816466553
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.8999,
+            "macro_f1": 0.5701741861793261,
+            "mcc": 0.16105687755862616,
+            "roc_auc": 0.7078553816466553
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.5932,
+            "macro_f1": 0.5739013150500168,
+            "mcc": 0.16980405380041827,
+            "roc_auc": 0.7078553816466553
+          }
+        },
+        {
+          "aggregation": "rich",
+          "model": "lightgbm_deep",
+          "resampler": "undersample",
+          "n_features": 285,
+          "validation": {
+            "threshold": 0.0033,
+            "macro_f1": 0.7633464299514937,
+            "mcc": 0.6100001080487008,
+            "roc_auc": 0.952598994553034
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5100786449136906,
+            "mcc": 0.20327231437629684,
+            "roc_auc": 0.767353666380789
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.0033,
+            "macro_f1": 0.5959360641946547,
+            "mcc": 0.19448988511248205,
+            "roc_auc": 0.767353666380789
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.0067,
+            "macro_f1": 0.607607043968875,
+            "mcc": 0.22831701845946403,
+            "roc_auc": 0.767353666380789
+          }
+        },
+        {
+          "aggregation": "rich",
+          "model": "random_forest",
+          "resampler": "class_weight",
+          "n_features": 285,
+          "validation": {
+            "threshold": 0.7826,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.48735632183908045,
+            "mcc": 0.0,
+            "roc_auc": 0.7620269618353345
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.7826,
+            "macro_f1": 0.5475129815629525,
+            "mcc": 0.10981774162587642,
+            "roc_auc": 0.7620269618353345
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.8848,
+            "macro_f1": 0.596656985911639,
+            "mcc": 0.23760365498037767,
+            "roc_auc": 0.7620269618353345
+          }
+        },
+        {
+          "aggregation": "rich",
+          "model": "random_forest",
+          "resampler": "smote",
+          "n_features": 285,
+          "validation": {
+            "threshold": 0.6689,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5754866393602497,
+            "mcc": 0.15463690005851777,
+            "roc_auc": 0.7753035216552314
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.6689,
+            "macro_f1": 0.5786699813548788,
+            "mcc": 0.21262815033808852,
+            "roc_auc": 0.7753035216552314
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.5567,
+            "macro_f1": 0.5919155632316254,
+            "mcc": 0.18499619396625216,
+            "roc_auc": 0.7753035216552314
+          }
+        },
+        {
+          "aggregation": "rich",
+          "model": "random_forest",
+          "resampler": "undersample",
+          "n_features": 285,
+          "validation": {
+            "threshold": 0.1826,
+            "macro_f1": 0.846181335951157,
+            "mcc": 0.6987809194482603,
+            "roc_auc": 0.9656035066632325
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.4911560129669846,
+            "mcc": 0.19116365892153156,
+            "roc_auc": 0.7753202722984561
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.1826,
+            "macro_f1": 0.525126437747797,
+            "mcc": 0.09241885674462422,
+            "roc_auc": 0.7753202722984561
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.2472,
+            "macro_f1": 0.6082814503162562,
+            "mcc": 0.2171352593064969,
+            "roc_auc": 0.7753202722984561
+          }
+        },
+        {
+          "aggregation": "rich",
+          "model": "extra_trees",
+          "resampler": "class_weight",
+          "n_features": 285,
+          "validation": {
+            "threshold": 1.0,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.48735632183908045,
+            "mcc": 0.0,
+            "roc_auc": 0.796315528516295
+          },
+          "test_at_val_threshold": {
+            "threshold": 1.0,
+            "macro_f1": 0.04700854700854701,
+            "mcc": 0.0,
+            "roc_auc": 0.796315528516295
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.859,
+            "macro_f1": 0.638863976083707,
+            "mcc": 0.2871675977537697,
+            "roc_auc": 0.796315528516295
+          }
+        },
+        {
+          "aggregation": "rich",
+          "model": "extra_trees",
+          "resampler": "smote",
+          "n_features": 285,
+          "validation": {
+            "threshold": 1.0,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.6008412762339463,
+            "mcc": 0.220714898144507,
+            "roc_auc": 0.784657080831904
+          },
+          "test_at_val_threshold": {
+            "threshold": 1.0,
+            "macro_f1": 0.04700854700854701,
+            "mcc": 0.0,
+            "roc_auc": 0.784657080831904
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.6017,
+            "macro_f1": 0.610927125571477,
+            "mcc": 0.22970949042052083,
+            "roc_auc": 0.784657080831904
+          }
+        },
+        {
+          "aggregation": "rich",
+          "model": "extra_trees",
+          "resampler": "undersample",
+          "n_features": 285,
+          "validation": {
+            "threshold": 0.01,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.4962937643390817,
+            "mcc": 0.19630364368129066,
+            "roc_auc": 0.7920273638507718
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.01,
+            "macro_f1": 0.48735632183908045,
+            "mcc": 0.0,
+            "roc_auc": 0.7920273638507718
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.2898,
+            "macro_f1": 0.6247833307949493,
+            "mcc": 0.2533436152537803,
+            "roc_auc": 0.7920273638507718
+          }
+        },
+        {
+          "aggregation": "rich",
+          "model": "logistic",
+          "resampler": "class_weight",
+          "n_features": 285,
+          "validation": {
+            "threshold": 0.2339,
+            "macro_f1": 0.6369900531083045,
+            "mcc": 0.28592291637104267,
+            "roc_auc": 0.7731686842381402
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5501984611320477,
+            "mcc": 0.21418084477654828,
+            "roc_auc": 0.8064563679245282
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.2339,
+            "macro_f1": 0.6265910942391584,
+            "mcc": 0.2553058925499107,
+            "roc_auc": 0.8064563679245282
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.1814,
+            "macro_f1": 0.6324848184319094,
+            "mcc": 0.26654174028400995,
+            "roc_auc": 0.8064563679245282
+          }
+        }
+      ],
+      "best_by_validation": {
+        "aggregation": "mean",
+        "model": "lightgbm_default",
+        "resampler": "class_weight",
+        "n_features": 57,
+        "validation": {
+          "threshold": 0.19,
+          "macro_f1": 1.0,
+          "mcc": 1.0,
+          "roc_auc": 1.0
+        },
+        "test_at_0.5": {
+          "threshold": 0.5,
+          "macro_f1": 0.596364345621221,
+          "mcc": 0.19703529601718514,
+          "roc_auc": 0.7356480488850772
+        },
+        "test_at_val_threshold": {
+          "threshold": 0.19,
+          "macro_f1": 0.528416600581549,
+          "mcc": 0.12992373016660275,
+          "roc_auc": 0.7356480488850772
+        },
+        "test_oracle_threshold": {
+          "threshold": 0.615,
+          "macro_f1": 0.6160705108438689,
+          "mcc": 0.2324642805882559,
+          "roc_auc": 0.7356480488850772
+        }
+      }
+    },
+    "Boredom": {
+      "n_test": 1784,
+      "test_positive_rate": 0.21132286995515695,
+      "n_attempts": 48,
+      "n_failed": 0,
+      "attempts": [
+        {
+          "aggregation": "mean",
+          "model": "lightgbm_default",
+          "resampler": "class_weight",
+          "n_features": 57,
+          "validation": {
+            "threshold": 0.6413,
+            "macro_f1": 0.9700034785529219,
+            "mcc": 0.9401493771274841,
+            "roc_auc": 0.9961780043851738
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.587334285631514,
+            "mcc": 0.17686639720806643,
+            "roc_auc": 0.6569219080799111
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.6413,
+            "macro_f1": 0.5576742949269234,
+            "mcc": 0.1497079598838459,
+            "roc_auc": 0.6569219080799111
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.4874,
+            "macro_f1": 0.5909384525279401,
+            "mcc": 0.18607967161087924,
+            "roc_auc": 0.6569219080799111
+          }
+        },
+        {
+          "aggregation": "mean",
+          "model": "lightgbm_default",
+          "resampler": "smote",
+          "n_features": 57,
+          "validation": {
+            "threshold": 0.6108,
+            "macro_f1": 0.9482390157323449,
+            "mcc": 0.8967951916528198,
+            "roc_auc": 0.9887604869386757
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5699268055073962,
+            "mcc": 0.13985421493157132,
+            "roc_auc": 0.6281287763531715
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.6108,
+            "macro_f1": 0.5558151967716345,
+            "mcc": 0.12205077747134703,
+            "roc_auc": 0.6281287763531715
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.5067,
+            "macro_f1": 0.571205180285881,
+            "mcc": 0.14244952484288168,
+            "roc_auc": 0.6281287763531715
+          }
+        },
+        {
+          "aggregation": "mean",
+          "model": "lightgbm_default",
+          "resampler": "undersample",
+          "n_features": 57,
+          "validation": {
+            "threshold": 0.734,
+            "macro_f1": 0.8830236503146143,
+            "mcc": 0.7741595941287832,
+            "roc_auc": 0.9329978314634214
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5449226838155004,
+            "mcc": 0.15757070741333476,
+            "roc_auc": 0.6384372189827672
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.734,
+            "macro_f1": 0.5938550080591551,
+            "mcc": 0.18790191049946672,
+            "roc_auc": 0.6384372189827672
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.7265,
+            "macro_f1": 0.5980913922241766,
+            "mcc": 0.19618278444835316,
+            "roc_auc": 0.6384372189827672
+          }
+        },
+        {
+          "aggregation": "mean",
+          "model": "lightgbm_shallow",
+          "resampler": "class_weight",
+          "n_features": 57,
+          "validation": {
+            "threshold": 0.6095,
+            "macro_f1": 0.77472653190317,
+            "mcc": 0.5542781034760138,
+            "roc_auc": 0.8585901706369725
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.571553631975953,
+            "mcc": 0.19827355801628074,
+            "roc_auc": 0.6713250722514748
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.6095,
+            "macro_f1": 0.6087006320928436,
+            "mcc": 0.21759219652017545,
+            "roc_auc": 0.6713250722514748
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.6048,
+            "macro_f1": 0.6097022420464951,
+            "mcc": 0.21972301408613684,
+            "roc_auc": 0.6713250722514748
+          }
+        },
+        {
+          "aggregation": "mean",
+          "model": "lightgbm_shallow",
+          "resampler": "smote",
+          "n_features": 57,
+          "validation": {
+            "threshold": 0.6263,
+            "macro_f1": 0.7560143101979823,
+            "mcc": 0.5128578881592791,
+            "roc_auc": 0.8333333333333333
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5675962018990505,
+            "mcc": 0.14622265937102405,
+            "roc_auc": 0.6427675943887986
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.6263,
+            "macro_f1": 0.5830031335803452,
+            "mcc": 0.17008447643902722,
+            "roc_auc": 0.6427675943887986
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.6098,
+            "macro_f1": 0.586794234503893,
+            "mcc": 0.1751586201493942,
+            "roc_auc": 0.6427675943887986
+          }
+        },
+        {
+          "aggregation": "mean",
+          "model": "lightgbm_shallow",
+          "resampler": "undersample",
+          "n_features": 57,
+          "validation": {
+            "threshold": 0.661,
+            "macro_f1": 0.7699866995366016,
+            "mcc": 0.5405399717667156,
+            "roc_auc": 0.8457593285152539
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5433195961869433,
+            "mcc": 0.18443278058149462,
+            "roc_auc": 0.6755215962627183
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.661,
+            "macro_f1": 0.6205215622797042,
+            "mcc": 0.242294787728203,
+            "roc_auc": 0.6755215962627183
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.6567,
+            "macro_f1": 0.6234963067182554,
+            "mcc": 0.24761167380037655,
+            "roc_auc": 0.6755215962627183
+          }
+        },
+        {
+          "aggregation": "mean",
+          "model": "lightgbm_deep",
+          "resampler": "class_weight",
+          "n_features": 57,
+          "validation": {
+            "threshold": 0.6338,
+            "macro_f1": 0.9978533841871478,
+            "mcc": 0.9957159641189791,
+            "roc_auc": 0.9999839664578297
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5823487248260075,
+            "mcc": 0.16501010060007554,
+            "roc_auc": 0.6489172176254009
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.6338,
+            "macro_f1": 0.5350326038748942,
+            "mcc": 0.11252029089559884,
+            "roc_auc": 0.6489172176254009
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.4701,
+            "macro_f1": 0.5863135751098687,
+            "mcc": 0.17285045318557551,
+            "roc_auc": 0.6489172176254009
+          }
+        },
+        {
+          "aggregation": "mean",
+          "model": "lightgbm_deep",
+          "resampler": "smote",
+          "n_features": 57,
+          "validation": {
+            "threshold": 0.538,
+            "macro_f1": 0.9885390726192911,
+            "mcc": 0.9770822018946682,
+            "roc_auc": 0.9991402013011219
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5604803446263786,
+            "mcc": 0.1211772778753516,
+            "roc_auc": 0.6281608252786843
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.538,
+            "macro_f1": 0.5597989747308417,
+            "mcc": 0.12221753474453333,
+            "roc_auc": 0.6281608252786843
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.3575,
+            "macro_f1": 0.5721570881052684,
+            "mcc": 0.1580548782117751,
+            "roc_auc": 0.6281608252786843
+          }
+        },
+        {
+          "aggregation": "mean",
+          "model": "lightgbm_deep",
+          "resampler": "undersample",
+          "n_features": 57,
+          "validation": {
+            "threshold": 0.829,
+            "macro_f1": 0.9013682043353421,
+            "mcc": 0.8113651046397764,
+            "roc_auc": 0.9446642375850278
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5416290492008062,
+            "mcc": 0.1609203707086125,
+            "roc_auc": 0.6420606327966081
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.829,
+            "macro_f1": 0.5807368232488656,
+            "mcc": 0.17587112903584806,
+            "roc_auc": 0.6420606327966081
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.7755,
+            "macro_f1": 0.6007997863386676,
+            "mcc": 0.2019002028273196,
+            "roc_auc": 0.6420606327966081
+          }
+        },
+        {
+          "aggregation": "mean",
+          "model": "random_forest",
+          "resampler": "class_weight",
+          "n_features": 57,
+          "validation": {
+            "threshold": 0.5894,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.45984813658196344,
+            "mcc": 0.04534840614342665,
+            "roc_auc": 0.6622684229477848
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.5894,
+            "macro_f1": 0.4435290837319248,
+            "mcc": 0.023689214108149503,
+            "roc_auc": 0.6622684229477848
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.309,
+            "macro_f1": 0.5929966686342758,
+            "mcc": 0.1943972327012297,
+            "roc_auc": 0.6622684229477848
+          }
+        },
+        {
+          "aggregation": "mean",
+          "model": "random_forest",
+          "resampler": "smote",
+          "n_features": 57,
+          "validation": {
+            "threshold": 0.6187,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 0.9999999999999999
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5758409133803455,
+            "mcc": 0.1526689770249842,
+            "roc_auc": 0.6628726394552437
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.6187,
+            "macro_f1": 0.5174996896087728,
+            "mcc": 0.10221987614944979,
+            "roc_auc": 0.6628726394552437
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.4535,
+            "macro_f1": 0.5819350137458182,
+            "mcc": 0.1765386235140409,
+            "roc_auc": 0.6628726394552437
+          }
+        },
+        {
+          "aggregation": "mean",
+          "model": "random_forest",
+          "resampler": "undersample",
+          "n_features": 57,
+          "validation": {
+            "threshold": 0.7506,
+            "macro_f1": 0.9304477819496593,
+            "mcc": 0.862879048398875,
+            "roc_auc": 0.9725585925756683
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5626985967255185,
+            "mcc": 0.22333565696545976,
+            "roc_auc": 0.6742839421686565
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.7506,
+            "macro_f1": 0.4474730133726229,
+            "mcc": 0.007796328522287968,
+            "roc_auc": 0.6742839421686565
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.5529,
+            "macro_f1": 0.6040253559806632,
+            "mcc": 0.21940247994882994,
+            "roc_auc": 0.6742839421686565
+          }
+        },
+        {
+          "aggregation": "mean",
+          "model": "extra_trees",
+          "resampler": "class_weight",
+          "n_features": 57,
+          "validation": {
+            "threshold": 1.0,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.46990305724444237,
+            "mcc": 0.07453645490727213,
+            "roc_auc": 0.6777574801249532
+          },
+          "test_at_val_threshold": {
+            "threshold": 1.0,
+            "macro_f1": 0.44092760890003135,
+            "mcc": 0.0,
+            "roc_auc": 0.6777574801249532
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.3271,
+            "macro_f1": 0.6020960739854191,
+            "mcc": 0.21417160529376758,
+            "roc_auc": 0.6777574801249532
+          }
+        },
+        {
+          "aggregation": "mean",
+          "model": "extra_trees",
+          "resampler": "smote",
+          "n_features": 57,
+          "validation": {
+            "threshold": 1.0,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.6118061649070169,
+            "mcc": 0.22667235988133455,
+            "roc_auc": 0.6965447487835548
+          },
+          "test_at_val_threshold": {
+            "threshold": 1.0,
+            "macro_f1": 0.44092760890003135,
+            "mcc": 0.0,
+            "roc_auc": 0.6965447487835548
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.492,
+            "macro_f1": 0.6219088578281367,
+            "mcc": 0.25025819818256695,
+            "roc_auc": 0.6965447487835548
+          }
+        },
+        {
+          "aggregation": "mean",
+          "model": "extra_trees",
+          "resampler": "undersample",
+          "n_features": 57,
+          "validation": {
+            "threshold": 1.0,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5754701958506753,
+            "mcc": 0.2277401473731246,
+            "roc_auc": 0.6829767419062324
+          },
+          "test_at_val_threshold": {
+            "threshold": 1.0,
+            "macro_f1": 0.44092760890003135,
+            "mcc": 0.0,
+            "roc_auc": 0.6829767419062324
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.5908,
+            "macro_f1": 0.6063776045046574,
+            "mcc": 0.2150547094496471,
+            "roc_auc": 0.6829767419062324
+          }
+        },
+        {
+          "aggregation": "mean",
+          "model": "logistic",
+          "resampler": "class_weight",
+          "n_features": 57,
+          "validation": {
+            "threshold": 0.5848,
+            "macro_f1": 0.6542290604942613,
+            "mcc": 0.3087486174064704,
+            "roc_auc": 0.7078568365019621
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.6090800609544607,
+            "mcc": 0.22996178211551707,
+            "roc_auc": 0.7136805551627992
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.5848,
+            "macro_f1": 0.6144342422646148,
+            "mcc": 0.23349527592849936,
+            "roc_auc": 0.7136805551627992
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.5593,
+            "macro_f1": 0.618660733455823,
+            "mcc": 0.23736647049832507,
+            "roc_auc": 0.7136805551627992
+          }
+        },
+        {
+          "aggregation": "mean_std",
+          "model": "lightgbm_default",
+          "resampler": "class_weight",
+          "n_features": 114,
+          "validation": {
+            "threshold": 0.6174,
+            "macro_f1": 0.9885586180668149,
+            "mcc": 0.9771536236761683,
+            "roc_auc": 0.9992524360963135
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5897138328285545,
+            "mcc": 0.18231295646980694,
+            "roc_auc": 0.6587392706795692
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.6174,
+            "macro_f1": 0.5929219461357029,
+            "mcc": 0.20112846566517023,
+            "roc_auc": 0.6587392706795692
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.5833,
+            "macro_f1": 0.6007526390029522,
+            "mcc": 0.2057003833095575,
+            "roc_auc": 0.6587392706795692
+          }
+        },
+        {
+          "aggregation": "mean_std",
+          "model": "lightgbm_default",
+          "resampler": "smote",
+          "n_features": 114,
+          "validation": {
+            "threshold": 0.5101,
+            "macro_f1": 0.9813999359205414,
+            "mcc": 0.9628159376429709,
+            "roc_auc": 0.9982222810118769
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5898362865184128,
+            "mcc": 0.17974896906474705,
+            "roc_auc": 0.6557813433778437
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.5101,
+            "macro_f1": 0.5884426768945532,
+            "mcc": 0.17688599269788657,
+            "roc_auc": 0.6557813433778437
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.4811,
+            "macro_f1": 0.5926629406456496,
+            "mcc": 0.1862145547673013,
+            "roc_auc": 0.6557813433778437
+          }
+        },
+        {
+          "aggregation": "mean_std",
+          "model": "lightgbm_default",
+          "resampler": "undersample",
+          "n_features": 114,
+          "validation": {
+            "threshold": 0.7248,
+            "macro_f1": 0.8764200413531766,
+            "mcc": 0.7680219441918233,
+            "roc_auc": 0.9319636679934422
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5452526091167966,
+            "mcc": 0.19032201354036712,
+            "roc_auc": 0.6535718527483838
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.7248,
+            "macro_f1": 0.5891257225433526,
+            "mcc": 0.17952878924180718,
+            "roc_auc": 0.6535718527483838
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.7101,
+            "macro_f1": 0.5960512599326342,
+            "mcc": 0.19562802524852474,
+            "roc_auc": 0.6535718527483838
+          }
+        },
+        {
+          "aggregation": "mean_std",
+          "model": "lightgbm_shallow",
+          "resampler": "class_weight",
+          "n_features": 114,
+          "validation": {
+            "threshold": 0.6457,
+            "macro_f1": 0.798694022699793,
+            "mcc": 0.5982651385958606,
+            "roc_auc": 0.8734713019637081
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5570885516428467,
+            "mcc": 0.1684009846672926,
+            "roc_auc": 0.660592452666565
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.6457,
+            "macro_f1": 0.5841070812013406,
+            "mcc": 0.17424753806087676,
+            "roc_auc": 0.660592452666565
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.5905,
+            "macro_f1": 0.5918408202077687,
+            "mcc": 0.18570020703430448,
+            "roc_auc": 0.660592452666565
+          }
+        },
+        {
+          "aggregation": "mean_std",
+          "model": "lightgbm_shallow",
+          "resampler": "smote",
+          "n_features": 114,
+          "validation": {
+            "threshold": 0.622,
+            "macro_f1": 0.7769388936737256,
+            "mcc": 0.5542932147153908,
+            "roc_auc": 0.8598327701551647
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5871805496150556,
+            "mcc": 0.18538501492783852,
+            "roc_auc": 0.6608337622233659
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.622,
+            "macro_f1": 0.5933697297269231,
+            "mcc": 0.1929590209720922,
+            "roc_auc": 0.6608337622233659
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.6033,
+            "macro_f1": 0.5943604650872251,
+            "mcc": 0.1910219038646718,
+            "roc_auc": 0.6608337622233659
+          }
+        },
+        {
+          "aggregation": "mean_std",
+          "model": "lightgbm_shallow",
+          "resampler": "undersample",
+          "n_features": 114,
+          "validation": {
+            "threshold": 0.6471,
+            "macro_f1": 0.777304761033095,
+            "mcc": 0.5585250310824064,
+            "roc_auc": 0.8544715544919972
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5324890160960769,
+            "mcc": 0.18058125555744756,
+            "roc_auc": 0.6683746858733993
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.6471,
+            "macro_f1": 0.6032415209559403,
+            "mcc": 0.20931299366142384,
+            "roc_auc": 0.6683746858733993
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.6617,
+            "macro_f1": 0.606557855118426,
+            "mcc": 0.2139464468833861,
+            "roc_auc": 0.6683746858733993
+          }
+        },
+        {
+          "aggregation": "mean_std",
+          "model": "lightgbm_deep",
+          "resampler": "class_weight",
+          "n_features": 114,
+          "validation": {
+            "threshold": 0.6579,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5854546130526518,
+            "mcc": 0.17182231830364883,
+            "roc_auc": 0.6458009309270245
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.6579,
+            "macro_f1": 0.5321377874088149,
+            "mcc": 0.11900380663443537,
+            "roc_auc": 0.6458009309270245
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.3952,
+            "macro_f1": 0.5904334828101645,
+            "mcc": 0.1914012593760696,
+            "roc_auc": 0.6458009309270245
+          }
+        },
+        {
+          "aggregation": "mean_std",
+          "model": "lightgbm_deep",
+          "resampler": "smote",
+          "n_features": 114,
+          "validation": {
+            "threshold": 0.4647,
+            "macro_f1": 0.9971384516800833,
+            "mcc": 0.9942932325322089,
+            "roc_auc": 0.9999679329156596
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5828338860327734,
+            "mcc": 0.16647569758383385,
+            "roc_auc": 0.6533135761133703
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.4647,
+            "macro_f1": 0.5909434382629521,
+            "mcc": 0.18204798186783455,
+            "roc_auc": 0.6533135761133703
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.4793,
+            "macro_f1": 0.5944852314848428,
+            "mcc": 0.18900259601339753,
+            "roc_auc": 0.6533135761133703
+          }
+        },
+        {
+          "aggregation": "mean_std",
+          "model": "lightgbm_deep",
+          "resampler": "undersample",
+          "n_features": 114,
+          "validation": {
+            "threshold": 0.8791,
+            "macro_f1": 0.9160931875766345,
+            "mcc": 0.8397559405963088,
+            "roc_auc": 0.9509574028868392
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5501689387954076,
+            "mcc": 0.19136795416743577,
+            "roc_auc": 0.6576458367503143
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.8791,
+            "macro_f1": 0.5618938988149409,
+            "mcc": 0.14868053360108882,
+            "roc_auc": 0.6576458367503143
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.8145,
+            "macro_f1": 0.5981887136877223,
+            "mcc": 0.19761035048058925,
+            "roc_auc": 0.6576458367503143
+          }
+        },
+        {
+          "aggregation": "mean_std",
+          "model": "random_forest",
+          "resampler": "class_weight",
+          "n_features": 114,
+          "validation": {
+            "threshold": 0.6123,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.45812666546452685,
+            "mcc": 0.05270413333795815,
+            "roc_auc": 0.6539074238508102
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.6123,
+            "macro_f1": 0.4407523510971787,
+            "mcc": -0.012258799862481034,
+            "roc_auc": 0.6539074238508102
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.3256,
+            "macro_f1": 0.5788166112462066,
+            "mcc": 0.15857747408440925,
+            "roc_auc": 0.6539074238508102
+          }
+        },
+        {
+          "aggregation": "mean_std",
+          "model": "random_forest",
+          "resampler": "smote",
+          "n_features": 114,
+          "validation": {
+            "threshold": 0.6273,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5685246054502646,
+            "mcc": 0.13761214362625301,
+            "roc_auc": 0.6635296424282529
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.6273,
+            "macro_f1": 0.4935534085778781,
+            "mcc": 0.08040102602034817,
+            "roc_auc": 0.6635296424282529
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.454,
+            "macro_f1": 0.583182999342221,
+            "mcc": 0.18304214930031754,
+            "roc_auc": 0.6635296424282529
+          }
+        },
+        {
+          "aggregation": "mean_std",
+          "model": "random_forest",
+          "resampler": "undersample",
+          "n_features": 114,
+          "validation": {
+            "threshold": 0.7212,
+            "macro_f1": 0.9371151000202231,
+            "mcc": 0.8795052000614026,
+            "roc_auc": 0.980157489467967
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5587148834855257,
+            "mcc": 0.1945833481707994,
+            "roc_auc": 0.6613078977978617
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.7212,
+            "macro_f1": 0.4548150905931993,
+            "mcc": 0.00471783760017945,
+            "roc_auc": 0.6613078977978617
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.5798,
+            "macro_f1": 0.5842010721272803,
+            "mcc": 0.16840277346160754,
+            "roc_auc": 0.6613078977978617
+          }
+        },
+        {
+          "aggregation": "mean_std",
+          "model": "extra_trees",
+          "resampler": "class_weight",
+          "n_features": 114,
+          "validation": {
+            "threshold": 1.0,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.48081761399907375,
+            "mcc": 0.11577250918465111,
+            "roc_auc": 0.6784389910998249
+          },
+          "test_at_val_threshold": {
+            "threshold": 1.0,
+            "macro_f1": 0.44092760890003135,
+            "mcc": 0.0,
+            "roc_auc": 0.6784389910998249
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.3319,
+            "macro_f1": 0.6032000672518512,
+            "mcc": 0.21045333568054328,
+            "roc_auc": 0.6784389910998249
+          }
+        },
+        {
+          "aggregation": "mean_std",
+          "model": "extra_trees",
+          "resampler": "smote",
+          "n_features": 114,
+          "validation": {
+            "threshold": 1.0,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5924335191446587,
+            "mcc": 0.18493249816127635,
+            "roc_auc": 0.7003189810703965
+          },
+          "test_at_val_threshold": {
+            "threshold": 1.0,
+            "macro_f1": 0.44092760890003135,
+            "mcc": 0.0,
+            "roc_auc": 0.7003189810703965
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.4689,
+            "macro_f1": 0.6064225387489404,
+            "mcc": 0.22396196968260476,
+            "roc_auc": 0.7003189810703965
+          }
+        },
+        {
+          "aggregation": "mean_std",
+          "model": "extra_trees",
+          "resampler": "undersample",
+          "n_features": 114,
+          "validation": {
+            "threshold": 1.0,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5707452409086116,
+            "mcc": 0.2182120955287329,
+            "roc_auc": 0.6777753898186218
+          },
+          "test_at_val_threshold": {
+            "threshold": 1.0,
+            "macro_f1": 0.44092760890003135,
+            "mcc": 0.0,
+            "roc_auc": 0.6777753898186218
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.5762,
+            "macro_f1": 0.6027665376495426,
+            "mcc": 0.20610832576053098,
+            "roc_auc": 0.6777753898186218
+          }
+        },
+        {
+          "aggregation": "mean_std",
+          "model": "logistic",
+          "resampler": "class_weight",
+          "n_features": 114,
+          "validation": {
+            "threshold": 0.602,
+            "macro_f1": 0.6658879718630724,
+            "mcc": 0.33190767583392977,
+            "roc_auc": 0.7189981441174937
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.6037452546526932,
+            "mcc": 0.21653344829051863,
+            "roc_auc": 0.6988249355722337
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.602,
+            "macro_f1": 0.5988119924630414,
+            "mcc": 0.20666455359294406,
+            "roc_auc": 0.6988249355722337
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.5477,
+            "macro_f1": 0.6098036883917558,
+            "mcc": 0.21968820941989822,
+            "roc_auc": 0.6988249355722337
+          }
+        },
+        {
+          "aggregation": "rich",
+          "model": "lightgbm_default",
+          "resampler": "class_weight",
+          "n_features": 285,
+          "validation": {
+            "threshold": 0.6168,
+            "macro_f1": 0.994989092020268,
+            "mcc": 0.989979203655661,
+            "roc_auc": 0.9997955723373297
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5639302575424555,
+            "mcc": 0.1290779643504915,
+            "roc_auc": 0.632858820712655
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.6168,
+            "macro_f1": 0.5239346192340408,
+            "mcc": 0.08241820547997558,
+            "roc_auc": 0.632858820712655
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.4598,
+            "macro_f1": 0.5719577865577223,
+            "mcc": 0.14397550201301326,
+            "roc_auc": 0.632858820712655
+          }
+        },
+        {
+          "aggregation": "rich",
+          "model": "lightgbm_default",
+          "resampler": "smote",
+          "n_features": 285,
+          "validation": {
+            "threshold": 0.5305,
+            "macro_f1": 0.9928306241220148,
+            "mcc": 0.985697985250603,
+            "roc_auc": 0.9996252159517711
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5657654792821123,
+            "mcc": 0.13253728171508397,
+            "roc_auc": 0.6506026140611834
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.5305,
+            "macro_f1": 0.5634854429072889,
+            "mcc": 0.13194434859381135,
+            "roc_auc": 0.6506026140611834
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.4383,
+            "macro_f1": 0.5924577010197354,
+            "mcc": 0.18661330299427217,
+            "roc_auc": 0.6506026140611834
+          }
+        },
+        {
+          "aggregation": "rich",
+          "model": "lightgbm_default",
+          "resampler": "undersample",
+          "n_features": 285,
+          "validation": {
+            "threshold": 0.7798,
+            "macro_f1": 0.8912906451051992,
+            "mcc": 0.7885680493091233,
+            "roc_auc": 0.9440569671753309
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5592537408468641,
+            "mcc": 0.18067378871758608,
+            "roc_auc": 0.6464928106719152
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.7798,
+            "macro_f1": 0.5729762218590183,
+            "mcc": 0.1537319190726321,
+            "roc_auc": 0.6464928106719152
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.6498,
+            "macro_f1": 0.5858258915380499,
+            "mcc": 0.18068356488004159,
+            "roc_auc": 0.6464928106719152
+          }
+        },
+        {
+          "aggregation": "rich",
+          "model": "lightgbm_shallow",
+          "resampler": "class_weight",
+          "n_features": 285,
+          "validation": {
+            "threshold": 0.6623,
+            "macro_f1": 0.8077750874361044,
+            "mcc": 0.615603060903043,
+            "roc_auc": 0.8828409031694305
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5787178155876456,
+            "mcc": 0.18922091569271718,
+            "roc_auc": 0.6605981083593024
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.6623,
+            "macro_f1": 0.5581335890060722,
+            "mcc": 0.1378041465096658,
+            "roc_auc": 0.6605981083593024
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.5567,
+            "macro_f1": 0.5944809751982687,
+            "mcc": 0.19452925023829853,
+            "roc_auc": 0.6605981083593024
+          }
+        },
+        {
+          "aggregation": "rich",
+          "model": "lightgbm_shallow",
+          "resampler": "smote",
+          "n_features": 285,
+          "validation": {
+            "threshold": 0.5999,
+            "macro_f1": 0.8011691735941515,
+            "mcc": 0.6027670331131654,
+            "roc_auc": 0.8781470836990986
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5824153428516976,
+            "mcc": 0.172138231305704,
+            "roc_auc": 0.6548556949998021
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.5999,
+            "macro_f1": 0.5712795101931971,
+            "mcc": 0.14779929125333405,
+            "roc_auc": 0.6548556949998021
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.5373,
+            "macro_f1": 0.5898583588234035,
+            "mcc": 0.18055359607793284,
+            "roc_auc": 0.6548556949998021
+          }
+        },
+        {
+          "aggregation": "rich",
+          "model": "lightgbm_shallow",
+          "resampler": "undersample",
+          "n_features": 285,
+          "validation": {
+            "threshold": 0.6666,
+            "macro_f1": 0.791272853736089,
+            "mcc": 0.584085690154462,
+            "roc_auc": 0.8631757636976555
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5453524045225328,
+            "mcc": 0.1893401645609186,
+            "roc_auc": 0.6559472436981443
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.6666,
+            "macro_f1": 0.5874001299743874,
+            "mcc": 0.17492736938455494,
+            "roc_auc": 0.6559472436981443
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.6518,
+            "macro_f1": 0.5927892882389478,
+            "mcc": 0.1859102889232707,
+            "roc_auc": 0.6559472436981443
+          }
+        },
+        {
+          "aggregation": "rich",
+          "model": "lightgbm_deep",
+          "resampler": "class_weight",
+          "n_features": 285,
+          "validation": {
+            "threshold": 0.6779,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5716503256728712,
+            "mcc": 0.14711766284592523,
+            "roc_auc": 0.628211726513322
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.6779,
+            "macro_f1": 0.4997636615633587,
+            "mcc": 0.05713062187697344,
+            "roc_auc": 0.628211726513322
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.5057,
+            "macro_f1": 0.5729332907756144,
+            "mcc": 0.15003493006074528,
+            "roc_auc": 0.628211726513322
+          }
+        },
+        {
+          "aggregation": "rich",
+          "model": "lightgbm_deep",
+          "resampler": "smote",
+          "n_features": 285,
+          "validation": {
+            "threshold": 0.595,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5767574275494561,
+            "mcc": 0.15686841514356467,
+            "roc_auc": 0.6506403186794334
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.595,
+            "macro_f1": 0.5573558602224992,
+            "mcc": 0.13879950650984646,
+            "roc_auc": 0.6506403186794334
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.406,
+            "macro_f1": 0.5856022697892267,
+            "mcc": 0.17231345459514724,
+            "roc_auc": 0.6506403186794334
+          }
+        },
+        {
+          "aggregation": "rich",
+          "model": "lightgbm_deep",
+          "resampler": "undersample",
+          "n_features": 285,
+          "validation": {
+            "threshold": 0.9026,
+            "macro_f1": 0.9208307116371652,
+            "mcc": 0.8464403043886597,
+            "roc_auc": 0.9578077337790658
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5436981072679338,
+            "mcc": 0.17411360232382028,
+            "roc_auc": 0.6483516483516483
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.9026,
+            "macro_f1": 0.5355365110302197,
+            "mcc": 0.1013308275881299,
+            "roc_auc": 0.6483516483516483
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.7316,
+            "macro_f1": 0.5848090553263514,
+            "mcc": 0.1727860150455462,
+            "roc_auc": 0.6483516483516483
+          }
+        },
+        {
+          "aggregation": "rich",
+          "model": "random_forest",
+          "resampler": "class_weight",
+          "n_features": 285,
+          "validation": {
+            "threshold": 0.6154,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.44975068112887473,
+            "mcc": 0.012483253465754194,
+            "roc_auc": 0.6580426778573973
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.6154,
+            "macro_f1": 0.44057698338037005,
+            "mcc": -0.017341424696645364,
+            "roc_auc": 0.6580426778573973
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.2947,
+            "macro_f1": 0.5847944142746315,
+            "mcc": 0.19792447629203064,
+            "roc_auc": 0.6580426778573973
+          }
+        },
+        {
+          "aggregation": "rich",
+          "model": "random_forest",
+          "resampler": "smote",
+          "n_features": 285,
+          "validation": {
+            "threshold": 0.6424,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5676150012468223,
+            "mcc": 0.13734062448742848,
+            "roc_auc": 0.6547812283787581
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.6424,
+            "macro_f1": 0.4696380192511244,
+            "mcc": 0.047260257670928084,
+            "roc_auc": 0.6547812283787581
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.4541,
+            "macro_f1": 0.5963987529063624,
+            "mcc": 0.2065877476756672,
+            "roc_auc": 0.6547812283787581
+          }
+        },
+        {
+          "aggregation": "rich",
+          "model": "random_forest",
+          "resampler": "undersample",
+          "n_features": 285,
+          "validation": {
+            "threshold": 0.7583,
+            "macro_f1": 0.9345218884598987,
+            "mcc": 0.8698952536205482,
+            "roc_auc": 0.9824532922874654
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.559237297988606,
+            "mcc": 0.18159214724480055,
+            "roc_auc": 0.6525745655956671
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.7583,
+            "macro_f1": 0.4418854956882578,
+            "mcc": -0.023232464779607772,
+            "roc_auc": 0.6525745655956671
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.5635,
+            "macro_f1": 0.5822801250496192,
+            "mcc": 0.16517641143559733,
+            "roc_auc": 0.6525745655956671
+          }
+        },
+        {
+          "aggregation": "rich",
+          "model": "extra_trees",
+          "resampler": "class_weight",
+          "n_features": 285,
+          "validation": {
+            "threshold": 1.0,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.45790512380093334,
+            "mcc": 0.048158359470118664,
+            "roc_auc": 0.6753396714796612
+          },
+          "test_at_val_threshold": {
+            "threshold": 1.0,
+            "macro_f1": 0.44092760890003135,
+            "mcc": 0.0,
+            "roc_auc": 0.6753396714796612
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.3057,
+            "macro_f1": 0.5962539157391548,
+            "mcc": 0.2097351380031077,
+            "roc_auc": 0.6753396714796612
+          }
+        },
+        {
+          "aggregation": "rich",
+          "model": "extra_trees",
+          "resampler": "smote",
+          "n_features": 285,
+          "validation": {
+            "threshold": 1.0,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5734213825754819,
+            "mcc": 0.1528010561015087,
+            "roc_auc": 0.6898041056558813
+          },
+          "test_at_val_threshold": {
+            "threshold": 1.0,
+            "macro_f1": 0.44092760890003135,
+            "mcc": 0.0,
+            "roc_auc": 0.6898041056558813
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.4488,
+            "macro_f1": 0.5988017218954276,
+            "mcc": 0.2080727136335173,
+            "roc_auc": 0.6898041056558813
+          }
+        },
+        {
+          "aggregation": "rich",
+          "model": "extra_trees",
+          "resampler": "undersample",
+          "n_features": 285,
+          "validation": {
+            "threshold": 1.0,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5631458357200138,
+            "mcc": 0.20068826987736701,
+            "roc_auc": 0.6728634206760815
+          },
+          "test_at_val_threshold": {
+            "threshold": 1.0,
+            "macro_f1": 0.44092760890003135,
+            "mcc": 0.0,
+            "roc_auc": 0.6728634206760815
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.5434,
+            "macro_f1": 0.6027532729499446,
+            "mcc": 0.22156892380216867,
+            "roc_auc": 0.6728634206760815
+          }
+        },
+        {
+          "aggregation": "rich",
+          "model": "logistic",
+          "resampler": "class_weight",
+          "n_features": 285,
+          "validation": {
+            "threshold": 0.6015,
+            "macro_f1": 0.6825735027512481,
+            "mcc": 0.36576479918984994,
+            "roc_auc": 0.7325865711067553
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.6038779843737239,
+            "mcc": 0.21586935205268537,
+            "roc_auc": 0.6927790000358194
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.6015,
+            "macro_f1": 0.6016906743450177,
+            "mcc": 0.20834432542293685,
+            "roc_auc": 0.6927790000358194
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.5407,
+            "macro_f1": 0.6156155278822627,
+            "mcc": 0.23199213874779487,
+            "roc_auc": 0.6927790000358194
+          }
+        }
+      ],
+      "best_by_validation": {
+        "aggregation": "mean",
+        "model": "random_forest",
+        "resampler": "class_weight",
+        "n_features": 57,
+        "validation": {
+          "threshold": 0.5894,
+          "macro_f1": 1.0,
+          "mcc": 1.0,
+          "roc_auc": 1.0
+        },
+        "test_at_0.5": {
+          "threshold": 0.5,
+          "macro_f1": 0.45984813658196344,
+          "mcc": 0.04534840614342665,
+          "roc_auc": 0.6622684229477848
+        },
+        "test_at_val_threshold": {
+          "threshold": 0.5894,
+          "macro_f1": 0.4435290837319248,
+          "mcc": 0.023689214108149503,
+          "roc_auc": 0.6622684229477848
+        },
+        "test_oracle_threshold": {
+          "threshold": 0.309,
+          "macro_f1": 0.5929966686342758,
+          "mcc": 0.1943972327012297,
+          "roc_auc": 0.6622684229477848
+        }
+      }
+    },
+    "Confusion": {
+      "n_test": 1784,
+      "test_positive_rate": 0.08800448430493274,
+      "n_attempts": 48,
+      "n_failed": 0,
+      "attempts": [
+        {
+          "aggregation": "mean",
+          "model": "lightgbm_default",
+          "resampler": "class_weight",
+          "n_features": 57,
+          "validation": {
+            "threshold": 0.6895,
+            "macro_f1": 0.9982915629031236,
+            "mcc": 0.996588947496906,
+            "roc_auc": 0.9999616417337936
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.49649251258809624,
+            "mcc": 0.005873753452265979,
+            "roc_auc": 0.5280438774032156
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.6895,
+            "macro_f1": 0.4756025867136978,
+            "mcc": -0.02211964362989522,
+            "roc_auc": 0.5280438774032156
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.3117,
+            "macro_f1": 0.5181759531966901,
+            "mcc": 0.04222840012626341,
+            "roc_auc": 0.5280438774032156
+          }
+        },
+        {
+          "aggregation": "mean",
+          "model": "lightgbm_default",
+          "resampler": "smote",
+          "n_features": 57,
+          "validation": {
+            "threshold": 0.5583,
+            "macro_f1": 0.9504553241905845,
+            "mcc": 0.90091602596029,
+            "roc_auc": 0.9957710011507479
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5091470604750407,
+            "mcc": 0.018555749538981717,
+            "roc_auc": 0.47665391737361956
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.5583,
+            "macro_f1": 0.5156610496116699,
+            "mcc": 0.03133245545029193,
+            "roc_auc": 0.47665391737361956
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.614,
+            "macro_f1": 0.5206781309768947,
+            "mcc": 0.042319553068368286,
+            "roc_auc": 0.47665391737361956
+          }
+        },
+        {
+          "aggregation": "mean",
+          "model": "lightgbm_default",
+          "resampler": "undersample",
+          "n_features": 57,
+          "validation": {
+            "threshold": 0.868,
+            "macro_f1": 0.7974390474390474,
+            "mcc": 0.6158356607159698,
+            "roc_auc": 0.9438339087073264
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.47664753676222926,
+            "mcc": 0.09939908482057846,
+            "roc_auc": 0.6167030093290375
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.868,
+            "macro_f1": 0.5404887485237614,
+            "mcc": 0.08230673598588263,
+            "roc_auc": 0.6167030093290375
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.7973,
+            "macro_f1": 0.5569143800635258,
+            "mcc": 0.11619275397342888,
+            "roc_auc": 0.6167030093290375
+          }
+        },
+        {
+          "aggregation": "mean",
+          "model": "lightgbm_shallow",
+          "resampler": "class_weight",
+          "n_features": 57,
+          "validation": {
+            "threshold": 0.5864,
+            "macro_f1": 0.7674348643037151,
+            "mcc": 0.5540708336702119,
+            "roc_auc": 0.9258151131568854
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5265277382838418,
+            "mcc": 0.07597751630391872,
+            "roc_auc": 0.5739139285700303
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.5864,
+            "macro_f1": 0.5206781309768947,
+            "mcc": 0.042319553068368286,
+            "roc_auc": 0.5739139285700303
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.5221,
+            "macro_f1": 0.5420429862535125,
+            "mcc": 0.0953491543440836,
+            "roc_auc": 0.5739139285700303
+          }
+        },
+        {
+          "aggregation": "mean",
+          "model": "lightgbm_shallow",
+          "resampler": "smote",
+          "n_features": 57,
+          "validation": {
+            "threshold": 0.532,
+            "macro_f1": 0.6995829513859954,
+            "mcc": 0.42288731496963333,
+            "roc_auc": 0.8496547756041427
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5083436770319522,
+            "mcc": 0.030408810363353404,
+            "roc_auc": 0.5344407079576728
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.532,
+            "macro_f1": 0.5090658920654334,
+            "mcc": 0.024968032125344087,
+            "roc_auc": 0.5344407079576728
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.5952,
+            "macro_f1": 0.5220142581075295,
+            "mcc": 0.04535022180628002,
+            "roc_auc": 0.5344407079576728
+          }
+        },
+        {
+          "aggregation": "mean",
+          "model": "lightgbm_shallow",
+          "resampler": "undersample",
+          "n_features": 57,
+          "validation": {
+            "threshold": 0.6931,
+            "macro_f1": 0.6767140423719791,
+            "mcc": 0.3749696459269235,
+            "roc_auc": 0.8496547756041427
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.4794386261856906,
+            "mcc": 0.09782044326719205,
+            "roc_auc": 0.6189696953088605
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.6931,
+            "macro_f1": 0.5629762380577867,
+            "mcc": 0.1292138248274647,
+            "roc_auc": 0.6189696953088605
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.7159,
+            "macro_f1": 0.5682606817877195,
+            "mcc": 0.13702659836411915,
+            "roc_auc": 0.6189696953088605
+          }
+        },
+        {
+          "aggregation": "mean",
+          "model": "lightgbm_deep",
+          "resampler": "class_weight",
+          "n_features": 57,
+          "validation": {
+            "threshold": 0.8748,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.4849204057763924,
+            "mcc": -0.0019254153872704607,
+            "roc_auc": 0.5519125896985191
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.8748,
+            "macro_f1": 0.4769862210495456,
+            "mcc": 0.0,
+            "roc_auc": 0.5519125896985191
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.2212,
+            "macro_f1": 0.5091470604750407,
+            "mcc": 0.018555749538981717,
+            "roc_auc": 0.5519125896985191
+          }
+        },
+        {
+          "aggregation": "mean",
+          "model": "lightgbm_deep",
+          "resampler": "smote",
+          "n_features": 57,
+          "validation": {
+            "threshold": 0.4882,
+            "macro_f1": 0.9931841379770865,
+            "mcc": 0.9863912529040086,
+            "roc_auc": 0.9999376678174147
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.503139739443703,
+            "mcc": 0.006345784206543371,
+            "roc_auc": 0.5093740579942765
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.4882,
+            "macro_f1": 0.5060632618914828,
+            "mcc": 0.012164706514462572,
+            "roc_auc": 0.5093740579942765
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.4049,
+            "macro_f1": 0.512144188937228,
+            "mcc": 0.02557629333113907,
+            "roc_auc": 0.5093740579942765
+          }
+        },
+        {
+          "aggregation": "mean",
+          "model": "lightgbm_deep",
+          "resampler": "undersample",
+          "n_features": 57,
+          "validation": {
+            "threshold": 0.9697,
+            "macro_f1": 0.8658019950749196,
+            "mcc": 0.7436727658819686,
+            "roc_auc": 0.9703682393555811
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.46336522032496436,
+            "mcc": 0.06356485963031118,
+            "roc_auc": 0.6125924388993068
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.9697,
+            "macro_f1": 0.5017842182021287,
+            "mcc": 0.02714448701883941,
+            "roc_auc": 0.6125924388993068
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.7739,
+            "macro_f1": 0.5432936041631694,
+            "mcc": 0.1071491965401211,
+            "roc_auc": 0.6125924388993068
+          }
+        },
+        {
+          "aggregation": "mean",
+          "model": "random_forest",
+          "resampler": "class_weight",
+          "n_features": 57,
+          "validation": {
+            "threshold": 0.5948,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.4769862210495456,
+            "mcc": 0.0,
+            "roc_auc": 0.5583505259572736
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.5948,
+            "macro_f1": 0.4769862210495456,
+            "mcc": 0.0,
+            "roc_auc": 0.5583505259572736
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.1494,
+            "macro_f1": 0.5142115020372482,
+            "mcc": 0.02851691997447107,
+            "roc_auc": 0.5583505259572736
+          }
+        },
+        {
+          "aggregation": "mean",
+          "model": "random_forest",
+          "resampler": "smote",
+          "n_features": 57,
+          "validation": {
+            "threshold": 0.6307,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5037732198142415,
+            "mcc": 0.007651396732300497,
+            "roc_auc": 0.552570280967276
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.6307,
+            "macro_f1": 0.488474599140936,
+            "mcc": -0.009617876337241796,
+            "roc_auc": 0.552570280967276
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.4535,
+            "macro_f1": 0.5152557190203262,
+            "mcc": 0.031273196008000374,
+            "roc_auc": 0.552570280967276
+          }
+        },
+        {
+          "aggregation": "mean",
+          "model": "random_forest",
+          "resampler": "undersample",
+          "n_features": 57,
+          "validation": {
+            "threshold": 0.7477,
+            "macro_f1": 0.9215764674522349,
+            "mcc": 0.8464428710330648,
+            "roc_auc": 0.9907077100115076
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5039305603564158,
+            "mcc": 0.08897966292042322,
+            "roc_auc": 0.5997048218948555
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.7477,
+            "macro_f1": 0.47683284457478003,
+            "mcc": -0.007356654804159128,
+            "roc_auc": 0.5997048218948555
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.5249,
+            "macro_f1": 0.5224216465370106,
+            "mcc": 0.06674525232928227,
+            "roc_auc": 0.5997048218948555
+          }
+        },
+        {
+          "aggregation": "mean",
+          "model": "extra_trees",
+          "resampler": "class_weight",
+          "n_features": 57,
+          "validation": {
+            "threshold": 1.0,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.4769862210495456,
+            "mcc": 0.0,
+            "roc_auc": 0.5596600362513163
+          },
+          "test_at_val_threshold": {
+            "threshold": 1.0,
+            "macro_f1": 0.4769862210495456,
+            "mcc": 0.0,
+            "roc_auc": 0.5596600362513163
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.1643,
+            "macro_f1": 0.54185927067283,
+            "mcc": 0.08819073648255826,
+            "roc_auc": 0.5596600362513163
+          }
+        },
+        {
+          "aggregation": "mean",
+          "model": "extra_trees",
+          "resampler": "smote",
+          "n_features": 57,
+          "validation": {
+            "threshold": 1.0,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5093055573905764,
+            "mcc": 0.024155788744691372,
+            "roc_auc": 0.525941614240582
+          },
+          "test_at_val_threshold": {
+            "threshold": 1.0,
+            "macro_f1": 0.4769862210495456,
+            "mcc": 0.0,
+            "roc_auc": 0.525941614240582
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.4569,
+            "macro_f1": 0.5190345845242241,
+            "mcc": 0.03812533574447305,
+            "roc_auc": 0.525941614240582
+          }
+        },
+        {
+          "aggregation": "mean",
+          "model": "extra_trees",
+          "resampler": "undersample",
+          "n_features": 57,
+          "validation": {
+            "threshold": 1.0,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.4467450545680087,
+            "mcc": -0.019031280554187752,
+            "roc_auc": 0.48797560278579233
+          },
+          "test_at_val_threshold": {
+            "threshold": 1.0,
+            "macro_f1": 0.4769862210495456,
+            "mcc": 0.0,
+            "roc_auc": 0.48797560278579233
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.5538,
+            "macro_f1": 0.5041193983780681,
+            "mcc": 0.014550738342335305,
+            "roc_auc": 0.48797560278579233
+          }
+        },
+        {
+          "aggregation": "mean",
+          "model": "logistic",
+          "resampler": "class_weight",
+          "n_features": 57,
+          "validation": {
+            "threshold": 0.592,
+            "macro_f1": 0.5965651897472883,
+            "mcc": 0.19316345432137885,
+            "roc_auc": 0.6589806290755659
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.4853935856943564,
+            "mcc": 0.01880015413500839,
+            "roc_auc": 0.4844561715321466
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.592,
+            "macro_f1": 0.5376320610784483,
+            "mcc": 0.08840033199251844,
+            "roc_auc": 0.4844561715321466
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.5842,
+            "macro_f1": 0.5376393349997236,
+            "mcc": 0.08456717386756167,
+            "roc_auc": 0.4844561715321466
+          }
+        },
+        {
+          "aggregation": "mean_std",
+          "model": "lightgbm_default",
+          "resampler": "class_weight",
+          "n_features": 114,
+          "validation": {
+            "threshold": 0.7397,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.4957344023023949,
+            "mcc": 0.02631704540145168,
+            "roc_auc": 0.5572719905730917
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.7397,
+            "macro_f1": 0.47683284457478003,
+            "mcc": -0.007356654804159128,
+            "roc_auc": 0.5572719905730917
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.3106,
+            "macro_f1": 0.5167237670305155,
+            "mcc": 0.033489799624650485,
+            "roc_auc": 0.5572719905730917
+          }
+        },
+        {
+          "aggregation": "mean_std",
+          "model": "lightgbm_default",
+          "resampler": "smote",
+          "n_features": 114,
+          "validation": {
+            "threshold": 0.5065,
+            "macro_f1": 0.9982915629031236,
+            "mcc": 0.996588947496906,
+            "roc_auc": 0.9999808208668968
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5204868714367442,
+            "mcc": 0.049089142168467374,
+            "roc_auc": 0.5016814190472089
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.5065,
+            "macro_f1": 0.523572140720695,
+            "mcc": 0.058165016163401695,
+            "roc_auc": 0.5016814190472089
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.5077,
+            "macro_f1": 0.5239660136226388,
+            "mcc": 0.05937109056265228,
+            "roc_auc": 0.5016814190472089
+          }
+        },
+        {
+          "aggregation": "mean_std",
+          "model": "lightgbm_default",
+          "resampler": "undersample",
+          "n_features": 114,
+          "validation": {
+            "threshold": 0.9151,
+            "macro_f1": 0.8584868290750644,
+            "mcc": 0.7241996420343302,
+            "roc_auc": 0.9624088991177598
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.4923612814600402,
+            "mcc": 0.09888430907631413,
+            "roc_auc": 0.6371619055821547
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.9151,
+            "macro_f1": 0.538689090927897,
+            "mcc": 0.11644384262770836,
+            "roc_auc": 0.6371619055821547
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.7499,
+            "macro_f1": 0.5582117149838208,
+            "mcc": 0.1218975513571666,
+            "roc_auc": 0.6371619055821547
+          }
+        },
+        {
+          "aggregation": "mean_std",
+          "model": "lightgbm_shallow",
+          "resampler": "class_weight",
+          "n_features": 114,
+          "validation": {
+            "threshold": 0.6047,
+            "macro_f1": 0.7931877127277991,
+            "mcc": 0.5970758756763024,
+            "roc_auc": 0.9414317222861527
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5303925215753075,
+            "mcc": 0.07575007986301656,
+            "roc_auc": 0.5880895243091306
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.6047,
+            "macro_f1": 0.517917225447475,
+            "mcc": 0.04519832407877717,
+            "roc_auc": 0.5880895243091306
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.524,
+            "macro_f1": 0.5364266304347827,
+            "mcc": 0.07616467703143041,
+            "roc_auc": 0.5880895243091306
+          }
+        },
+        {
+          "aggregation": "mean_std",
+          "model": "lightgbm_shallow",
+          "resampler": "smote",
+          "n_features": 114,
+          "validation": {
+            "threshold": 0.579,
+            "macro_f1": 0.7590658464342674,
+            "mcc": 0.5194526468199134,
+            "roc_auc": 0.8941215957038742
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5089261849385839,
+            "mcc": 0.02359617880314889,
+            "roc_auc": 0.5623456089320739
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.579,
+            "macro_f1": 0.517970184076444,
+            "mcc": 0.03711454641412197,
+            "roc_auc": 0.5623456089320739
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.5862,
+            "macro_f1": 0.520539004198081,
+            "mcc": 0.04296748175050546,
+            "roc_auc": 0.5623456089320739
+          }
+        },
+        {
+          "aggregation": "mean_std",
+          "model": "lightgbm_shallow",
+          "resampler": "undersample",
+          "n_features": 114,
+          "validation": {
+            "threshold": 0.7514,
+            "macro_f1": 0.6965914816306809,
+            "mcc": 0.3939967741904582,
+            "roc_auc": 0.8693037974683544
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.4996275658343776,
+            "mcc": 0.1529829888883114,
+            "roc_auc": 0.6514745203355791
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.7514,
+            "macro_f1": 0.5654792852291624,
+            "mcc": 0.1379385788802318,
+            "roc_auc": 0.6514745203355791
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.7144,
+            "macro_f1": 0.5831362997287075,
+            "mcc": 0.16630241137354537,
+            "roc_auc": 0.6514745203355791
+          }
+        },
+        {
+          "aggregation": "mean_std",
+          "model": "lightgbm_deep",
+          "resampler": "class_weight",
+          "n_features": 114,
+          "validation": {
+            "threshold": 0.9002,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.4819206278376292,
+            "mcc": 0.005807776211387917,
+            "roc_auc": 0.6007226774298364
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.9002,
+            "macro_f1": 0.4769862210495456,
+            "mcc": 0.0,
+            "roc_auc": 0.6007226774298364
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.1308,
+            "macro_f1": 0.5418700254025027,
+            "mcc": 0.10200561452113345,
+            "roc_auc": 0.6007226774298364
+          }
+        },
+        {
+          "aggregation": "mean_std",
+          "model": "lightgbm_deep",
+          "resampler": "smote",
+          "n_features": 114,
+          "validation": {
+            "threshold": 0.6466,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5110869325130789,
+            "mcc": 0.038282339510541774,
+            "roc_auc": 0.5133084611198759
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.6466,
+            "macro_f1": 0.5002643837341055,
+            "mcc": 0.03440021810509292,
+            "roc_auc": 0.5133084611198759
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.4449,
+            "macro_f1": 0.5194106644707024,
+            "mcc": 0.04969467675269689,
+            "roc_auc": 0.5133084611198759
+          }
+        },
+        {
+          "aggregation": "mean_std",
+          "model": "lightgbm_deep",
+          "resampler": "undersample",
+          "n_features": 114,
+          "validation": {
+            "threshold": 0.9798,
+            "macro_f1": 0.900751726110226,
+            "mcc": 0.818570453160652,
+            "roc_auc": 0.976481588032221
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.4868812645776572,
+            "mcc": 0.09027295333185381,
+            "roc_auc": 0.6278093791472721
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.9798,
+            "macro_f1": 0.49739816379967516,
+            "mcc": 0.03947650590116349,
+            "roc_auc": 0.6278093791472721
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.8305,
+            "macro_f1": 0.5550504908632946,
+            "mcc": 0.11369939002497353,
+            "roc_auc": 0.6278093791472721
+          }
+        },
+        {
+          "aggregation": "mean_std",
+          "model": "random_forest",
+          "resampler": "class_weight",
+          "n_features": 114,
+          "validation": {
+            "threshold": 0.5977,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.4769862210495456,
+            "mcc": 0.0,
+            "roc_auc": 0.6123908252068009
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.5977,
+            "macro_f1": 0.4769862210495456,
+            "mcc": 0.0,
+            "roc_auc": 0.6123908252068009
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.1637,
+            "macro_f1": 0.5337366172620094,
+            "mcc": 0.07385181515493514,
+            "roc_auc": 0.6123908252068009
+          }
+        },
+        {
+          "aggregation": "mean_std",
+          "model": "random_forest",
+          "resampler": "smote",
+          "n_features": 114,
+          "validation": {
+            "threshold": 0.653,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.49536621823617344,
+            "mcc": 0.002009550645199869,
+            "roc_auc": 0.5569451023532037
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.653,
+            "macro_f1": 0.4811619291624831,
+            "mcc": -0.00335126340302767,
+            "roc_auc": 0.5569451023532037
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.4466,
+            "macro_f1": 0.5152000710228042,
+            "mcc": 0.031800809168706444,
+            "roc_auc": 0.5569451023532037
+          }
+        },
+        {
+          "aggregation": "mean_std",
+          "model": "random_forest",
+          "resampler": "undersample",
+          "n_features": 114,
+          "validation": {
+            "threshold": 0.7567,
+            "macro_f1": 0.9232984750599846,
+            "mcc": 0.8482915446931716,
+            "roc_auc": 0.9909450517836593
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5068590216525891,
+            "mcc": 0.11601902184703468,
+            "roc_auc": 0.6310508575432883
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.7567,
+            "macro_f1": 0.48306924882629104,
+            "mcc": 0.0355409094196704,
+            "roc_auc": 0.6310508575432883
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.5505,
+            "macro_f1": 0.5234400863948637,
+            "mcc": 0.05674172893009062,
+            "roc_auc": 0.6310508575432883
+          }
+        },
+        {
+          "aggregation": "mean_std",
+          "model": "extra_trees",
+          "resampler": "class_weight",
+          "n_features": 114,
+          "validation": {
+            "threshold": 1.0,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.4769862210495456,
+            "mcc": 0.0,
+            "roc_auc": 0.5646044652539354
+          },
+          "test_at_val_threshold": {
+            "threshold": 1.0,
+            "macro_f1": 0.4769862210495456,
+            "mcc": 0.0,
+            "roc_auc": 0.5646044652539354
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.1925,
+            "macro_f1": 0.531843896402369,
+            "mcc": 0.08638846955683491,
+            "roc_auc": 0.5646044652539354
+          }
+        },
+        {
+          "aggregation": "mean_std",
+          "model": "extra_trees",
+          "resampler": "smote",
+          "n_features": 114,
+          "validation": {
+            "threshold": 1.0,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.49879562464018423,
+            "mcc": 0.025776056833769816,
+            "roc_auc": 0.5804790967706577
+          },
+          "test_at_val_threshold": {
+            "threshold": 1.0,
+            "macro_f1": 0.4769862210495456,
+            "mcc": 0.0,
+            "roc_auc": 0.5804790967706577
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.4235,
+            "macro_f1": 0.5201238509917755,
+            "mcc": 0.04026639948562544,
+            "roc_auc": 0.5804790967706577
+          }
+        },
+        {
+          "aggregation": "mean_std",
+          "model": "extra_trees",
+          "resampler": "undersample",
+          "n_features": 114,
+          "validation": {
+            "threshold": 1.0,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.4790243036330462,
+            "mcc": 0.065462321221979,
+            "roc_auc": 0.5776525902465951
+          },
+          "test_at_val_threshold": {
+            "threshold": 1.0,
+            "macro_f1": 0.4769862210495456,
+            "mcc": 0.0,
+            "roc_auc": 0.5776525902465951
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.6174,
+            "macro_f1": 0.5319860085503303,
+            "mcc": 0.07186796898588203,
+            "roc_auc": 0.5776525902465951
+          }
+        },
+        {
+          "aggregation": "mean_std",
+          "model": "logistic",
+          "resampler": "class_weight",
+          "n_features": 114,
+          "validation": {
+            "threshold": 0.6169,
+            "macro_f1": 0.6206539190512899,
+            "mcc": 0.24168062018323644,
+            "roc_auc": 0.6972382048331416
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5149331724600862,
+            "mcc": 0.10278132631111297,
+            "roc_auc": 0.5830198207791293
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.6169,
+            "macro_f1": 0.536267244477685,
+            "mcc": 0.0728221384238979,
+            "roc_auc": 0.5830198207791293
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.5768,
+            "macro_f1": 0.5426340361977116,
+            "mcc": 0.09383116427419312,
+            "roc_auc": 0.5830198207791293
+          }
+        },
+        {
+          "aggregation": "rich",
+          "model": "lightgbm_default",
+          "resampler": "class_weight",
+          "n_features": 285,
+          "validation": {
+            "threshold": 0.7869,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.512205668211849,
+            "mcc": 0.06959303376277368,
+            "roc_auc": 0.5726220350064007
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.7869,
+            "macro_f1": 0.48345521363079547,
+            "mcc": 0.07623743545456625,
+            "roc_auc": 0.5726220350064007
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.3696,
+            "macro_f1": 0.5332567694546972,
+            "mcc": 0.0754303135126846,
+            "roc_auc": 0.5726220350064007
+          }
+        },
+        {
+          "aggregation": "rich",
+          "model": "lightgbm_default",
+          "resampler": "smote",
+          "n_features": 285,
+          "validation": {
+            "threshold": 0.503,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5013573192297571,
+            "mcc": 0.016676615471691244,
+            "roc_auc": 0.53734942589033
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.503,
+            "macro_f1": 0.5013573192297571,
+            "mcc": 0.016676615471691244,
+            "roc_auc": 0.53734942589033
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.2988,
+            "macro_f1": 0.5287942380724384,
+            "mcc": 0.05793546429160719,
+            "roc_auc": 0.53734942589033
+          }
+        },
+        {
+          "aggregation": "rich",
+          "model": "lightgbm_default",
+          "resampler": "undersample",
+          "n_features": 285,
+          "validation": {
+            "threshold": 0.9254,
+            "macro_f1": 0.8547764227642276,
+            "mcc": 0.7303500469340458,
+            "roc_auc": 0.9630370157268892
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.4885530572961461,
+            "mcc": 0.1361122119236087,
+            "roc_auc": 0.658803080187442
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.9254,
+            "macro_f1": 0.5586839678862977,
+            "mcc": 0.15063301051996372,
+            "roc_auc": 0.658803080187442
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.8529,
+            "macro_f1": 0.5674896816399445,
+            "mcc": 0.13498104008079326,
+            "roc_auc": 0.658803080187442
+          }
+        },
+        {
+          "aggregation": "rich",
+          "model": "lightgbm_shallow",
+          "resampler": "class_weight",
+          "n_features": 285,
+          "validation": {
+            "threshold": 0.6229,
+            "macro_f1": 0.8280882692426494,
+            "mcc": 0.6621436228806121,
+            "roc_auc": 0.954109129267357
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5377569427039391,
+            "mcc": 0.09428337116153471,
+            "roc_auc": 0.5758087057966873
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.6229,
+            "macro_f1": 0.520932169418834,
+            "mcc": 0.054453421609028774,
+            "roc_auc": 0.5758087057966873
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.5279,
+            "macro_f1": 0.5464088698481862,
+            "mcc": 0.09894847600698596,
+            "roc_auc": 0.5758087057966873
+          }
+        },
+        {
+          "aggregation": "rich",
+          "model": "lightgbm_shallow",
+          "resampler": "smote",
+          "n_features": 285,
+          "validation": {
+            "threshold": 0.5341,
+            "macro_f1": 0.7884340601640965,
+            "mcc": 0.5779069799664077,
+            "roc_auc": 0.9042433831990794
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5333498254137552,
+            "mcc": 0.06689893099426981,
+            "roc_auc": 0.5406143932602304
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.5341,
+            "macro_f1": 0.5331054854650361,
+            "mcc": 0.06858857225390105,
+            "roc_auc": 0.5406143932602304
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.5323,
+            "macro_f1": 0.5366192966700125,
+            "mcc": 0.07555236649681679,
+            "roc_auc": 0.5406143932602304
+          }
+        },
+        {
+          "aggregation": "rich",
+          "model": "lightgbm_shallow",
+          "resampler": "undersample",
+          "n_features": 285,
+          "validation": {
+            "threshold": 0.706,
+            "macro_f1": 0.7133445081467521,
+            "mcc": 0.44488144152190306,
+            "roc_auc": 0.8875911008822401
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.49725787858681175,
+            "mcc": 0.13403015543447305,
+            "roc_auc": 0.6469724670077788
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.706,
+            "macro_f1": 0.5573676394891108,
+            "mcc": 0.11531472142766613,
+            "roc_auc": 0.6469724670077788
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.8364,
+            "macro_f1": 0.5642803394477409,
+            "mcc": 0.16454240515990917,
+            "roc_auc": 0.6469724670077788
+          }
+        },
+        {
+          "aggregation": "rich",
+          "model": "lightgbm_deep",
+          "resampler": "class_weight",
+          "n_features": 285,
+          "validation": {
+            "threshold": 0.923,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5011745429612018,
+            "mcc": 0.09760391750409575,
+            "roc_auc": 0.5984559914500135
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.923,
+            "macro_f1": 0.4769862210495456,
+            "mcc": 0.0,
+            "roc_auc": 0.5984559914500135
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.1129,
+            "macro_f1": 0.5327396542692509,
+            "mcc": 0.07540735321396197,
+            "roc_auc": 0.5984559914500135
+          }
+        },
+        {
+          "aggregation": "rich",
+          "model": "lightgbm_deep",
+          "resampler": "smote",
+          "n_features": 285,
+          "validation": {
+            "threshold": 0.7249,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.4965120935270189,
+            "mcc": 0.014387436217572417,
+            "roc_auc": 0.5327690759829157
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.7249,
+            "macro_f1": 0.4819206278376292,
+            "mcc": 0.005807776211387917,
+            "roc_auc": 0.5327690759829157
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.1855,
+            "macro_f1": 0.5207643943693117,
+            "mcc": 0.04381442761226806,
+            "roc_auc": 0.5327690759829157
+          }
+        },
+        {
+          "aggregation": "rich",
+          "model": "lightgbm_deep",
+          "resampler": "undersample",
+          "n_features": 285,
+          "validation": {
+            "threshold": 0.9932,
+            "macro_f1": 0.9244140833816321,
+            "mcc": 0.8516884544941541,
+            "roc_auc": 0.9826908323743767
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5034475582685904,
+            "mcc": 0.17135641147155165,
+            "roc_auc": 0.6701795732053446
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.9932,
+            "macro_f1": 0.4930013422083436,
+            "mcc": 0.036402699805906234,
+            "roc_auc": 0.6701795732053446
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.902,
+            "macro_f1": 0.5555885345997287,
+            "mcc": 0.11312160421423631,
+            "roc_auc": 0.6701795732053446
+          }
+        },
+        {
+          "aggregation": "rich",
+          "model": "random_forest",
+          "resampler": "class_weight",
+          "n_features": 285,
+          "validation": {
+            "threshold": 0.6034,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.4769862210495456,
+            "mcc": 0.0,
+            "roc_auc": 0.5712459726196861
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.6034,
+            "macro_f1": 0.4769862210495456,
+            "mcc": 0.0,
+            "roc_auc": 0.5712459726196861
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.1517,
+            "macro_f1": 0.5309377738825591,
+            "mcc": 0.06192325710490103,
+            "roc_auc": 0.5712459726196861
+          }
+        },
+        {
+          "aggregation": "rich",
+          "model": "random_forest",
+          "resampler": "smote",
+          "n_features": 285,
+          "validation": {
+            "threshold": 0.6672,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.4959529787218469,
+            "mcc": 0.011882020062524307,
+            "roc_auc": 0.5947114575299779
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.6672,
+            "macro_f1": 0.476064610866373,
+            "mcc": -0.01804537022456587,
+            "roc_auc": 0.5947114575299779
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.3773,
+            "macro_f1": 0.5275173473171249,
+            "mcc": 0.0633004597550603,
+            "roc_auc": 0.5947114575299779
+          }
+        },
+        {
+          "aggregation": "rich",
+          "model": "random_forest",
+          "resampler": "undersample",
+          "n_features": 285,
+          "validation": {
+            "threshold": 0.7492,
+            "macro_f1": 0.92549175353915,
+            "mcc": 0.8552745517357183,
+            "roc_auc": 0.9920478519370923
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.514890469664339,
+            "mcc": 0.17235026662445835,
+            "roc_auc": 0.6618253281605393
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.7492,
+            "macro_f1": 0.4823020263105099,
+            "mcc": 0.012152181151970504,
+            "roc_auc": 0.6618253281605393
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.5374,
+            "macro_f1": 0.5512637774620963,
+            "mcc": 0.15251457525072826,
+            "roc_auc": 0.6618253281605393
+          }
+        },
+        {
+          "aggregation": "rich",
+          "model": "extra_trees",
+          "resampler": "class_weight",
+          "n_features": 285,
+          "validation": {
+            "threshold": 1.0,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.4769862210495456,
+            "mcc": 0.0,
+            "roc_auc": 0.5892737600757914
+          },
+          "test_at_val_threshold": {
+            "threshold": 1.0,
+            "macro_f1": 0.4769862210495456,
+            "mcc": 0.0,
+            "roc_auc": 0.5892737600757914
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.1697,
+            "macro_f1": 0.538641286026332,
+            "mcc": 0.0820465105624847,
+            "roc_auc": 0.5892737600757914
+          }
+        },
+        {
+          "aggregation": "rich",
+          "model": "extra_trees",
+          "resampler": "smote",
+          "n_features": 285,
+          "validation": {
+            "threshold": 1.0,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.4954614087927715,
+            "mcc": 0.02444925829542838,
+            "roc_auc": 0.5766347347116141
+          },
+          "test_at_val_threshold": {
+            "threshold": 1.0,
+            "macro_f1": 0.4769862210495456,
+            "mcc": 0.0,
+            "roc_auc": 0.5766347347116141
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.451,
+            "macro_f1": 0.5205490779789962,
+            "mcc": 0.053237333467014834,
+            "roc_auc": 0.5766347347116141
+          }
+        },
+        {
+          "aggregation": "rich",
+          "model": "extra_trees",
+          "resampler": "undersample",
+          "n_features": 285,
+          "validation": {
+            "threshold": 1.0,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.4649352862486474,
+            "mcc": 0.08180820783500295,
+            "roc_auc": 0.6063796053069421
+          },
+          "test_at_val_threshold": {
+            "threshold": 1.0,
+            "macro_f1": 0.4769862210495456,
+            "mcc": 0.0,
+            "roc_auc": 0.6063796053069421
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.5882,
+            "macro_f1": 0.527983663322383,
+            "mcc": 0.05742615184206473,
+            "roc_auc": 0.6063796053069421
+          }
+        },
+        {
+          "aggregation": "rich",
+          "model": "logistic",
+          "resampler": "class_weight",
+          "n_features": 285,
+          "validation": {
+            "threshold": 0.6537,
+            "macro_f1": 0.6290028699822514,
+            "mcc": 0.258090106378569,
+            "roc_auc": 0.7176735711545837
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5127790372752676,
+            "mcc": 0.10005481810781948,
+            "roc_auc": 0.5887824490387138
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.6537,
+            "macro_f1": 0.5566223821763053,
+            "mcc": 0.1141594373935184,
+            "roc_auc": 0.5887824490387138
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.6307,
+            "macro_f1": 0.559163657353299,
+            "mcc": 0.11845104126659925,
+            "roc_auc": 0.5887824490387138
+          }
+        }
+      ],
+      "best_by_validation": {
+        "aggregation": "mean",
+        "model": "lightgbm_deep",
+        "resampler": "class_weight",
+        "n_features": 57,
+        "validation": {
+          "threshold": 0.8748,
+          "macro_f1": 1.0,
+          "mcc": 1.0,
+          "roc_auc": 1.0
+        },
+        "test_at_0.5": {
+          "threshold": 0.5,
+          "macro_f1": 0.4849204057763924,
+          "mcc": -0.0019254153872704607,
+          "roc_auc": 0.5519125896985191
+        },
+        "test_at_val_threshold": {
+          "threshold": 0.8748,
+          "macro_f1": 0.4769862210495456,
+          "mcc": 0.0,
+          "roc_auc": 0.5519125896985191
+        },
+        "test_oracle_threshold": {
+          "threshold": 0.2212,
+          "macro_f1": 0.5091470604750407,
+          "mcc": 0.018555749538981717,
+          "roc_auc": 0.5519125896985191
+        }
+      }
+    },
+    "Frustration": {
+      "n_test": 1784,
+      "test_positive_rate": 0.04484304932735426,
+      "n_attempts": 48,
+      "n_failed": 0,
+      "attempts": [
+        {
+          "aggregation": "mean",
+          "model": "lightgbm_default",
+          "resampler": "class_weight",
+          "n_features": 57,
+          "validation": {
+            "threshold": 0.8682,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5047965890922012,
+            "mcc": 0.02171778172293063,
+            "roc_auc": 0.5164612676056338
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.8682,
+            "macro_f1": 0.5007206526454249,
+            "mcc": 0.07367792537943502,
+            "roc_auc": 0.5164612676056338
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.2116,
+            "macro_f1": 0.5139081243549942,
+            "mcc": 0.03245419952009724,
+            "roc_auc": 0.5164612676056338
+          }
+        },
+        {
+          "aggregation": "mean",
+          "model": "lightgbm_default",
+          "resampler": "smote",
+          "n_features": 57,
+          "validation": {
+            "threshold": 0.6779,
+            "macro_f1": 0.9945735550998709,
+            "mcc": 0.9892054503439783,
+            "roc_auc": 0.9999172310007524
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5261838418729611,
+            "mcc": 0.05484984905529807,
+            "roc_auc": 0.5535651408450705
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.6779,
+            "macro_f1": 0.5532680611001083,
+            "mcc": 0.10827237332426892,
+            "roc_auc": 0.5535651408450705
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.6853,
+            "macro_f1": 0.5545904483762072,
+            "mcc": 0.11138673931777997,
+            "roc_auc": 0.5535651408450705
+          }
+        },
+        {
+          "aggregation": "mean",
+          "model": "lightgbm_default",
+          "resampler": "undersample",
+          "n_features": 57,
+          "validation": {
+            "threshold": 0.9689,
+            "macro_f1": 0.7852116564417178,
+            "mcc": 0.5862070210253522,
+            "roc_auc": 0.9541986455981941
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.44727634987049214,
+            "mcc": 0.06368782326341094,
+            "roc_auc": 0.5720070422535211
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.9689,
+            "macro_f1": 0.49370741397922185,
+            "mcc": -0.0064349835587894245,
+            "roc_auc": 0.5720070422535211
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.8611,
+            "macro_f1": 0.5488181089743589,
+            "mcc": 0.11209011746735056,
+            "roc_auc": 0.5720070422535211
+          }
+        },
+        {
+          "aggregation": "mean",
+          "model": "lightgbm_shallow",
+          "resampler": "class_weight",
+          "n_features": 57,
+          "validation": {
+            "threshold": 0.7213,
+            "macro_f1": 0.8029680696661828,
+            "mcc": 0.6065037747946921,
+            "roc_auc": 0.9585703536493604
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5244753925120773,
+            "mcc": 0.06455651963784567,
+            "roc_auc": 0.5419527582159624
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.7213,
+            "macro_f1": 0.5164475201845444,
+            "mcc": 0.054102676780785196,
+            "roc_auc": 0.5419527582159624
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.696,
+            "macro_f1": 0.5327156810062458,
+            "mcc": 0.08406188887589153,
+            "roc_auc": 0.5419527582159624
+          }
+        },
+        {
+          "aggregation": "mean",
+          "model": "lightgbm_shallow",
+          "resampler": "smote",
+          "n_features": 57,
+          "validation": {
+            "threshold": 0.6638,
+            "macro_f1": 0.6575125437318692,
+            "mcc": 0.3240839478197603,
+            "roc_auc": 0.8784424379232505
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5210797594660675,
+            "mcc": 0.06902716283857371,
+            "roc_auc": 0.5938710387323944
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.6638,
+            "macro_f1": 0.5298808740421059,
+            "mcc": 0.06294715755575535,
+            "roc_auc": 0.5938710387323944
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.6677,
+            "macro_f1": 0.5303217372358195,
+            "mcc": 0.06369153348300198,
+            "roc_auc": 0.5938710387323944
+          }
+        },
+        {
+          "aggregation": "mean",
+          "model": "lightgbm_shallow",
+          "resampler": "undersample",
+          "n_features": 57,
+          "validation": {
+            "threshold": 0.7917,
+            "macro_f1": 0.6594850736041267,
+            "mcc": 0.363029595687373,
+            "roc_auc": 0.877622272385252
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.43731272669925875,
+            "mcc": 0.06234891517460518,
+            "roc_auc": 0.5620011737089201
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.7917,
+            "macro_f1": 0.5558374084565265,
+            "mcc": 0.11434997917163366,
+            "roc_auc": 0.5620011737089201
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.8048,
+            "macro_f1": 0.5618159968745415,
+            "mcc": 0.12493483852973515,
+            "roc_auc": 0.5620011737089201
+          }
+        },
+        {
+          "aggregation": "mean",
+          "model": "lightgbm_deep",
+          "resampler": "class_weight",
+          "n_features": 57,
+          "validation": {
+            "threshold": 0.9771,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.4992851175676166,
+            "mcc": 0.029724112420025702,
+            "roc_auc": 0.5300322769953052
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.9771,
+            "macro_f1": 0.48853211009174313,
+            "mcc": 0.0,
+            "roc_auc": 0.5300322769953052
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.1552,
+            "macro_f1": 0.5379492365753188,
+            "mcc": 0.07718817277559661,
+            "roc_auc": 0.5300322769953052
+          }
+        },
+        {
+          "aggregation": "mean",
+          "model": "lightgbm_deep",
+          "resampler": "smote",
+          "n_features": 57,
+          "validation": {
+            "threshold": 0.7314,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5418686827183827,
+            "mcc": 0.08418956394281608,
+            "roc_auc": 0.530868544600939
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.7314,
+            "macro_f1": 0.5210095314807357,
+            "mcc": 0.04525595827451892,
+            "roc_auc": 0.530868544600939
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.3743,
+            "macro_f1": 0.5454845187782873,
+            "mcc": 0.09490321424811336,
+            "roc_auc": 0.530868544600939
+          }
+        },
+        {
+          "aggregation": "mean",
+          "model": "lightgbm_deep",
+          "resampler": "undersample",
+          "n_features": 57,
+          "validation": {
+            "threshold": 0.9966,
+            "macro_f1": 0.8513388572642622,
+            "mcc": 0.7299543091248069,
+            "roc_auc": 0.9748532731376975
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.43183940571220586,
+            "mcc": 0.05328117277744676,
+            "roc_auc": 0.5663218896713615
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.9966,
+            "macro_f1": 0.49713731492566715,
+            "mcc": 0.009710095749272776,
+            "roc_auc": 0.5663218896713615
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.9593,
+            "macro_f1": 0.5375012463854821,
+            "mcc": 0.08422595320263726,
+            "roc_auc": 0.5663218896713615
+          }
+        },
+        {
+          "aggregation": "mean",
+          "model": "random_forest",
+          "resampler": "class_weight",
+          "n_features": 57,
+          "validation": {
+            "threshold": 0.6052,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.48853211009174313,
+            "mcc": 0.0,
+            "roc_auc": 0.5798965669014085
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.6052,
+            "macro_f1": 0.48853211009174313,
+            "mcc": 0.0,
+            "roc_auc": 0.5798965669014085
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.1199,
+            "macro_f1": 0.5251109139307897,
+            "mcc": 0.051909280757606764,
+            "roc_auc": 0.5798965669014085
+          }
+        },
+        {
+          "aggregation": "mean",
+          "model": "random_forest",
+          "resampler": "smote",
+          "n_features": 57,
+          "validation": {
+            "threshold": 0.7124,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.49808514914018315,
+            "mcc": -0.00373984496097871,
+            "roc_auc": 0.666255868544601
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.7124,
+            "macro_f1": 0.5079515662175883,
+            "mcc": 0.03937244303814715,
+            "roc_auc": 0.666255868544601
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.3822,
+            "macro_f1": 0.5273319970314678,
+            "mcc": 0.06089428146382916,
+            "roc_auc": 0.666255868544601
+          }
+        },
+        {
+          "aggregation": "mean",
+          "model": "random_forest",
+          "resampler": "undersample",
+          "n_features": 57,
+          "validation": {
+            "threshold": 0.8169,
+            "macro_f1": 0.8672796507848054,
+            "mcc": 0.7349824229454459,
+            "roc_auc": 0.9823401053423628
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.4391389577245996,
+            "mcc": 0.05197686382686938,
+            "roc_auc": 0.5268559272300469
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.8169,
+            "macro_f1": 0.48853211009174313,
+            "mcc": 0.0,
+            "roc_auc": 0.5268559272300469
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.6222,
+            "macro_f1": 0.5367517224665028,
+            "mcc": 0.07380467659355382,
+            "roc_auc": 0.5268559272300469
+          }
+        },
+        {
+          "aggregation": "mean",
+          "model": "extra_trees",
+          "resampler": "class_weight",
+          "n_features": 57,
+          "validation": {
+            "threshold": 1.0,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.48853211009174313,
+            "mcc": 0.0,
+            "roc_auc": 0.5719593603286385
+          },
+          "test_at_val_threshold": {
+            "threshold": 1.0,
+            "macro_f1": 0.48853211009174313,
+            "mcc": 0.0,
+            "roc_auc": 0.5719593603286385
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.1275,
+            "macro_f1": 0.576548777593164,
+            "mcc": 0.16559146294136634,
+            "roc_auc": 0.5719593603286385
+          }
+        },
+        {
+          "aggregation": "mean",
+          "model": "extra_trees",
+          "resampler": "smote",
+          "n_features": 57,
+          "validation": {
+            "threshold": 1.0,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5130378933847142,
+            "mcc": 0.0380118081050615,
+            "roc_auc": 0.5707489730046951
+          },
+          "test_at_val_threshold": {
+            "threshold": 1.0,
+            "macro_f1": 0.48853211009174313,
+            "mcc": 0.0,
+            "roc_auc": 0.5707489730046951
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.3908,
+            "macro_f1": 0.5208815834310367,
+            "mcc": 0.045983751222995826,
+            "roc_auc": 0.5707489730046951
+          }
+        },
+        {
+          "aggregation": "mean",
+          "model": "extra_trees",
+          "resampler": "undersample",
+          "n_features": 57,
+          "validation": {
+            "threshold": 1.0,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.46558803941556237,
+            "mcc": 0.07385661561438919,
+            "roc_auc": 0.5744754988262911
+          },
+          "test_at_val_threshold": {
+            "threshold": 1.0,
+            "macro_f1": 0.48853211009174313,
+            "mcc": 0.0,
+            "roc_auc": 0.5744754988262911
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.6371,
+            "macro_f1": 0.5243880994923282,
+            "mcc": 0.05387658709769034,
+            "roc_auc": 0.5744754988262911
+          }
+        },
+        {
+          "aggregation": "mean",
+          "model": "logistic",
+          "resampler": "class_weight",
+          "n_features": 57,
+          "validation": {
+            "threshold": 0.7619,
+            "macro_f1": 0.5898036702514703,
+            "mcc": 0.18570607160782926,
+            "roc_auc": 0.6635289691497366
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.49249420105912733,
+            "mcc": 0.05373690380108997,
+            "roc_auc": 0.5462221244131455
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.7619,
+            "macro_f1": 0.5094672368184017,
+            "mcc": 0.05213132523324332,
+            "roc_auc": 0.5462221244131455
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.6367,
+            "macro_f1": 0.5620763231934137,
+            "mcc": 0.1265326191152586,
+            "roc_auc": 0.5462221244131455
+          }
+        },
+        {
+          "aggregation": "mean_std",
+          "model": "lightgbm_default",
+          "resampler": "class_weight",
+          "n_features": 114,
+          "validation": {
+            "threshold": 0.912,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5197400789046183,
+            "mcc": 0.07696938327041573,
+            "roc_auc": 0.5598738262910798
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.912,
+            "macro_f1": 0.48853211009174313,
+            "mcc": 0.0,
+            "roc_auc": 0.5598738262910798
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.2422,
+            "macro_f1": 0.5453099917071798,
+            "mcc": 0.09075750570513359,
+            "roc_auc": 0.5598738262910798
+          }
+        },
+        {
+          "aggregation": "mean_std",
+          "model": "lightgbm_default",
+          "resampler": "smote",
+          "n_features": 114,
+          "validation": {
+            "threshold": 0.6267,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5100350699285926,
+            "mcc": 0.02136635302951624,
+            "roc_auc": 0.5366857394366198
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.6267,
+            "macro_f1": 0.5031708268020402,
+            "mcc": 0.014982946793599256,
+            "roc_auc": 0.5366857394366198
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.2357,
+            "macro_f1": 0.5375012463854821,
+            "mcc": 0.08422595320263726,
+            "roc_auc": 0.5366857394366198
+          }
+        },
+        {
+          "aggregation": "mean_std",
+          "model": "lightgbm_default",
+          "resampler": "undersample",
+          "n_features": 114,
+          "validation": {
+            "threshold": 0.9661,
+            "macro_f1": 0.8190222897669706,
+            "mcc": 0.6768769024633366,
+            "roc_auc": 0.9649736644093303
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.4385334922428426,
+            "mcc": 0.07559422729269677,
+            "roc_auc": 0.5785284624413145
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.9661,
+            "macro_f1": 0.5257153905645785,
+            "mcc": 0.05865607574698104,
+            "roc_auc": 0.5785284624413145
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.8736,
+            "macro_f1": 0.5465589155370177,
+            "mcc": 0.12045454042148823,
+            "roc_auc": 0.5785284624413145
+          }
+        },
+        {
+          "aggregation": "mean_std",
+          "model": "lightgbm_shallow",
+          "resampler": "class_weight",
+          "n_features": 114,
+          "validation": {
+            "threshold": 0.7187,
+            "macro_f1": 0.8685352427973443,
+            "mcc": 0.7372555305755627,
+            "roc_auc": 0.9799097065462754
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5264823717948718,
+            "mcc": 0.0646951682917359,
+            "roc_auc": 0.585512030516432
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.7187,
+            "macro_f1": 0.5173557607481033,
+            "mcc": 0.059427499249903974,
+            "roc_auc": 0.585512030516432
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.688,
+            "macro_f1": 0.534508793746669,
+            "mcc": 0.09224785926002088,
+            "roc_auc": 0.585512030516432
+          }
+        },
+        {
+          "aggregation": "mean_std",
+          "model": "lightgbm_shallow",
+          "resampler": "smote",
+          "n_features": 114,
+          "validation": {
+            "threshold": 0.6243,
+            "macro_f1": 0.7249807544264819,
+            "mcc": 0.4680457713228066,
+            "roc_auc": 0.9209104589917231
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5189856198989506,
+            "mcc": 0.05069190179193401,
+            "roc_auc": 0.6012617370892019
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.6243,
+            "macro_f1": 0.5194227833659351,
+            "mcc": 0.03896616796057624,
+            "roc_auc": 0.6012617370892019
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.5235,
+            "macro_f1": 0.5259645192382838,
+            "mcc": 0.06122887178934821,
+            "roc_auc": 0.6012617370892019
+          }
+        },
+        {
+          "aggregation": "mean_std",
+          "model": "lightgbm_shallow",
+          "resampler": "undersample",
+          "n_features": 114,
+          "validation": {
+            "threshold": 0.8003,
+            "macro_f1": 0.6859059133546257,
+            "mcc": 0.4213122552530954,
+            "roc_auc": 0.8945522949586154
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.43900756788389955,
+            "mcc": 0.06794851569169619,
+            "roc_auc": 0.5992297535211266
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.8003,
+            "macro_f1": 0.5416147840695721,
+            "mcc": 0.08650135673707125,
+            "roc_auc": 0.5992297535211266
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.7815,
+            "macro_f1": 0.5608491584464091,
+            "mcc": 0.13077683063450765,
+            "roc_auc": 0.5992297535211266
+          }
+        },
+        {
+          "aggregation": "mean_std",
+          "model": "lightgbm_deep",
+          "resampler": "class_weight",
+          "n_features": 114,
+          "validation": {
+            "threshold": 0.9851,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.48823866896156054,
+            "mcc": -0.0072589089043778345,
+            "roc_auc": 0.5401481807511737
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.9851,
+            "macro_f1": 0.48853211009174313,
+            "mcc": 0.0,
+            "roc_auc": 0.5401481807511737
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.0934,
+            "macro_f1": 0.5502742548179314,
+            "mcc": 0.10399689685310866,
+            "roc_auc": 0.5401481807511737
+          }
+        },
+        {
+          "aggregation": "mean_std",
+          "model": "lightgbm_deep",
+          "resampler": "smote",
+          "n_features": 114,
+          "validation": {
+            "threshold": 0.8757,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5337759268449987,
+            "mcc": 0.07521726755241702,
+            "roc_auc": 0.521200117370892
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.8757,
+            "macro_f1": 0.48809182209469154,
+            "mcc": -0.008892806978606407,
+            "roc_auc": 0.521200117370892
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.3772,
+            "macro_f1": 0.5407608175352677,
+            "mcc": 0.08383884533718727,
+            "roc_auc": 0.521200117370892
+          }
+        },
+        {
+          "aggregation": "mean_std",
+          "model": "lightgbm_deep",
+          "resampler": "undersample",
+          "n_features": 114,
+          "validation": {
+            "threshold": 0.9966,
+            "macro_f1": 0.8431069251092016,
+            "mcc": 0.7248798049591385,
+            "roc_auc": 0.9810007524454477
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.4378978951536751,
+            "mcc": 0.06288947899774999,
+            "roc_auc": 0.59387470657277
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.9966,
+            "macro_f1": 0.515129099595119,
+            "mcc": 0.047264070619271265,
+            "roc_auc": 0.59387470657277
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.9628,
+            "macro_f1": 0.5579867858530898,
+            "mcc": 0.13415264575945784,
+            "roc_auc": 0.59387470657277
+          }
+        },
+        {
+          "aggregation": "mean_std",
+          "model": "random_forest",
+          "resampler": "class_weight",
+          "n_features": 114,
+          "validation": {
+            "threshold": 0.6005,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.48853211009174313,
+            "mcc": 0.0,
+            "roc_auc": 0.6003301056338028
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.6005,
+            "macro_f1": 0.48853211009174313,
+            "mcc": 0.0,
+            "roc_auc": 0.6003301056338028
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.1098,
+            "macro_f1": 0.5256611646415364,
+            "mcc": 0.0523965402862776,
+            "roc_auc": 0.6003301056338028
+          }
+        },
+        {
+          "aggregation": "mean_std",
+          "model": "random_forest",
+          "resampler": "smote",
+          "n_features": 114,
+          "validation": {
+            "threshold": 0.7373,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.4998453209590101,
+            "mcc": 0.003773677600505074,
+            "roc_auc": 0.6602332746478873
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.7373,
+            "macro_f1": 0.48794489092996557,
+            "mcc": -0.0102714130191585,
+            "roc_auc": 0.6602332746478873
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.3248,
+            "macro_f1": 0.5254971017682882,
+            "mcc": 0.06900571077834425,
+            "roc_auc": 0.6602332746478873
+          }
+        },
+        {
+          "aggregation": "mean_std",
+          "model": "random_forest",
+          "resampler": "undersample",
+          "n_features": 114,
+          "validation": {
+            "threshold": 0.7796,
+            "macro_f1": 0.8974387893204282,
+            "mcc": 0.7996686854464521,
+            "roc_auc": 0.9875244544770505
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.4326031433777756,
+            "mcc": 0.07021238906998446,
+            "roc_auc": 0.6331682805164319
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.7796,
+            "macro_f1": 0.48809182209469154,
+            "mcc": -0.008892806978606407,
+            "roc_auc": 0.6331682805164319
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.6758,
+            "macro_f1": 0.5349144162456908,
+            "mcc": 0.06983200559268887,
+            "roc_auc": 0.6331682805164319
+          }
+        },
+        {
+          "aggregation": "mean_std",
+          "model": "extra_trees",
+          "resampler": "class_weight",
+          "n_features": 114,
+          "validation": {
+            "threshold": 1.0,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.48853211009174313,
+            "mcc": 0.0,
+            "roc_auc": 0.6257482394366197
+          },
+          "test_at_val_threshold": {
+            "threshold": 1.0,
+            "macro_f1": 0.48853211009174313,
+            "mcc": 0.0,
+            "roc_auc": 0.6257482394366197
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.12,
+            "macro_f1": 0.5441004672897196,
+            "mcc": 0.08927389891485266,
+            "roc_auc": 0.6257482394366197
+          }
+        },
+        {
+          "aggregation": "mean_std",
+          "model": "extra_trees",
+          "resampler": "smote",
+          "n_features": 114,
+          "validation": {
+            "threshold": 1.0,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.4875035909221488,
+            "mcc": -0.013599267120273198,
+            "roc_auc": 0.6289612676056339
+          },
+          "test_at_val_threshold": {
+            "threshold": 1.0,
+            "macro_f1": 0.48853211009174313,
+            "mcc": 0.0,
+            "roc_auc": 0.6289612676056339
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.3466,
+            "macro_f1": 0.5436799620900039,
+            "mcc": 0.09638594878032415,
+            "roc_auc": 0.6289612676056339
+          }
+        },
+        {
+          "aggregation": "mean_std",
+          "model": "extra_trees",
+          "resampler": "undersample",
+          "n_features": 114,
+          "validation": {
+            "threshold": 1.0,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.43556657565329615,
+            "mcc": 0.07289097162396523,
+            "roc_auc": 0.6206169307511737
+          },
+          "test_at_val_threshold": {
+            "threshold": 1.0,
+            "macro_f1": 0.48853211009174313,
+            "mcc": 0.0,
+            "roc_auc": 0.6206169307511737
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.7185,
+            "macro_f1": 0.5309953204690047,
+            "mcc": 0.07698256638035025,
+            "roc_auc": 0.6206169307511737
+          }
+        },
+        {
+          "aggregation": "mean_std",
+          "model": "logistic",
+          "resampler": "class_weight",
+          "n_features": 114,
+          "validation": {
+            "threshold": 0.6948,
+            "macro_f1": 0.6002390580097149,
+            "mcc": 0.21063383300647426,
+            "roc_auc": 0.7026410835214447
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.47909465098098314,
+            "mcc": 0.05726443435882969,
+            "roc_auc": 0.5914465962441314
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.6948,
+            "macro_f1": 0.5347841694945102,
+            "mcc": 0.07012818992203615,
+            "roc_auc": 0.5914465962441314
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.7602,
+            "macro_f1": 0.5468630937261875,
+            "mcc": 0.09964527849960085,
+            "roc_auc": 0.5914465962441314
+          }
+        },
+        {
+          "aggregation": "rich",
+          "model": "lightgbm_default",
+          "resampler": "class_weight",
+          "n_features": 285,
+          "validation": {
+            "threshold": 0.946,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5001366792411568,
+            "mcc": 0.04699171456265014,
+            "roc_auc": 0.5264818075117371
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.946,
+            "macro_f1": 0.48853211009174313,
+            "mcc": 0.0,
+            "roc_auc": 0.5264818075117371
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.2073,
+            "macro_f1": 0.5468630937261875,
+            "mcc": 0.09964527849960085,
+            "roc_auc": 0.5264818075117371
+          }
+        },
+        {
+          "aggregation": "rich",
+          "model": "lightgbm_default",
+          "resampler": "smote",
+          "n_features": 285,
+          "validation": {
+            "threshold": 0.7427,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5126342396248584,
+            "mcc": 0.036400877145987935,
+            "roc_auc": 0.5304870892018779
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.7427,
+            "macro_f1": 0.4987323620696894,
+            "mcc": 0.02280034433433086,
+            "roc_auc": 0.5304870892018779
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.1472,
+            "macro_f1": 0.5281711131168532,
+            "mcc": 0.06223803909085289,
+            "roc_auc": 0.5304870892018779
+          }
+        },
+        {
+          "aggregation": "rich",
+          "model": "lightgbm_default",
+          "resampler": "undersample",
+          "n_features": 285,
+          "validation": {
+            "threshold": 0.9761,
+            "macro_f1": 0.853521030512181,
+            "mcc": 0.7316329279249858,
+            "roc_auc": 0.9750037622272385
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.450535310809661,
+            "mcc": 0.07478019680871677,
+            "roc_auc": 0.6239069835680751
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.9761,
+            "macro_f1": 0.5091918447555883,
+            "mcc": 0.024310512979275375,
+            "roc_auc": 0.6239069835680751
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.9388,
+            "macro_f1": 0.5639181368744615,
+            "mcc": 0.13164648408020266,
+            "roc_auc": 0.6239069835680751
+          }
+        },
+        {
+          "aggregation": "rich",
+          "model": "lightgbm_shallow",
+          "resampler": "class_weight",
+          "n_features": 285,
+          "validation": {
+            "threshold": 0.6608,
+            "macro_f1": 0.8994658334148397,
+            "mcc": 0.8033488098773564,
+            "roc_auc": 0.9881941309255079
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5563892158849664,
+            "mcc": 0.11907481879047166,
+            "roc_auc": 0.6060519366197183
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.6608,
+            "macro_f1": 0.5138593680171785,
+            "mcc": 0.041451227599662036,
+            "roc_auc": 0.6060519366197183
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.5312,
+            "macro_f1": 0.5676976613460242,
+            "mcc": 0.13676518629709436,
+            "roc_auc": 0.6060519366197183
+          }
+        },
+        {
+          "aggregation": "rich",
+          "model": "lightgbm_shallow",
+          "resampler": "smote",
+          "n_features": 285,
+          "validation": {
+            "threshold": 0.6076,
+            "macro_f1": 0.7631203792726188,
+            "mcc": 0.5283798613294789,
+            "roc_auc": 0.9360270880361173
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5397995283018868,
+            "mcc": 0.08036152475795234,
+            "roc_auc": 0.5897007042253521
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.6076,
+            "macro_f1": 0.5146048347675309,
+            "mcc": 0.033104737092405766,
+            "roc_auc": 0.5897007042253521
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.5218,
+            "macro_f1": 0.5451010390769427,
+            "mcc": 0.09032498653654907,
+            "roc_auc": 0.5897007042253521
+          }
+        },
+        {
+          "aggregation": "rich",
+          "model": "lightgbm_shallow",
+          "resampler": "undersample",
+          "n_features": 285,
+          "validation": {
+            "threshold": 0.8233,
+            "macro_f1": 0.7050381466625122,
+            "mcc": 0.4472772504285465,
+            "roc_auc": 0.9150865312264861
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.4394247719698829,
+            "mcc": 0.05625978169476468,
+            "roc_auc": 0.6042033450704225
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.8233,
+            "macro_f1": 0.5511815090460458,
+            "mcc": 0.10332347820068818,
+            "roc_auc": 0.6042033450704225
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.8145,
+            "macro_f1": 0.5608239070144277,
+            "mcc": 0.1246181455583685,
+            "roc_auc": 0.6042033450704225
+          }
+        },
+        {
+          "aggregation": "rich",
+          "model": "lightgbm_deep",
+          "resampler": "class_weight",
+          "n_features": 285,
+          "validation": {
+            "threshold": 0.9922,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5007206526454249,
+            "mcc": 0.07367792537943502,
+            "roc_auc": 0.5624706572769953
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.9922,
+            "macro_f1": 0.48853211009174313,
+            "mcc": 0.0,
+            "roc_auc": 0.5624706572769953
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.0341,
+            "macro_f1": 0.5558374084565265,
+            "mcc": 0.11434997917163366,
+            "roc_auc": 0.5624706572769953
+          }
+        },
+        {
+          "aggregation": "rich",
+          "model": "lightgbm_deep",
+          "resampler": "smote",
+          "n_features": 285,
+          "validation": {
+            "threshold": 0.9409,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5155629476256746,
+            "mcc": 0.04941311661367059,
+            "roc_auc": 0.5605780516431924
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.9409,
+            "macro_f1": 0.4883854316030972,
+            "mcc": -0.005131384129930414,
+            "roc_auc": 0.5605780516431924
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.0693,
+            "macro_f1": 0.5316260887854195,
+            "mcc": 0.06785026126217904,
+            "roc_auc": 0.5605780516431924
+          }
+        },
+        {
+          "aggregation": "rich",
+          "model": "lightgbm_deep",
+          "resampler": "undersample",
+          "n_features": 285,
+          "validation": {
+            "threshold": 0.9966,
+            "macro_f1": 0.8111727761713771,
+            "mcc": 0.676058233304539,
+            "roc_auc": 0.9817381489841988
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.45738485864781303,
+            "mcc": 0.08933305820466483,
+            "roc_auc": 0.620400528169014
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.9966,
+            "macro_f1": 0.5398803369154807,
+            "mcc": 0.08605343471559025,
+            "roc_auc": 0.620400528169014
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.9565,
+            "macro_f1": 0.5429708672086722,
+            "mcc": 0.11538725679142417,
+            "roc_auc": 0.620400528169014
+          }
+        },
+        {
+          "aggregation": "rich",
+          "model": "random_forest",
+          "resampler": "class_weight",
+          "n_features": 285,
+          "validation": {
+            "threshold": 0.6075,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.48853211009174313,
+            "mcc": 0.0,
+            "roc_auc": 0.631844190140845
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.6075,
+            "macro_f1": 0.48853211009174313,
+            "mcc": 0.0,
+            "roc_auc": 0.631844190140845
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.0998,
+            "macro_f1": 0.540521978021978,
+            "mcc": 0.08668913571651161,
+            "roc_auc": 0.631844190140845
+          }
+        },
+        {
+          "aggregation": "rich",
+          "model": "random_forest",
+          "resampler": "smote",
+          "n_features": 285,
+          "validation": {
+            "threshold": 0.7473,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.5038114963262198,
+            "mcc": 0.0175087484522567,
+            "roc_auc": 0.6622909330985915
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.7473,
+            "macro_f1": 0.48809182209469154,
+            "mcc": -0.008892806978606407,
+            "roc_auc": 0.6622909330985915
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.3073,
+            "macro_f1": 0.5266791561380886,
+            "mcc": 0.07071686841860682,
+            "roc_auc": 0.6622909330985915
+          }
+        },
+        {
+          "aggregation": "rich",
+          "model": "random_forest",
+          "resampler": "undersample",
+          "n_features": 285,
+          "validation": {
+            "threshold": 0.7878,
+            "macro_f1": 0.9061512109836081,
+            "mcc": 0.8141299454775709,
+            "roc_auc": 0.990981941309255
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.42738476253540814,
+            "mcc": 0.05330509334673388,
+            "roc_auc": 0.6030369718309859
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.7878,
+            "macro_f1": 0.48823866896156054,
+            "mcc": -0.0072589089043778345,
+            "roc_auc": 0.6030369718309859
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.656,
+            "macro_f1": 0.5358754223998781,
+            "mcc": 0.07694283213394619,
+            "roc_auc": 0.6030369718309859
+          }
+        },
+        {
+          "aggregation": "rich",
+          "model": "extra_trees",
+          "resampler": "class_weight",
+          "n_features": 285,
+          "validation": {
+            "threshold": 1.0,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.48853211009174313,
+            "mcc": 0.0,
+            "roc_auc": 0.6572623239436619
+          },
+          "test_at_val_threshold": {
+            "threshold": 1.0,
+            "macro_f1": 0.48853211009174313,
+            "mcc": 0.0,
+            "roc_auc": 0.6572623239436619
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.1174,
+            "macro_f1": 0.5375435891540492,
+            "mcc": 0.07958878769551489,
+            "roc_auc": 0.6572623239436619
+          }
+        },
+        {
+          "aggregation": "rich",
+          "model": "extra_trees",
+          "resampler": "smote",
+          "n_features": 285,
+          "validation": {
+            "threshold": 1.0,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.49956587366255695,
+            "mcc": 0.03419450326091824,
+            "roc_auc": 0.6722968016431925
+          },
+          "test_at_val_threshold": {
+            "threshold": 1.0,
+            "macro_f1": 0.48853211009174313,
+            "mcc": 0.0,
+            "roc_auc": 0.6722968016431925
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.3088,
+            "macro_f1": 0.5432113738966378,
+            "mcc": 0.10957272076465992,
+            "roc_auc": 0.6722968016431925
+          }
+        },
+        {
+          "aggregation": "rich",
+          "model": "extra_trees",
+          "resampler": "undersample",
+          "n_features": 285,
+          "validation": {
+            "threshold": 1.0,
+            "macro_f1": 1.0,
+            "mcc": 1.0,
+            "roc_auc": 1.0
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.44492427650322386,
+            "mcc": 0.0976294885589898,
+            "roc_auc": 0.6413035504694835
+          },
+          "test_at_val_threshold": {
+            "threshold": 1.0,
+            "macro_f1": 0.48853211009174313,
+            "mcc": 0.0,
+            "roc_auc": 0.6413035504694835
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.6957,
+            "macro_f1": 0.5398803369154807,
+            "mcc": 0.08605343471559025,
+            "roc_auc": 0.6413035504694835
+          }
+        },
+        {
+          "aggregation": "rich",
+          "model": "logistic",
+          "resampler": "class_weight",
+          "n_features": 285,
+          "validation": {
+            "threshold": 0.6638,
+            "macro_f1": 0.5863945642787325,
+            "mcc": 0.21218858915372046,
+            "roc_auc": 0.739405568096313
+          },
+          "test_at_0.5": {
+            "threshold": 0.5,
+            "macro_f1": 0.4836401564537158,
+            "mcc": 0.05851392886270229,
+            "roc_auc": 0.5803110328638499
+          },
+          "test_at_val_threshold": {
+            "threshold": 0.6638,
+            "macro_f1": 0.5256813524380617,
+            "mcc": 0.058272119616087824,
+            "roc_auc": 0.5803110328638499
+          },
+          "test_oracle_threshold": {
+            "threshold": 0.7237,
+            "macro_f1": 0.5451010390769427,
+            "mcc": 0.09032498653654907,
+            "roc_auc": 0.5803110328638499
+          }
+        }
+      ],
+      "best_by_validation": {
+        "aggregation": "mean",
+        "model": "lightgbm_default",
+        "resampler": "class_weight",
+        "n_features": 57,
+        "validation": {
+          "threshold": 0.8682,
+          "macro_f1": 1.0,
+          "mcc": 1.0,
+          "roc_auc": 1.0
+        },
+        "test_at_0.5": {
+          "threshold": 0.5,
+          "macro_f1": 0.5047965890922012,
+          "mcc": 0.02171778172293063,
+          "roc_auc": 0.5164612676056338
+        },
+        "test_at_val_threshold": {
+          "threshold": 0.8682,
+          "macro_f1": 0.5007206526454249,
+          "mcc": 0.07367792537943502,
+          "roc_auc": 0.5164612676056338
+        },
+        "test_oracle_threshold": {
+          "threshold": 0.2116,
+          "macro_f1": 0.5139081243549942,
+          "mcc": 0.03245419952009724,
+          "roc_auc": 0.5164612676056338
+        }
+      }
+    }
+  }
+}
