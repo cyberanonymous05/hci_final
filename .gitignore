@@ -8,3 +8,5 @@ data/raw/
 venv/
 model/*.task
 .DS_Store
+web/dist/
+.pytest_cache/

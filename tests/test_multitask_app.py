@@ -1,5 +1,8 @@
+import pytest
 from fastapi.testclient import TestClient
 from server.multitask_app import app
+
+DAISEE_TRAIN = "data/raw/daisee/DataSet/Train"
 
 def test_health():
     client = TestClient(app)
@@ -19,10 +22,17 @@ def test_ws_black_frame_unknown():
     assert msg["explanation"] == []
 
 def test_ws_real_face_frame_has_explanation():
+    """Needs the raw DAiSEE videos, which are license-restricted and not
+    redistributed with this repository -- skipped rather than failed when absent
+    so the suite stays green on a fresh clone."""
     import base64, cv2
     from eager.daisee_ingest import _index_videos
     from pathlib import Path
-    videos = _index_videos(Path("data/raw/daisee/DataSet/Train"))
+    if not Path(DAISEE_TRAIN).is_dir():
+        pytest.skip(f"raw DAiSEE videos not present at {DAISEE_TRAIN}")
+    videos = _index_videos(Path(DAISEE_TRAIN))
+    if not videos:
+        pytest.skip(f"no DAiSEE videos indexed under {DAISEE_TRAIN}")
     vpath = next(iter(videos.values()))
     cap = cv2.VideoCapture(str(vpath))
     ok, frame = cap.read()

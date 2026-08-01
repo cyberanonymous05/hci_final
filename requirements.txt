@@ -1,12 +1,50 @@
-torch==2.13.0
-mediapipe==0.10.35
-numpy==2.5.1
-scikit-learn==1.9.0
-pyyaml==6.0.3
-fastapi==0.139.2
-uvicorn[standard]==0.51.0
-websockets==16.1.1
+# Verified working set (macOS arm64, Python 3.13). Every version below is one
+# the full test suite has actually been run against; see README.md.
+#
+# IMPORTANT -- lightgbm and OpenMP on macOS:
+# The lightgbm PyPI wheel bundles its own libomp.dylib, as does torch. Loading
+# both in one process makes whichever registers second unusable: torch-first
+# segfaults when unpickling a LightGBM Booster, and lightgbm-first (pip wheel)
+# segfaults inside torch's layer_norm. Installing lightgbm from conda-forge
+# resolves this -- it links the environment's shared libomp rather than bundling
+# a second copy:
+#
+#     conda install -c conda-forge lightgbm=4.6.0
+#
+# conftest.py additionally imports lightgbm before pytest collects anything, so
+# it wins the OpenMP registration regardless of per-module import order.
+
+# --- core numerics ---
+numpy==2.3.5
+pandas==2.3.3
+scikit-learn==1.7.2
+
+# --- feature extraction ---
+mediapipe==1.0.0
+opencv-python==4.13.0.92
+
+# --- models: the 4 per-dimension production classifiers ---
+# See the OpenMP note above -- prefer conda-forge for this one on macOS.
+lightgbm==4.6.0
+imbalanced-learn==0.14.0
+
+# --- explainability ---
+shap==0.50.0
+
+# --- multi-task ordinal comparison model ---
+torch==2.12.0
+
+# --- serving ---
+fastapi==0.129.2
+uvicorn[standard]==0.41.0
+websockets==16.0
+
+# --- benchmarking / reporting ---
+psutil==7.0.0
+matplotlib==3.10.6
+python-docx==1.2.0
+
+# --- config + tests ---
+PyYAML==6.0.3
+pytest==8.4.2
 httpx==0.28.1
-pytest==9.1.1
-opencv-python==5.0.0.93
-pandas==3.0.3

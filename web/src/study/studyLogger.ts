@@ -15,7 +15,6 @@ export class StudyLogger {
   readonly condition: StudyCondition;
   readonly participantId: string;
   private events: StudyEvent[] = [];
-  private taskStartMs: number | null = null;
   private answered: { questionId: string; correct: boolean }[] = [];
 
   constructor(condition: StudyCondition, participantId: string) {
@@ -32,7 +31,6 @@ export class StudyLogger {
   }
 
   startTask(taskId: string) {
-    this.taskStartMs = this.now();
     this.log("task_start", { taskId });
   }
 
