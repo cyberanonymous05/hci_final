@@ -1,0 +1,143 @@
+{
+  "split": "Test",
+  "high_threshold": 2,
+  "note": "Accuracy is reported alongside a majority-class baseline because these dimensions are severely imbalanced; ROC-AUC and MCC are the threshold-free and chance-corrected checks.",
+  "dimensions": {
+    "Engagement": {
+      "n": 1784,
+      "positive_rate": 0.9506726457399103,
+      "model": {
+        "accuracy": 0.9422645739910314,
+        "balanced_accuracy": 0.5494478987993139,
+        "macro_f1": 0.5663516112664755,
+        "mcc": 0.15441986574528677,
+        "cohen_kappa": 0.1384147942533478,
+        "roc_auc": 0.72210012864494,
+        "brier": 0.05129881416022323,
+        "ece": 0.05345103797083489
+      },
+      "majority_baseline": {
+        "predicted_class": 1,
+        "accuracy": 0.9506726457399103,
+        "balanced_accuracy": 0.5,
+        "macro_f1": 0.48735632183908045
+      },
+      "per_class": {
+        "low": {
+          "precision": 0.2857142857142857,
+          "recall": 0.11363636363636363,
+          "f1": 0.16260162601626016,
+          "support": 88
+        },
+        "high": {
+          "precision": 0.9554030874785592,
+          "recall": 0.9852594339622641,
+          "f1": 0.9701015965166908,
+          "support": 1696
+        }
+      }
+    },
+    "Boredom": {
+      "n": 1784,
+      "positive_rate": 0.21132286995515695,
+      "model": {
+        "accuracy": 0.7225336322869955,
+        "balanced_accuracy": 0.5648651400066738,
+        "macro_f1": 0.5670953652026207,
+        "mcc": 0.13515016575754832,
+        "cohen_kappa": 0.13483581984269732,
+        "roc_auc": 0.6365519880702588,
+        "brier": 0.19833245112316944,
+        "ece": 0.10210244268431604
+      },
+      "majority_baseline": {
+        "predicted_class": 0,
+        "accuracy": 0.7886771300448431,
+        "balanced_accuracy": 0.5,
+        "macro_f1": 0.44092760890003135
+      },
+      "per_class": {
+        "low": {
+          "precision": 0.8153526970954357,
+          "recall": 0.837953091684435,
+          "f1": 0.8264984227129337,
+          "support": 1407
+        },
+        "high": {
+          "precision": 0.3254437869822485,
+          "recall": 0.2917771883289125,
+          "f1": 0.3076923076923077,
+          "support": 377
+        }
+      }
+    },
+    "Confusion": {
+      "n": 1784,
+      "positive_rate": 0.08800448430493274,
+      "model": {
+        "accuracy": 0.8783632286995515,
+        "balanced_accuracy": 0.4988255513057912,
+        "macro_f1": 0.49370611445259216,
+        "mcc": -0.0033813452729403995,
+        "cohen_kappa": -0.003109388279679104,
+        "roc_auc": 0.5099456230254582,
+        "brier": 0.10891016171698677,
+        "ece": 0.07119250954903453
+      },
+      "majority_baseline": {
+        "predicted_class": 0,
+        "accuracy": 0.9119955156950673,
+        "balanced_accuracy": 0.5,
+        "macro_f1": 0.4769862210495456
+      },
+      "per_class": {
+        "low": {
+          "precision": 0.9117990654205608,
+          "recall": 0.9594345421020283,
+          "f1": 0.9350104821802935,
+          "support": 1627
+        },
+        "high": {
+          "precision": 0.08333333333333333,
+          "recall": 0.03821656050955414,
+          "f1": 0.05240174672489083,
+          "support": 157
+        }
+      }
+    },
+    "Frustration": {
+      "n": 1784,
+      "positive_rate": 0.04484304932735426,
+      "model": {
+        "accuracy": 0.9489910313901345,
+        "balanced_accuracy": 0.5146420187793428,
+        "macro_f1": 0.5178192208193366,
+        "mcc": 0.06238325170552095,
+        "cohen_kappa": 0.04687426612183565,
+        "roc_auc": 0.528293720657277,
+        "brier": 0.054250236055752604,
+        "ece": 0.052850032583778024
+      },
+      "majority_baseline": {
+        "predicted_class": 0,
+        "accuracy": 0.9551569506726457,
+        "balanced_accuracy": 0.5,
+        "macro_f1": 0.48853211009174313
+      },
+      "per_class": {
+        "low": {
+          "precision": 0.9564233163554047,
+          "recall": 0.9917840375586855,
+          "f1": 0.9737827715355806,
+          "support": 1704
+        },
+        "high": {
+          "precision": 0.17647058823529413,
+          "recall": 0.0375,
+          "f1": 0.061855670103092786,
+          "support": 80
+        }
+      }
+    }
+  }
+}

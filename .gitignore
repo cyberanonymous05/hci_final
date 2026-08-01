@@ -10,3 +10,4 @@ model/*.task
 .DS_Store
 web/dist/
 .pytest_cache/
+data/raw/
