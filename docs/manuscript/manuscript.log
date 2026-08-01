@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.5.15)  2 AUG 2026 02:31
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.5.15)  2 AUG 2026 02:41
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -445,12 +445,12 @@ LaTeX Font Info:    Trying to load font information for OT1+pcr on input line 2
 File: ot1pcr.fd 2001/06/04 font definitions for OT1/pcr.
 )
 [4] [5] [6]
-<figures/accuracy_trap.pdf, id=267, 312.54079pt x 204.9896pt>
+<figures/accuracy_trap.pdf, id=271, 312.54079pt x 204.9896pt>
 File: figures/accuracy_trap.pdf Graphic file (type pdf)
 <use figures/accuracy_trap.pdf>
 Package pdftex.def Info: figures/accuracy_trap.pdf  used on input line 414.
 (pdftex.def)             Requested size: 291.2458pt x 191.02618pt.
-<figures/minority_recall.pdf, id=271, 312.54079pt x 204.9896pt>
+<figures/minority_recall.pdf, id=275, 312.54079pt x 204.9896pt>
 File: figures/minority_recall.pdf Graphic file (type pdf)
 <use figures/minority_recall.pdf>
 Package pdftex.def Info: figures/minority_recall.pdf  used on input line 446.
@@ -463,7 +463,7 @@ Overfull \hbox (6.99321pt too wide) in paragraph at lines 486--495
 5 0.654
  []
 
-<figures/discrimination.pdf, id=321, 500.4365pt x 197.76259pt>
+<figures/discrimination.pdf, id=325, 500.4365pt x 197.76259pt>
 File: figures/discrimination.pdf Graphic file (type pdf)
 <use figures/discrimination.pdf>
 Package pdftex.def Info: figures/discrimination.pdf  used on input line 507.
@@ -476,40 +476,49 @@ t ECE 0.019$\OMS/cmsy/m/n/10.95 !$\OT1/ptm/m/n/10.95 0.053,
  []
 
 [8 <./figures/minority_recall.pdf>]
-<figures/calibration.pdf, id=376, 312.53452pt x 204.9896pt>
+<figures/calibration.pdf, id=380, 312.53452pt x 204.9896pt>
 File: figures/calibration.pdf Graphic file (type pdf)
 <use figures/calibration.pdf>
 Package pdftex.def Info: figures/calibration.pdf  used on input line 545.
 (pdftex.def)             Requested size: 291.2458pt x 191.02618pt.
  [9 <./figures/discrimination.pdf>]
-<figures/cross_dataset.pdf, id=430, 312.54079pt x 204.9896pt>
+<figures/cross_dataset.pdf, id=434, 312.54079pt x 204.9896pt>
 File: figures/cross_dataset.pdf Graphic file (type pdf)
 <use figures/cross_dataset.pdf>
 Package pdftex.def Info: figures/cross_dataset.pdf  used on input line 595.
 (pdftex.def)             Requested size: 291.2458pt x 191.02618pt.
- [10 <./figures/calibration.pdf>]
-<figures/latency.pdf, id=480, 326.96779pt x 205.60551pt>
+
+
+LaTeX Warning: Reference `sec:overview' on page 10 undefined on input line 644.
+
+
+[10 <./figures/calibration.pdf>] [11 <./figures/cross_dataset.pdf>]
+<figures/latency.pdf, id=532, 326.96779pt x 205.60551pt>
 File: figures/latency.pdf Graphic file (type pdf)
 <use figures/latency.pdf>
-Package pdftex.def Info: figures/latency.pdf  used on input line 662.
+Package pdftex.def Info: figures/latency.pdf  used on input line 717.
 (pdftex.def)             Requested size: 291.2458pt x 183.15773pt.
- [11 <./figures/cross_dataset.pdf>] [12 <./figures/latency.pdf>] [13] [14] [15]
- [16] (./manuscript.aux)
+ [12]
+[13 <./figures/latency.pdf>] [14] [15] [16] [17] (./manuscript.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
+
+
+LaTeX Warning: There were undefined references.
+
 Package rerunfilecheck Info: File `manuscript.out' has not changed.
-(rerunfilecheck)             Checksum: 1811519679C16D6DA79C7DD0B2F582DC;5018.
+(rerunfilecheck)             Checksum: 15C8CD981F5AF949AD44C08911793EE1;5275.
  ) 
 Here is how much of TeX's memory you used:
- 12164 strings out of 469006
- 192320 string characters out of 5454813
- 624014 words of memory out of 5000000
- 40632 multiletter control sequences out of 15000+600000
+ 12171 strings out of 469006
+ 192399 string characters out of 5454813
+ 624363 words of memory out of 5000000
+ 40636 multiletter control sequences out of 15000+600000
  650973 words of font info for 83 fonts, out of 8000000 for 9000
  319 hyphenation exceptions out of 8191
- 75i,9n,79p,788b,593s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,9n,79p,788b,599s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi1
 0.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/c
 mr10.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/c
@@ -519,10 +528,10 @@ onts/cm/cmsy8.pfb></Users/adeshkanna/Library/texmf/fonts/type1/urw/courier/ucrr
 8a.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/urw/times/utmb8a.pf
 b></usr/local/texlive/2026basic/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></u
 sr/local/texlive/2026basic/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on manuscript.pdf (16 pages, 236331 bytes).
+Output written on manuscript.pdf (17 pages, 240507 bytes).
 PDF statistics:
- 711 PDF objects out of 1000 (max. 8388607)
- 441 compressed objects within 5 object streams
- 97 named destinations out of 1000 (max. 500000)
- 239 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 725 PDF objects out of 1000 (max. 8388607)
+ 454 compressed objects within 5 object streams
+ 100 named destinations out of 1000 (max. 500000)
+ 247 words of extra memory for PDF output out of 10000 (max. 10000000)
 

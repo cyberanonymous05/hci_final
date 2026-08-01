@@ -598,6 +598,61 @@ an independent dataset.}
 \label{fig:crossdata}
 \end{figure}
 
+
+\section{Comparison with Published DAiSEE Results}
+\label{sec:sota}
+
+Published DAiSEE benchmarks report accuracy on the dataset's native
+\emph{four-level} ordinal task. Our adaptive framework consumes a binary
+high/low signal, and a binary accuracy is not comparable to a four-way one: it
+is an easier problem with a different chance rate. Placing our 94.2\% binary
+figure beside a published 63.9\% four-level figure would overstate our result by
+a wide margin. We therefore evaluated the same features and model families on
+the four-level task directly (Table~\ref{tab:sota}).
+
+\begin{table}[t]
+\centering
+\caption{Four-level Engagement accuracy on DAiSEE, like-for-like. Our
+blendshape-based models are approximately twelve points below the published
+state of the art, and only marginally above the majority-class rate. Prior
+figures are as reported by their authors.}
+\label{tab:sota}
+\small
+\begin{tabular}{llc}
+\toprule
+Method & Input representation & Accuracy \\
+\midrule
+Bag of States \citep{abedi2021improving}   & deep video features & 66.6\% \\
+ResNet + TCN \citep{abedi2021improving}    & raw frames + temporal conv & 63.9\% \\
+Neural Turing Machine                       & deep video features & 61.3\% \\
+ResNet + LSTM                               & raw frames + recurrence & 61.2\% \\
+DERN                                        & deep video features & 60.0\% \\
+\midrule
+\textbf{This work}                          & 57-dim blendshapes + head pose & \textbf{51.7\%} \\
+Majority-class baseline                     & --- & 49.4\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We state the gap plainly rather than reframing the task to avoid it. The
+explanation is the input representation. Competing methods consume raw video
+frames through deep encoders that learn task-specific features; we consume 52
+MediaPipe blendshape coefficients plus five derived head-pose and aperture
+signals -- a fixed, hand-designed, 57-dimensional compression of the face,
+chosen because it runs in 10.4\,ms on CPU and because its features are
+individually nameable, which is what makes the per-adaptation SHAP explanations
+in Section~\ref{sec:overview} meaningful to an end user. That compression
+discards information the deep models exploit.
+
+This is a deliberate trade, and it bounds what this paper claims. We do not
+claim state-of-the-art affect recognition. We claim a real-time, explainable,
+deterministic adaptation framework, evaluated honestly, whose upstream estimator
+is the weakest component and is characterised as such. The dimensions where the
+representation retains usable signal (Engagement, Boredom) drive adaptation; the
+dimensions where it does not (Confusion, Frustration) are gated out at runtime
+by the confidence threshold rather than allowed to trigger interface change on
+noise.
+
 \section{Ablation Study}
 \label{sec:ablation}
 Starting from the best-performing configuration identified for the
