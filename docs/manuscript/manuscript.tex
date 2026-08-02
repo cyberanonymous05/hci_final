@@ -653,15 +653,35 @@ the two does not beat blendshapes alone except on Confusion, where all three are
 near chance. Four-level accuracy is likewise no better (51.0\% deep against
 52.5\% blendshape on Engagement).
 
-What this rules out is that generic visual features are the missing ingredient.
-It does not rule out deep learning: published methods fine-tune their encoders
-end-to-end on DAiSEE, whereas ours are frozen ImageNet features used as a fixed
-extractor. The correct reading is therefore narrower than the intuitive one --
-the gap appears to require \emph{task-specific representation learning} rather
-than merely access to raw pixels, and a hand-designed facial encoding is a
-stronger starting point than an off-the-shelf generic one at this data scale.
-Testing an end-to-end fine-tuned encoder remains open, and would cost the
-explainability and the CPU latency budget that motivate this system's design.
+What this rules out is that generic visual features, pooled without regard to
+frame order, are the missing ingredient. It does not by itself rule out the
+published architecture, which pairs the encoder with a temporal head and
+fine-tunes it on DAiSEE. We therefore implemented that architecture as well: a
+dilated temporal convolutional network, a bidirectional LSTM and an
+attention-pooling control over the frame embeddings, each with plain four-way and
+cumulative-ordinal output heads; and partial end-to-end fine-tuning, in which
+conv1--layer3 are frozen and cached and layer4 (8.4M of ResNet-18's 11.7M
+parameters) is trained jointly with a temporal head.
+
+Neither closes the gap (Table~\ref{tab:deep}). The best temporal head over frozen
+embeddings reaches 52.9\% four-level Engagement accuracy and fine-tuning layer4
+reaches 51.6\%, against 52.5\% for blendshapes with an ordinal tree and 49.4\%
+for the majority class. Every arm we ran lands within four points of the trivial
+baseline, and roughly eleven below the published state of the art.
+
+We do not claim this refutes the published results. Our fine-tuning is partial
+rather than end-to-end, initialised from ImageNet rather than a face-pretrained
+encoder, and run at 160\,px over 16 frames for six CPU epochs, where the
+published systems use higher resolution, longer sequences and GPU training
+budgets. The fine-tuning run is also visibly overfitting -- Validation accuracy
+peaks at 58.3\% in the first epoch and declines thereafter, while Test accuracy
+at that epoch is 51.6\%, a seven-point generalisation gap on a dataset whose
+Validation and Test splits are subject-disjoint. What the experiment establishes
+is narrower and still useful: within a CPU-feasible budget, and holding the data
+and protocol fixed, a deep pipeline does not outperform the 57-dimensional
+hand-designed representation. For a system whose contribution is real-time
+explainable adaptation, that is the relevant comparison, and it supports keeping
+the interpretable encoder.
 
 \begin{table}[t]
 \centering
@@ -679,6 +699,31 @@ Engagement  & \textbf{0.748} & 0.633 & 0.721 & \textbf{52.5\%} & 51.0\% & 50.3\%
 Boredom     & \textbf{0.654} & 0.533 & 0.551 & \textbf{41.7\%} & 33.1\% & 38.5\% \\
 Confusion   & 0.600 & 0.598 & \textbf{0.606} & 67.0\% & \textbf{67.3\%} & \textbf{67.3\%} \\
 Frustration & \textbf{0.665} & 0.628 & 0.654 & 77.6\% & \textbf{77.8\%} & \textbf{77.8\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Four-level Engagement accuracy across every architecture we ran, all on
+the same clips, splits and protocol. The published recipe -- a per-frame CNN with
+a temporal head, fine-tuned on DAiSEE -- does not outperform the hand-designed
+representation within a CPU-feasible training budget.}
+\label{tab:architectures}
+\small
+\begin{tabular}{lc}
+\toprule
+Configuration & Accuracy \\
+\midrule
+Majority-class baseline & 49.4\% \\
+Frozen ResNet-18, mean/std pooled & 51.0\% \\
+Fine-tuned ResNet-18 layer4 + TCN & 51.6\% \\
+Blendshapes + tree (multiclass) & 51.7\% \\
+Blendshapes + tree (ordinal) & 52.5\% \\
+Frozen ResNet-18 + BiLSTM (ordinal) & \textbf{52.9\%} \\
+\midrule
+ResNet + TCN \citep{abedi2021improving}, as published & 63.9\% \\
+Bag of States \citep{abedi2021improving}, as published & 66.6\% \\
 \bottomrule
 \end{tabular}
 \end{table}

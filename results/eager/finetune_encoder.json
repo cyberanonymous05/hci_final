@@ -1,0 +1,24 @@
+{
+  "method": "partial fine-tuning: conv1-layer3 frozen and cached, layer4 + TCN head trained on DAiSEE",
+  "note": "a lower bound on full end-to-end fine-tuning, not a substitute",
+  "ordinal_head": true,
+  "seed": 42,
+  "dimensions": {
+    "Engagement": {
+      "val_accuracy": 0.582925122463261,
+      "epoch": 0,
+      "validation": {
+        "accuracy": 0.582925122463261,
+        "macro_f1": 0.24089218275264787,
+        "qwk": 0.07355240577130873,
+        "majority_accuracy": 0.5689293212036389
+      },
+      "test": {
+        "accuracy": 0.515695067264574,
+        "macro_f1": 0.2594193383667068,
+        "qwk": 0.05119459803972237,
+        "majority_accuracy": 0.4943946188340807
+      }
+    }
+  }
+}

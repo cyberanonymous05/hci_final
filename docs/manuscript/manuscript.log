@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.5.15)  2 AUG 2026 14:33
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.5.15)  2 AUG 2026 16:02
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -487,13 +487,13 @@ File: figures/cross_dataset.pdf Graphic file (type pdf)
 <use figures/cross_dataset.pdf>
 Package pdftex.def Info: figures/cross_dataset.pdf  used on input line 595.
 (pdftex.def)             Requested size: 291.2458pt x 191.02618pt.
- [10 <./figures/calibration.pdf>] [11 <./figures/cross_dataset.pdf>] [12]
-<figures/latency.pdf, id=548, 326.96779pt x 205.60551pt>
+ [10 <./figures/calibration.pdf>] [11 <./figures/cross_dataset.pdf>] [12] [13]
+<figures/latency.pdf, id=560, 326.96779pt x 205.60551pt>
 File: figures/latency.pdf Graphic file (type pdf)
 <use figures/latency.pdf>
-Package pdftex.def Info: figures/latency.pdf  used on input line 812.
+Package pdftex.def Info: figures/latency.pdf  used on input line 857.
 (pdftex.def)             Requested size: 291.2458pt x 183.15773pt.
- [13] [14 <./figures/latency.pdf>] [15] [16] [17] [18] (./manuscript.aux)
+ [14 <./figures/latency.pdf>] [15] [16] [17] [18] [19] (./manuscript.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
@@ -502,13 +502,13 @@ Package rerunfilecheck Info: File `manuscript.out' has not changed.
 (rerunfilecheck)             Checksum: A4A398CC6C0AEEF68406D156A444D322;5628.
  ) 
 Here is how much of TeX's memory you used:
- 12178 strings out of 469006
- 192482 string characters out of 5454813
- 624916 words of memory out of 5000000
- 40639 multiletter control sequences out of 15000+600000
+ 12181 strings out of 469006
+ 192524 string characters out of 5454813
+ 624233 words of memory out of 5000000
+ 40640 multiletter control sequences out of 15000+600000
  650973 words of font info for 83 fonts, out of 8000000 for 9000
  319 hyphenation exceptions out of 8191
- 75i,9n,79p,788b,593s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,9n,79p,788b,607s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi1
 0.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/c
 mr10.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/c
@@ -518,10 +518,10 @@ onts/cm/cmsy8.pfb></Users/adeshkanna/Library/texmf/fonts/type1/urw/courier/ucrr
 8a.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/urw/times/utmb8a.pf
 b></usr/local/texlive/2026basic/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></u
 sr/local/texlive/2026basic/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on manuscript.pdf (18 pages, 246880 bytes).
+Output written on manuscript.pdf (19 pages, 247572 bytes).
 PDF statistics:
- 743 PDF objects out of 1000 (max. 8388607)
- 471 compressed objects within 5 object streams
- 104 named destinations out of 1000 (max. 500000)
+ 754 PDF objects out of 1000 (max. 8388607)
+ 481 compressed objects within 5 object streams
+ 106 named destinations out of 1000 (max. 500000)
  255 words of extra memory for PDF output out of 10000 (max. 10000000)
 
