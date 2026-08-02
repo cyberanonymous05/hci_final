@@ -23,12 +23,53 @@ DIM_TO_AR_STATE = {
 }
 DIMENSIONS = list(DIM_TO_AR_STATE.keys())
 
+# Minimum held-out ROC-AUC a dimension must reach before it is permitted to drive
+# an interface change. A confidence gate alone is not sufficient protection: a
+# dimension at chance still emits high P(high) on some clips, and because the
+# rule below is an argmax across dimensions, such a dimension can win and trigger
+# an adaptation on noise. Excluding it is the difference between "we are unsure"
+# and "we are confidently wrong".
+MIN_AUC_TO_DRIVE_ADAPTATION = 0.60
 
-def derive_states(probs_high: dict[str, np.ndarray], tau: float) -> list[str]:
+# Measured on the held-out DAiSEE Test split (results/eager/final_model_metrics.json).
+# Confusion sits at chance and stayed there across 48 grid configurations as well
+# as CORAL, BiLSTM, Transformer and raw-landmark variants, so it is observed but
+# never acted upon.
+DIMENSION_TEST_AUC = {
+    "Engagement": 0.783,
+    "Boredom": 0.636,
+    "Frustration": 0.611,
+    "Confusion": 0.489,
+}
+
+ADAPTING_DIMENSIONS = [
+    d for d in DIMENSIONS
+    if DIMENSION_TEST_AUC[d] >= MIN_AUC_TO_DRIVE_ADAPTATION
+]
+OBSERVED_ONLY_DIMENSIONS = [d for d in DIMENSIONS if d not in ADAPTING_DIMENSIONS]
+
+
+def derive_states(
+    probs_high: dict[str, np.ndarray],
+    tau: float,
+    dimensions: list[str] | None = None,
+) -> list[str]:
     """probs_high: {dimension: P(high)[N]} for the same N clips, same order.
-    Returns a list of N AR-vocabulary state strings."""
+    Returns a list of N AR-vocabulary state strings.
+
+    Only dimensions that clear MIN_AUC_TO_DRIVE_ADAPTATION participate in the
+    argmax. Others may still be reported to the user (and are, in the explanation
+    panel) but cannot select an adaptation. Pass `dimensions` explicitly to
+    override, which the evaluation harnesses use to reproduce the ungated
+    behaviour for comparison.
+    """
+    dims = dimensions if dimensions is not None else ADAPTING_DIMENSIONS
+    missing = [d for d in dims if d not in probs_high]
+    if missing:
+        raise KeyError(f"no probabilities supplied for {missing}")
+
     N = len(next(iter(probs_high.values())))
-    stacked = np.stack([np.asarray(probs_high[d]) for d in DIMENSIONS], axis=1)  # [N, 4]
+    stacked = np.stack([np.asarray(probs_high[d]) for d in dims], axis=1)
     best_dim_idx = stacked.argmax(axis=1)
     best_conf = stacked.max(axis=1)
 
@@ -37,6 +78,6 @@ def derive_states(probs_high: dict[str, np.ndarray], tau: float) -> list[str]:
         if best_conf[i] < tau:
             states.append("unknown")
         else:
-            dim = DIMENSIONS[best_dim_idx[i]]
+            dim = dims[best_dim_idx[i]]
             states.append(normalize_state(DIM_TO_AR_STATE[dim]))
     return states

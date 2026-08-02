@@ -61,3 +61,50 @@ def test_golden_exercises_both_clamped_and_unclamped_frames():
         "golden sequence must cover both constrained and unconstrained frames, "
         "otherwise parity on the clamp path is untested"
     )
+
+
+# --- evidence gating: dimensions at chance must not drive adaptation ---
+
+def test_confusion_is_excluded_from_adaptation():
+    """Confusion sits at chance on held-out data (ROC-AUC 0.489). A confidence
+    gate alone does not protect against it: the rule is an argmax, so a
+    chance-level dimension can still win and change the interface on noise."""
+    from ar.derive_state import ADAPTING_DIMENSIONS, OBSERVED_ONLY_DIMENSIONS
+    assert "Confusion" not in ADAPTING_DIMENSIONS
+    assert "Confusion" in OBSERVED_ONLY_DIMENSIONS
+    assert "Engagement" in ADAPTING_DIMENSIONS
+    assert "Boredom" in ADAPTING_DIMENSIONS
+
+
+def test_adapting_dimensions_all_clear_the_auc_floor():
+    from ar.derive_state import (
+        ADAPTING_DIMENSIONS, DIMENSION_TEST_AUC, MIN_AUC_TO_DRIVE_ADAPTATION,
+    )
+    for d in ADAPTING_DIMENSIONS:
+        assert DIMENSION_TEST_AUC[d] >= MIN_AUC_TO_DRIVE_ADAPTATION, d
+
+
+def test_high_confusion_alone_cannot_trigger_an_adaptation():
+    """Even a maximally confident Confusion prediction must not select a state."""
+    import numpy as np
+    from ar.derive_state import derive_states
+    probs = {"Engagement": np.array([0.10]), "Boredom": np.array([0.10]),
+             "Confusion": np.array([0.99]), "Frustration": np.array([0.10])}
+    assert derive_states(probs, tau=0.6) == ["unknown"]
+
+
+def test_gating_does_not_suppress_a_genuine_adaptation():
+    import numpy as np
+    from ar.derive_state import derive_states
+    probs = {"Engagement": np.array([0.10]), "Boredom": np.array([0.95]),
+             "Confusion": np.array([0.99]), "Frustration": np.array([0.10])}
+    assert derive_states(probs, tau=0.6) == ["boredom"]
+
+
+def test_explicit_dimension_list_restores_ungated_behaviour():
+    """Evaluation harnesses need the pre-gating behaviour for comparison."""
+    import numpy as np
+    from ar.derive_state import DIMENSIONS, derive_states
+    probs = {"Engagement": np.array([0.10]), "Boredom": np.array([0.10]),
+             "Confusion": np.array([0.99]), "Frustration": np.array([0.10])}
+    assert derive_states(probs, tau=0.6, dimensions=DIMENSIONS) == ["confusion"]

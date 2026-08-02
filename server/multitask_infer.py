@@ -19,7 +19,7 @@ import lightgbm  # noqa: F401  (import-order guard, not used directly)
 import numpy as np
 import shap
 
-from ar.derive_state import DIM_TO_AR_STATE
+from ar.derive_state import ADAPTING_DIMENSIONS, DIM_TO_AR_STATE, OBSERVED_ONLY_DIMENSIONS
 from ar.rules import normalize_state
 from eager.calibrate import apply_temperature
 
@@ -75,7 +75,11 @@ class MultiTaskInferencer:
             probs_cal = apply_temperature(logits, self.temperatures[dim])[0]
             dims_out[dim] = {"p_high": float(probs_cal[1]), "p_low": float(probs_cal[0])}
 
-        best_dim = max(DIMENSIONS, key=lambda d: dims_out[d]["p_high"])
+        # Only dimensions with demonstrated held-out discrimination may select an
+        # adaptation. All four are still reported; Confusion sits at chance and
+        # would otherwise be able to win this argmax and change the interface on
+        # noise. See ar/derive_state.ADAPTING_DIMENSIONS.
+        best_dim = max(ADAPTING_DIMENSIONS, key=lambda d: dims_out[d]["p_high"])
         best_conf = dims_out[best_dim]["p_high"]
         gate = "apply" if best_conf >= self.gate_tau else "defer"
         ar_state = normalize_state(DIM_TO_AR_STATE[best_dim]) if gate == "apply" else "unknown"
@@ -85,6 +89,7 @@ class MultiTaskInferencer:
         return {
             "dimensions": dims_out,
             "leading_dimension": best_dim,
+            "observed_only_dimensions": OBSERVED_ONLY_DIMENSIONS,
             "confidence": best_conf,
             "gate": gate,
             "state": ar_state,
