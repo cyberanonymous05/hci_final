@@ -634,15 +634,64 @@ Majority-class baseline                     & --- & 49.4\% \\
 \end{tabular}
 \end{table}
 
-We state the gap plainly rather than reframing the task to avoid it. The
-explanation is the input representation. Competing methods consume raw video
-frames through deep encoders that learn task-specific features; we consume 52
-MediaPipe blendshape coefficients plus five derived head-pose and aperture
-signals -- a fixed, hand-designed, 57-dimensional compression of the face,
-chosen because it runs in 10.4\,ms on CPU and because its features are
-individually nameable, which is what makes the per-adaptation SHAP explanations
-in Section~\ref{sec:overview} meaningful to an end user. That compression
-discards information the deep models exploit.
+We state the gap plainly rather than reframing the task to avoid it, and we
+tested the obvious explanation for it. The intuitive account is that the input
+representation is at fault: competing methods consume raw video frames through
+deep encoders, while we consume 52 MediaPipe blendshape coefficients plus five
+derived head-pose and aperture signals -- a fixed, hand-designed, 57-dimensional
+compression of the face, chosen because it extracts in 10.4\,ms on CPU and
+because its channels are individually nameable, which is what makes the
+per-adaptation SHAP explanations meaningful to an end user.
+
+That account is not supported by the measurement. We extracted 512-dimensional
+ImageNet-pretrained ResNet-18 embeddings from the same frames of the same clips
+and swapped only the representation, holding the estimator, the pooling, the
+selection protocol and the seed fixed (Table~\ref{tab:deep}). The deep
+representation is \emph{worse} on every dimension -- Engagement ROC-AUC 0.633
+against 0.748 for blendshapes, Boredom 0.533 against 0.654 -- and concatenating
+the two does not beat blendshapes alone except on Confusion, where all three are
+near chance. Four-level accuracy is likewise no better (51.0\% deep against
+52.5\% blendshape on Engagement).
+
+What this rules out is that generic visual features are the missing ingredient.
+It does not rule out deep learning: published methods fine-tune their encoders
+end-to-end on DAiSEE, whereas ours are frozen ImageNet features used as a fixed
+extractor. The correct reading is therefore narrower than the intuitive one --
+the gap appears to require \emph{task-specific representation learning} rather
+than merely access to raw pixels, and a hand-designed facial encoding is a
+stronger starting point than an off-the-shelf generic one at this data scale.
+Testing an end-to-end fine-tuned encoder remains open, and would cost the
+explainability and the CPU latency budget that motivate this system's design.
+
+\begin{table}[t]
+\centering
+\caption{Swapping only the input representation. Binary ROC-AUC and four-level
+accuracy on the DAiSEE Test split, with clips, frame sampling, estimator,
+selection protocol and seed held fixed. Frozen deep features do not help.}
+\label{tab:deep}
+\small
+\begin{tabular}{lccc|ccc}
+\toprule
+& \multicolumn{3}{c}{Binary ROC-AUC} & \multicolumn{3}{c}{Four-level accuracy} \\
+Dimension & Blendshape & Deep & Hybrid & Blendshape & Deep & Hybrid \\
+\midrule
+Engagement  & \textbf{0.748} & 0.633 & 0.721 & \textbf{52.5\%} & 51.0\% & 50.3\% \\
+Boredom     & \textbf{0.654} & 0.533 & 0.551 & \textbf{41.7\%} & 33.1\% & 38.5\% \\
+Confusion   & 0.600 & 0.598 & \textbf{0.606} & 67.0\% & \textbf{67.3\%} & \textbf{67.3\%} \\
+Frustration & \textbf{0.665} & 0.628 & 0.654 & 77.6\% & \textbf{77.8\%} & \textbf{77.8\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two further levers were tested and also did not help. Doubling the temporal
+sampling rate from 16 to 32 frames per clip lowered ROC-AUC on all four
+dimensions (Engagement $-0.064$, Frustration $-0.055$), so 16 evenly-spaced
+frames already saturate what these summaries extract from a ten-second clip.
+Searching raw 478-point mesh geometry as an alternative or supplement to
+blendshapes, across 144 configurations, selected the blendshape representation
+on every dimension. We report these because they bound where effort is worth
+spending: within this feature family the representation is close to its ceiling,
+and the remaining headroom is in the label formulation, not the inputs.
 
 This is a deliberate trade, and it bounds what this paper claims. We do not
 claim state-of-the-art affect recognition. We claim a real-time, explainable,
@@ -652,6 +701,52 @@ representation retains usable signal (Engagement, Boredom) drive adaptation; the
 dimensions where it does not (Confusion, Frustration) are gated out at runtime
 by the confidence threshold rather than allowed to trigger interface change on
 noise.
+
+\section{Ordinal Structure Recovers Signal That Multiclass Discards}
+\label{sec:ordinal}
+
+The four-level results above treat the intensity levels as unordered categories,
+which is how a plain multiclass classifier sees them: it has no way to prefer an
+off-by-one error to an off-by-three one. Because the levels \emph{are} ordered,
+we also fit the Frank-Hall cumulative decomposition -- $K-1$ binary classifiers
+answering ``is the level above $k$?'', made rank-consistent by a cumulative
+minimum, which is the constraint CORAL \citep{cao2020coral} obtains structurally
+from a shared weight vector -- and a rounded-regression baseline.
+
+Quadratic-weighted kappa improves on all four dimensions
+(Table~\ref{tab:ordinal}), and the cumulative decomposition wins on three of
+them. The result matters most where the plain formulation had scored exactly
+zero: Confusion rises from $\kappa = 0.081$ to $0.157$ and Frustration from
+$0.010$ to $0.149$. Under multiclass, both were indistinguishable from constant
+prediction.
+
+\begin{table}[t]
+\centering
+\caption{Quadratic-weighted kappa on the four-level task. Modelling the ordering
+recovers signal that the unordered formulation discards, most sharply on the two
+dimensions that appeared to carry none.}
+\label{tab:ordinal}
+\small
+\begin{tabular}{llcc}
+\toprule
+Dimension & Selected method & Multiclass $\kappa$ & Ordinal $\kappa$ \\
+\midrule
+Engagement  & cumulative & +0.100 & \textbf{+0.131} \\
+Boredom     & cumulative & +0.205 & \textbf{+0.220} \\
+Confusion   & cumulative & +0.081 & \textbf{+0.157} \\
+Frustration & regression & +0.010 & \textbf{+0.149} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+This qualifies, without overturning, the conclusion of
+Section~\ref{sec:improve}. Confusion and Frustration remain weak as binary
+high/low detectors, and are correspondingly excluded from driving adaptation
+(Section~\ref{sec:robustness}). But ``carries no information'' was too strong a
+reading of that binary result: both carry ordinal information that the
+binarisation, and the unordered multiclass formulation, were discarding. The
+binarisation at level $\ge 2$ is inherited from the prior work we compare
+against; on this evidence it is itself a lossy choice.
 
 \section{Ablation Study}
 \label{sec:ablation}

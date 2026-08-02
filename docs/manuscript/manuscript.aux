@@ -86,28 +86,34 @@
 \newlabel{fig:crossdata}{{5}{11}{In-domain versus transfer discrimination. Performance falls to chance on an independent dataset}{figure.caption.10}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Four-level Engagement accuracy on DAiSEE, like-for-like. Our blendshape-based models are approximately twelve points below the published state of the art, and only marginally above the majority-class rate. Prior figures are as reported by their authors.}}{11}{table.caption.11}\protected@file@percent }
 \newlabel{tab:sota}{{5}{11}{Four-level Engagement accuracy on DAiSEE, like-for-like. Our blendshape-based models are approximately twelve points below the published state of the art, and only marginally above the majority-class rate. Prior figures are as reported by their authors}{table.caption.11}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {12}Ablation Study}{11}{section.12}\protected@file@percent }
-\newlabel{sec:ablation}{{12}{11}{Ablation Study}{section.12}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Ablation study, per-dimension protocol, mean macro-F1 across all four dimensions on the held-out Test split.}}{12}{table.caption.12}\protected@file@percent }
-\newlabel{tab:ablation}{{6}{12}{Ablation study, per-dimension protocol, mean macro-F1 across all four dimensions on the held-out Test split}{table.caption.12}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Inference latency by pipeline component (milliseconds).}}{12}{table.caption.13}\protected@file@percent }
-\newlabel{tab:latency}{{7}{12}{Inference latency by pipeline component (milliseconds)}{table.caption.13}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {13}Real-Time Performance and Efficiency}{12}{section.13}\protected@file@percent }
-\newlabel{sec:latency}{{13}{12}{Real-Time Performance and Efficiency}{section.13}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {14}Determinism and Robustness}{12}{section.14}\protected@file@percent }
-\newlabel{sec:robustness}{{14}{12}{Determinism and Robustness}{section.14}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {14.1}Deterministic adaptation behavior}{12}{subsection.14.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {14.2}Robustness under interaction scenarios}{12}{subsection.14.2}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Per-component inference cost against a 30\,fps real-time budget. Every component, and the end-to-end pipeline, sits well inside it on CPU only.}}{13}{figure.caption.14}\protected@file@percent }
-\newlabel{fig:latency}{{6}{13}{Per-component inference cost against a 30\,fps real-time budget. Every component, and the end-to-end pipeline, sits well inside it on CPU only}{figure.caption.14}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {14.3}Closed-loop augmented-reality safety validation}{13}{subsection.14.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {15}Discussion and Limitations}{13}{section.15}\protected@file@percent }
+\citation{cao2020coral}
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Swapping only the input representation. Binary ROC-AUC and four-level accuracy on the DAiSEE Test split, with clips, frame sampling, estimator, selection protocol and seed held fixed. Frozen deep features do not help.}}{12}{table.caption.12}\protected@file@percent }
+\newlabel{tab:deep}{{6}{12}{Swapping only the input representation. Binary ROC-AUC and four-level accuracy on the DAiSEE Test split, with clips, frame sampling, estimator, selection protocol and seed held fixed. Frozen deep features do not help}{table.caption.12}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Quadratic-weighted kappa on the four-level task. Modelling the ordering recovers signal that the unordered formulation discards, most sharply on the two dimensions that appeared to carry none.}}{12}{table.caption.13}\protected@file@percent }
+\newlabel{tab:ordinal}{{7}{12}{Quadratic-weighted kappa on the four-level task. Modelling the ordering recovers signal that the unordered formulation discards, most sharply on the two dimensions that appeared to carry none}{table.caption.13}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {12}Ordinal Structure Recovers Signal That Multiclass Discards}{12}{section.12}\protected@file@percent }
+\newlabel{sec:ordinal}{{12}{12}{Ordinal Structure Recovers Signal That Multiclass Discards}{section.12}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {13}Ablation Study}{12}{section.13}\protected@file@percent }
+\newlabel{sec:ablation}{{13}{12}{Ablation Study}{section.13}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Ablation study, per-dimension protocol, mean macro-F1 across all four dimensions on the held-out Test split.}}{13}{table.caption.14}\protected@file@percent }
+\newlabel{tab:ablation}{{8}{13}{Ablation study, per-dimension protocol, mean macro-F1 across all four dimensions on the held-out Test split}{table.caption.14}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces Inference latency by pipeline component (milliseconds).}}{13}{table.caption.15}\protected@file@percent }
+\newlabel{tab:latency}{{9}{13}{Inference latency by pipeline component (milliseconds)}{table.caption.15}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {14}Real-Time Performance and Efficiency}{13}{section.14}\protected@file@percent }
+\newlabel{sec:latency}{{14}{13}{Real-Time Performance and Efficiency}{section.14}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {15}Determinism and Robustness}{13}{section.15}\protected@file@percent }
+\newlabel{sec:robustness}{{15}{13}{Determinism and Robustness}{section.15}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {15.1}Deterministic adaptation behavior}{13}{subsection.15.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Per-component inference cost against a 30\,fps real-time budget. Every component, and the end-to-end pipeline, sits well inside it on CPU only.}}{14}{figure.caption.16}\protected@file@percent }
+\newlabel{fig:latency}{{6}{14}{Per-component inference cost against a 30\,fps real-time budget. Every component, and the end-to-end pipeline, sits well inside it on CPU only}{figure.caption.16}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {15.2}Robustness under interaction scenarios}{14}{subsection.15.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {15.3}Closed-loop augmented-reality safety validation}{14}{subsection.15.3}\protected@file@percent }
 \citation{brooke1996sus}
 \citation{hart1988tlx}
 \citation{jian2000trust}
-\@writefile{toc}{\contentsline {section}{\numberline {16}Future Work: Human-Subject Validation}{14}{section.16}\protected@file@percent }
-\newlabel{sec:future-work}{{16}{14}{Future Work: Human-Subject Validation}{section.16}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {17}Conclusion}{14}{section.17}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {16}Discussion and Limitations}{15}{section.16}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {17}Future Work: Human-Subject Validation}{15}{section.17}\protected@file@percent }
+\newlabel{sec:future-work}{{17}{15}{Future Work: Human-Subject Validation}{section.17}{}}
 \citation{gupta2016daisee}
 \bibstyle{plainnat}
 \bibcite{abedi2021improving}{{1}{2021}{{Abedi \& Khan}}{{}}}
@@ -115,6 +121,7 @@
 \bibcite{baltru2018openface}{{3}{2018}{{Baltru\v {s}aitis et al.}}{{}}}
 \bibcite{booth2017active}{{4}{2017}{{Booth et al.}}{{}}}
 \bibcite{brooke1996sus}{{5}{1996}{{Brooke}}{{}}}
+\@writefile{toc}{\contentsline {section}{\numberline {18}Conclusion}{16}{section.18}\protected@file@percent }
 \bibcite{cao2020coral}{{6}{2020}{{Cao et al.}}{{}}}
 \bibcite{dmello2012dynamics}{{7}{2012}{{D'Mello \& Graesser}}{{}}}
 \bibcite{dewan2019engagement}{{8}{2019}{{Dewan et al.}}{{}}}
@@ -140,4 +147,4 @@
 \bibcite{vaswani2017attention}{{28}{2017}{{Vaswani et al.}}{{}}}
 \bibcite{wang2019designing}{{29}{2019}{{Wang et al.}}{{}}}
 \bibcite{zaletelj2017predicting}{{30}{2017}{{Zaletelj \& Ko\v {s}ir}}{{}}}
-\gdef \@abspage@last{17}
+\gdef \@abspage@last{18}

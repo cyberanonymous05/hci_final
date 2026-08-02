@@ -1,0 +1,176 @@
+{
+  "question": "does a deep visual representation close the gap to published DAiSEE results?",
+  "held_fixed": "clips, frame sampling, estimator, selection protocol, seed",
+  "feature_widths": {
+    "blendshape": 114,
+    "deep": 1024,
+    "hybrid": 1138
+  },
+  "seed": 42,
+  "dimensions": {
+    "Engagement": {
+      "blendshape": {
+        "binary": {
+          "roc_auc": 0.7484120390222985,
+          "macro_f1": 0.626584432496345,
+          "threshold": 0.8543
+        },
+        "four_level": {
+          "accuracy": 0.5252242152466368,
+          "qwk": 0.11574667250377613,
+          "macro_f1": 0.244004783862596,
+          "majority_accuracy": 0.4943946188340807
+        }
+      },
+      "deep": {
+        "binary": {
+          "roc_auc": 0.6327186963979418,
+          "macro_f1": 0.5871599061125987,
+          "threshold": 0.9249
+        },
+        "four_level": {
+          "accuracy": 0.5100896860986547,
+          "qwk": 0.06897260763839219,
+          "macro_f1": 0.24601502713429738,
+          "majority_accuracy": 0.4943946188340807
+        }
+      },
+      "hybrid": {
+        "binary": {
+          "roc_auc": 0.7205959208833619,
+          "macro_f1": 0.6073220582620219,
+          "threshold": 0.9248
+        },
+        "four_level": {
+          "accuracy": 0.5033632286995515,
+          "qwk": 0.06822694588400557,
+          "macro_f1": 0.23967782385863595,
+          "majority_accuracy": 0.4943946188340807
+        }
+      }
+    },
+    "Boredom": {
+      "blendshape": {
+        "binary": {
+          "roc_auc": 0.6537895969187786,
+          "macro_f1": 0.5769805680119582,
+          "threshold": 0.2815
+        },
+        "four_level": {
+          "accuracy": 0.4170403587443946,
+          "qwk": 0.17888864929069115,
+          "macro_f1": 0.23596240944134664,
+          "majority_accuracy": 0.461322869955157
+        }
+      },
+      "deep": {
+        "binary": {
+          "roc_auc": 0.5334091196160161,
+          "macro_f1": 0.49914169686495646,
+          "threshold": 0.2894
+        },
+        "four_level": {
+          "accuracy": 0.3312780269058296,
+          "qwk": -0.00044583879684267913,
+          "macro_f1": 0.1424873270825154,
+          "majority_accuracy": 0.461322869955157
+        }
+      },
+      "hybrid": {
+        "binary": {
+          "roc_auc": 0.5511859045055133,
+          "macro_f1": 0.520226511216466,
+          "threshold": 0.2798
+        },
+        "four_level": {
+          "accuracy": 0.3850896860986547,
+          "qwk": 0.10638044235777422,
+          "macro_f1": 0.20177281797984262,
+          "majority_accuracy": 0.461322869955157
+        }
+      }
+    },
+    "Confusion": {
+      "blendshape": {
+        "binary": {
+          "roc_auc": 0.5996715458485197,
+          "macro_f1": 0.5293375585644322,
+          "threshold": 0.1692
+        },
+        "four_level": {
+          "accuracy": 0.6698430493273543,
+          "qwk": 0.004529302164768434,
+          "macro_f1": 0.22295854715694974,
+          "majority_accuracy": 0.672645739910314
+        }
+      },
+      "deep": {
+        "binary": {
+          "roc_auc": 0.5983581207254961,
+          "macro_f1": 0.5057490771161057,
+          "threshold": 0.1347
+        },
+        "four_level": {
+          "accuracy": 0.6732062780269058,
+          "qwk": 0.0009875827414599359,
+          "macro_f1": 0.20230801645461352,
+          "majority_accuracy": 0.672645739910314
+        }
+      },
+      "hybrid": {
+        "binary": {
+          "roc_auc": 0.6057806364728957,
+          "macro_f1": 0.5058685039642696,
+          "threshold": 0.1522
+        },
+        "four_level": {
+          "accuracy": 0.6732062780269058,
+          "qwk": 0.0009875827414599359,
+          "macro_f1": 0.20230801645461352,
+          "majority_accuracy": 0.672645739910314
+        }
+      }
+    },
+    "Frustration": {
+      "blendshape": {
+        "binary": {
+          "roc_auc": 0.665349911971831,
+          "macro_f1": 0.5310365391934149,
+          "threshold": 0.0975
+        },
+        "four_level": {
+          "accuracy": 0.7757847533632287,
+          "qwk": -0.0029726091048811742,
+          "macro_f1": 0.21843434343434343,
+          "majority_accuracy": 0.7780269058295964
+        }
+      },
+      "deep": {
+        "binary": {
+          "roc_auc": 0.6281763497652582,
+          "macro_f1": 0.4870615296147211,
+          "threshold": 0.0974
+        },
+        "four_level": {
+          "accuracy": 0.7780269058295964,
+          "qwk": 0.0,
+          "macro_f1": 0.21878940731399749,
+          "majority_accuracy": 0.7780269058295964
+        }
+      },
+      "hybrid": {
+        "binary": {
+          "roc_auc": 0.6536715082159624,
+          "macro_f1": 0.5090809025866814,
+          "threshold": 0.0948
+        },
+        "four_level": {
+          "accuracy": 0.7780269058295964,
+          "qwk": 0.0,
+          "macro_f1": 0.21878940731399749,
+          "majority_accuracy": 0.7780269058295964
+        }
+      }
+    }
+  }
+}
