@@ -1,0 +1,112 @@
+{
+  "task": "four-level ordinal, comparable to published DAiSEE benchmarks",
+  "encoder": "frozen ImageNet ResNet-18, 512-d per frame",
+  "protocol": "selected on Validation accuracy, Test evaluated once",
+  "seed": 42,
+  "dimensions": {
+    "Engagement": {
+      "tcn": {
+        "val_accuracy": 0.4198740377886634,
+        "epoch": 26,
+        "validation": {
+          "accuracy": 0.4198740377886634,
+          "macro_f1": 0.27527251767855354,
+          "qwk": 0.12453302612390027,
+          "majority_accuracy": 0.5689293212036389
+        },
+        "test": {
+          "accuracy": 0.3374439461883408,
+          "macro_f1": 0.22867738738153476,
+          "qwk": -0.016789296823275235,
+          "majority_accuracy": 0.4943946188340807
+        },
+        "seconds": 227.1
+      },
+      "tcn_ordinal": {
+        "val_accuracy": 0.5654303708887334,
+        "epoch": 13,
+        "validation": {
+          "accuracy": 0.5654303708887334,
+          "macro_f1": 0.26588480964466144,
+          "qwk": 0.1256065693211943,
+          "majority_accuracy": 0.5689293212036389
+        },
+        "test": {
+          "accuracy": 0.46860986547085204,
+          "macro_f1": 0.23890149361586815,
+          "qwk": 0.009753958900638349,
+          "majority_accuracy": 0.4943946188340807
+        },
+        "seconds": 379.5
+      },
+      "bilstm": {
+        "val_accuracy": 0.4562631210636809,
+        "epoch": 24,
+        "validation": {
+          "accuracy": 0.4562631210636809,
+          "macro_f1": 0.29157701197994174,
+          "qwk": 0.12073052833450482,
+          "majority_accuracy": 0.5689293212036389
+        },
+        "test": {
+          "accuracy": 0.49551569506726456,
+          "macro_f1": 0.28084484911390356,
+          "qwk": 0.051176362780435136,
+          "majority_accuracy": 0.4943946188340807
+        },
+        "seconds": 136.4
+      },
+      "bilstm_ordinal": {
+        "val_accuracy": 0.5682295311406578,
+        "epoch": 0,
+        "validation": {
+          "accuracy": 0.5682295311406578,
+          "macro_f1": 0.2649974131771933,
+          "qwk": 0.11498549728876217,
+          "majority_accuracy": 0.5689293212036389
+        },
+        "test": {
+          "accuracy": 0.5291479820627802,
+          "macro_f1": 0.24418121819051694,
+          "qwk": 0.039552004833294796,
+          "majority_accuracy": 0.4943946188340807
+        },
+        "seconds": 102.3
+      },
+      "attention": {
+        "val_accuracy": 0.4163750874737579,
+        "epoch": 8,
+        "validation": {
+          "accuracy": 0.4163750874737579,
+          "macro_f1": 0.2692693070386162,
+          "qwk": 0.11228660222115694,
+          "majority_accuracy": 0.5689293212036389
+        },
+        "test": {
+          "accuracy": 0.500560538116592,
+          "macro_f1": 0.2605835852523345,
+          "qwk": 0.07210199218028901,
+          "majority_accuracy": 0.4943946188340807
+        },
+        "seconds": 5.1
+      },
+      "attention_ordinal": {
+        "val_accuracy": 0.5682295311406578,
+        "epoch": 6,
+        "validation": {
+          "accuracy": 0.5682295311406578,
+          "macro_f1": 0.2327404968015073,
+          "qwk": 0.0636248020456559,
+          "majority_accuracy": 0.5689293212036389
+        },
+        "test": {
+          "accuracy": 0.4943946188340807,
+          "macro_f1": 0.20886878951395083,
+          "qwk": 0.03232418684136906,
+          "majority_accuracy": 0.4943946188340807
+        },
+        "seconds": 4.9
+      }
+    }
+  }
+}
