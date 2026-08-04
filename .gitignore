@@ -11,3 +11,9 @@ model/*.task
 web/dist/
 .pytest_cache/
 data/raw/
+results/eager/real_face_cache_T32.npz
+results/eager/real_face_cache_extended.npz
+results/eager/deep_feature_cache.npz
+results/eager/layer3_cache/
+results/eager/final_models/confusion.pkl
+results/eager/final_models/engagement.pkl
