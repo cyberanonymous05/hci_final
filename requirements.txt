@@ -21,6 +21,11 @@ scikit-learn==1.7.2
 
 # --- feature extraction ---
 mediapipe==1.0.0
+# On a headless Linux box (GPU training servers, CI) the GUI build fails to
+# import with "libxcb.so.1: cannot open shared object file" -- and because the
+# dataset index does not need cv2, this surfaces only on the first training
+# batch, not during setup or the test suite. Swap in the headless wheel there:
+#     pip install opencv-python-headless==4.13.0.92
 opencv-python==4.13.0.92
 
 # --- models: the 4 per-dimension production classifiers ---

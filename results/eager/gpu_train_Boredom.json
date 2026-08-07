@@ -1,0 +1,89 @@
+{
+  "dimension": "Boredom",
+  "config": {
+    "daisee_dir": "data/raw/daisee",
+    "dimension": "Boredom",
+    "out": "results/eager/gpu_train_Boredom.json",
+    "encoder_weights": null,
+    "encoder_arch": "resnet18",
+    "frames": 32,
+    "image_size": 224,
+    "batch_size": 16,
+    "epochs": 40,
+    "freeze_epochs": 3,
+    "unfreeze_lr_scale": 0.1,
+    "lr": 0.0003,
+    "weight_decay": 0.05,
+    "label_smoothing": 0.1,
+    "clip_grad": 1.0,
+    "workers": 12,
+    "seeds": 3,
+    "limit": null,
+    "overwrite": false,
+    "cache": true,
+    "cache_dir": "results/eager/frame_cache",
+    "ordinal": true,
+    "class_weighted": false,
+    "subject_val": false,
+    "amp": true
+  },
+  "runs": [
+    {
+      "val_accuracy": 0.37788663400979705,
+      "epoch": 28,
+      "validation": {
+        "accuracy": 0.37788663400979705,
+        "macro_f1": 0.3209312522344141,
+        "qwk": 0.2560462733796417,
+        "majority_accuracy": 0.33240027991602517
+      },
+      "test": {
+        "accuracy": 0.3772421524663677,
+        "macro_f1": 0.29187531961026153,
+        "qwk": 0.14257431292711142,
+        "majority_accuracy": 0.461322869955157
+      }
+    },
+    {
+      "val_accuracy": 0.37928621413575925,
+      "epoch": 19,
+      "validation": {
+        "accuracy": 0.37928621413575925,
+        "macro_f1": 0.3014521702326258,
+        "qwk": 0.25343455973373274,
+        "majority_accuracy": 0.33240027991602517
+      },
+      "test": {
+        "accuracy": 0.3727578475336323,
+        "macro_f1": 0.23102881267755992,
+        "qwk": 0.10761730063088415,
+        "majority_accuracy": 0.461322869955157
+      }
+    },
+    {
+      "val_accuracy": 0.37438768369489156,
+      "epoch": 0,
+      "validation": {
+        "accuracy": 0.37438768369489156,
+        "macro_f1": 0.2597254479635423,
+        "qwk": 0.18808633966530208,
+        "majority_accuracy": 0.33240027991602517
+      },
+      "test": {
+        "accuracy": 0.3155829596412556,
+        "macro_f1": 0.2080857056091113,
+        "qwk": 0.04905993090624294,
+        "majority_accuracy": 0.461322869955157
+      }
+    }
+  ],
+  "test_accuracy_mean": 0.35519431988041855,
+  "test_accuracy_std": 0.028069225647554447,
+  "test_qwk_mean": 0.09975051482141284,
+  "test_qwk_std": 0.03858021643636633,
+  "majority_accuracy": 0.461322869955157,
+  "validation_accuracy_mean": 0.37718684394681595,
+  "validation_majority_accuracy": 0.33240027991602517,
+  "test_margin_over_majority": -0.10612855007473843,
+  "validation_margin_over_majority": 0.04478656403079079
+}
