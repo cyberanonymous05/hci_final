@@ -17,7 +17,7 @@
     "label_smoothing": 0.1,
     "clip_grad": 1.0,
     "workers": 12,
-    "seeds": 1,
+    "seeds": 2,
     "limit": null,
     "overwrite": false,
     "cache": true,
@@ -25,7 +25,8 @@
     "ordinal": true,
     "class_weighted": false,
     "subject_val": false,
-    "amp": true
+    "amp": true,
+    "seed_offset": 0
   },
   "runs": [
     {
@@ -43,15 +44,32 @@
         "qwk": 0.014524174040619009,
         "majority_accuracy": 0.7780269058295964
       }
+    },
+    {
+      "val_accuracy": 0.7410776766969909,
+      "epoch": 11,
+      "validation": {
+        "accuracy": 0.7410776766969909,
+        "macro_f1": 0.21816645061836526,
+        "qwk": 0.003349564529260496,
+        "majority_accuracy": 0.7403778866340098
+      },
+      "test": {
+        "accuracy": 0.7780269058295964,
+        "macro_f1": 0.22034204313235323,
+        "qwk": 0.001171948386557986,
+        "majority_accuracy": 0.7780269058295964
+      }
     }
   ],
-  "test_accuracy_mean": 0.7774663677130045,
-  "test_accuracy_std": 0.0,
-  "test_qwk_mean": 0.014524174040619009,
-  "test_qwk_std": 0.0,
+  "test_accuracy_mean": 0.7777466367713004,
+  "test_accuracy_std": 0.0002802690582959788,
+  "test_qwk_mean": 0.007848061213588498,
+  "test_qwk_std": 0.0066761128270305115,
   "majority_accuracy": 0.7780269058295964,
-  "validation_accuracy_mean": 0.7375787263820853,
+  "validation_accuracy_mean": 0.7393282015395382,
   "validation_majority_accuracy": 0.7403778866340098,
-  "test_margin_over_majority": -0.0005605381165919576,
-  "validation_margin_over_majority": -0.002799160251924504
+  "test_margin_over_majority": -0.0002802690582960343,
+  "validation_margin_over_majority": -0.0010496850944716751,
+  "note": "seeds 0 and 1 trained in separate processes (--seed-offset), identical config, pooled post hoc"
 }
