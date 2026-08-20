@@ -1,0 +1,61 @@
+{
+  "dimension": "Engagement",
+  "config": {
+    "daisee_dir": "data/raw/daisee",
+    "dimension": "Engagement",
+    "out": "results/eager/sched_e20.json",
+    "encoder_weights": null,
+    "encoder_arch": "resnet18",
+    "frames": 32,
+    "image_size": 224,
+    "batch_size": 32,
+    "epochs": 20,
+    "freeze_epochs": 3,
+    "unfreeze_lr_scale": 0.1,
+    "lr": 0.0003,
+    "weight_decay": 0.05,
+    "label_smoothing": 0.1,
+    "clip_grad": 1.0,
+    "workers": 12,
+    "seeds": 1,
+    "seed_offset": 0,
+    "limit": null,
+    "overwrite": false,
+    "cache": true,
+    "cache_dir": "results/eager/frame_cache",
+    "multitask": false,
+    "face_crop": false,
+    "ordinal": true,
+    "class_weighted": false,
+    "subject_val": false,
+    "pool_train_val": false,
+    "amp": true
+  },
+  "runs": [
+    {
+      "val_accuracy": 0.5717284814555633,
+      "epoch": 9,
+      "validation": {
+        "accuracy": 0.5717284814555633,
+        "macro_f1": 0.24015651978079722,
+        "qwk": 0.06498516504386731,
+        "majority_accuracy": 0.5689293212036389
+      },
+      "test": {
+        "accuracy": 0.5526905829596412,
+        "macro_f1": 0.29261697739470527,
+        "qwk": 0.13296388401479475,
+        "majority_accuracy": 0.4943946188340807
+      }
+    }
+  ],
+  "test_accuracy_mean": 0.5526905829596412,
+  "test_accuracy_std": 0.0,
+  "test_qwk_mean": 0.13296388401479475,
+  "test_qwk_std": 0.0,
+  "majority_accuracy": 0.4943946188340807,
+  "validation_accuracy_mean": 0.5717284814555633,
+  "validation_majority_accuracy": 0.5689293212036389,
+  "test_margin_over_majority": 0.05829596412556054,
+  "validation_margin_over_majority": 0.002799160251924393
+}

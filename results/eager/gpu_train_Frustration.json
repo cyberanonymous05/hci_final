@@ -17,7 +17,7 @@
     "label_smoothing": 0.1,
     "clip_grad": 1.0,
     "workers": 12,
-    "seeds": 2,
+    "seeds": 3,
     "limit": null,
     "overwrite": false,
     "cache": true,
@@ -60,16 +60,32 @@
         "qwk": 0.001171948386557986,
         "majority_accuracy": 0.7780269058295964
       }
+    },
+    {
+      "val_accuracy": 0.7403778866340098,
+      "epoch": 12,
+      "validation": {
+        "accuracy": 0.7403778866340098,
+        "macro_f1": 0.2127060715721753,
+        "qwk": 0.0,
+        "majority_accuracy": 0.7403778866340098
+      },
+      "test": {
+        "accuracy": 0.7785874439461884,
+        "macro_f1": 0.22049977183897784,
+        "qwk": 0.006491938008999831,
+        "majority_accuracy": 0.7780269058295964
+      }
     }
   ],
-  "test_accuracy_mean": 0.7777466367713004,
-  "test_accuracy_std": 0.0002802690582959788,
-  "test_qwk_mean": 0.007848061213588498,
-  "test_qwk_std": 0.0066761128270305115,
+  "test_accuracy_mean": 0.7780269058295964,
+  "test_accuracy_std": 0.0004576774556770005,
+  "test_qwk_mean": 0.007396020145392275,
+  "test_qwk_std": 0.005488382023951398,
   "majority_accuracy": 0.7780269058295964,
-  "validation_accuracy_mean": 0.7393282015395382,
+  "validation_accuracy_mean": 0.7396780965710287,
   "validation_majority_accuracy": 0.7403778866340098,
-  "test_margin_over_majority": -0.0002802690582960343,
-  "validation_margin_over_majority": -0.0010496850944716751,
-  "note": "seeds 0 and 1 trained in separate processes (--seed-offset), identical config, pooled post hoc"
+  "test_margin_over_majority": 0.0,
+  "validation_margin_over_majority": -0.0006997900629811538,
+  "note": "seeds 0, 1 and 2 trained in separate processes (--seed-offset), pooled post hoc. Seeds 0-1 used --batch-size 16 (matches the Boredom/Confusion runs); seed 2 used --batch-size 32 to raise GPU utilization on a re-run -- OneCycle LR schedule adapts automatically to steps-per-epoch, but this is a documented config difference from seeds 0-1, not a fully identical rerun."
 }

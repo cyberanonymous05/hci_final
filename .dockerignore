@@ -1,0 +1,16 @@
+.venv
+__pycache__
+*.pyc
+.git
+node_modules
+web/dist
+web/node_modules
+data
+docs
+eager
+tests
+scripts
+*.docx
+*.pdf
+*.png
+architecture_diagram.png

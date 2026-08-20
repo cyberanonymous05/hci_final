@@ -1,0 +1,274 @@
+/* Showcase styling. Dark by design rather than theme-aware: this view is built
+   for a projector and a darkened room, where a light UI blows out. The study
+   interface (study/study.css) is the one that stays neutral. */
+
+.sc {
+  --bg: 224 44% 5%;
+  --panel: 225 32% 10%;
+  --line: 225 22% 22%;
+  --text: 210 34% 94%;
+  --muted: 214 16% 66%;
+
+  position: relative;
+  min-height: 100vh;
+  padding: clamp(1rem, 3vw, 2.5rem);
+  background:
+    radial-gradient(120% 90% at 12% -10%, hsl(var(--accent) / 0.22), transparent 60%),
+    radial-gradient(90% 80% at 100% 0%, hsl(265 84% 60% / 0.16), transparent 55%),
+    hsl(var(--bg));
+  color: hsl(var(--text));
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  overflow: hidden;
+  /* Accent transitions with everything else, so a change of leading dimension
+     washes through the whole page instead of snapping. */
+  transition: --accent 600ms linear;
+}
+
+.sc__field {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  opacity: 0.5;
+  filter: blur(0.3px);
+  pointer-events: none;
+}
+
+.sc__vignette {
+  position: absolute; inset: 0;
+  background: radial-gradient(75% 60% at 50% 45%, transparent 30%, hsl(var(--bg) / 0.86) 100%);
+  pointer-events: none;
+}
+
+.sc > :not(.sc__field):not(.sc__vignette) { position: relative; z-index: 1; }
+
+/* --- header ------------------------------------------------------------- */
+
+.sc__head {
+  display: flex; flex-wrap: wrap; gap: 1rem;
+  align-items: center; justify-content: space-between;
+  margin-bottom: clamp(1rem, 3vw, 2rem);
+}
+
+.sc__brand { display: flex; align-items: center; gap: 0.75rem; }
+
+.sc__brand h1 {
+  margin: 0;
+  font-size: clamp(1.05rem, 2.2vw, 1.6rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.sc__dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: hsl(var(--accent));
+  box-shadow: 0 0 0 4px hsl(var(--accent) / 0.18), 0 0 18px 2px hsl(var(--accent) / 0.7);
+  animation: sc-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes sc-pulse {
+  50% { box-shadow: 0 0 0 8px hsl(var(--accent) / 0.06), 0 0 26px 4px hsl(var(--accent) / 0.5); }
+}
+
+.sc__chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+.sc__chip {
+  padding: 0.3rem 0.7rem;
+  font-size: 0.74rem; font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  border: 1px solid hsl(var(--line));
+  border-radius: 999px;
+  background: hsl(var(--panel) / 0.7);
+  color: hsl(var(--muted));
+  backdrop-filter: blur(8px);
+}
+
+.sc__chip--live { color: hsl(168 74% 62%); border-color: hsl(168 74% 42% / 0.6); }
+.sc__chip--simulated { color: hsl(38 92% 66%); border-color: hsl(38 92% 46% / 0.6); }
+.sc__chip--defer { color: hsl(214 16% 70%); }
+.sc__chip--apply { color: hsl(var(--accent)); border-color: hsl(var(--accent) / 0.55); }
+
+/* --- gauges ------------------------------------------------------------- */
+
+.sc__gauges {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+  margin-bottom: clamp(1rem, 3vw, 2rem);
+}
+
+.sc__gauge {
+  display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  padding: 1rem 0.5rem 0.85rem;
+  border: 1px solid hsl(var(--line));
+  border-radius: 18px;
+  background: linear-gradient(hsl(var(--panel) / 0.85), hsl(var(--panel) / 0.5));
+  backdrop-filter: blur(14px);
+  /* Depth without a 3D library: the card sits above the field on a real
+     perspective, and lifts when it becomes the leading dimension. */
+  transform: perspective(900px) rotateX(4deg) translateZ(0);
+  transition: transform 420ms cubic-bezier(.2,.7,.2,1), border-color 420ms, box-shadow 420ms;
+}
+
+.sc__gauge.is-leading {
+  border-color: hsl(var(--c) / 0.65);
+  box-shadow: 0 18px 50px -22px hsl(var(--c) / 0.85), inset 0 1px 0 hsl(var(--c) / 0.2);
+  transform: perspective(900px) rotateX(0deg) translateY(-6px) scale(1.03);
+}
+
+.sc__gauge svg { width: 100%; max-width: 118px; overflow: visible; }
+
+.sc__track {
+  fill: none; stroke: hsl(var(--line)); stroke-width: 8;
+}
+
+.sc__arc {
+  fill: none;
+  stroke: hsl(var(--c));
+  stroke-width: 8;
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+  filter: drop-shadow(0 0 8px hsl(var(--c) / 0.65));
+  /* No CSS transition on the offset: the value is already smoothed per frame in
+     affectSource.smoothToward, and layering a second easing on top makes the
+     gauge lag the number printed inside it. */
+}
+
+.sc__val {
+  fill: hsl(var(--text));
+  font-size: 26px; font-weight: 650;
+  text-anchor: middle; dominant-baseline: middle;
+  font-variant-numeric: tabular-nums;
+}
+
+.sc__pct { fill: hsl(var(--muted)); font-size: 11px; text-anchor: middle; }
+
+.sc__label {
+  font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase;
+  color: hsl(var(--muted));
+}
+
+.is-leading .sc__label { color: hsl(var(--c)); }
+
+/* --- panels ------------------------------------------------------------- */
+
+.sc__panels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+  align-items: start;
+}
+
+.sc__card {
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border: 1px solid hsl(var(--line));
+  border-radius: 20px;
+  background: linear-gradient(hsl(var(--panel) / 0.9), hsl(var(--panel) / 0.6));
+  backdrop-filter: blur(16px);
+  box-shadow: 0 30px 60px -40px hsl(224 60% 2% / 0.9);
+}
+
+.sc__card h2 {
+  margin: 0 0 0.75rem;
+  font-size: 0.76rem; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: hsl(var(--muted));
+}
+
+.sc__card h3 { margin: 0 0 0.5rem; font-size: 1rem; }
+
+.sc__lead {
+  margin: 0 0 1rem;
+  font-size: 1.05rem; line-height: 1.45;
+  color: hsl(var(--accent));
+}
+
+.sc__body, .sc__hint, .sc__extra, .sc__note, .sc__defer {
+  margin: 0 0 0.6rem; line-height: 1.6; color: hsl(var(--text) / 0.9);
+}
+
+.sc__body { font-size: 0.94rem; }
+
+/* Content swaps are the point of the demo, so they should be visible as
+   changes rather than appearing instantly between frames. */
+.sc__card--preview .sc__body { animation: sc-fade 420ms ease both; }
+.sc__card--preview[data-condensed="true"] { border-color: hsl(6 84% 62% / 0.5); }
+
+@keyframes sc-fade { from { opacity: 0; transform: translateY(6px); } }
+
+.sc__hint {
+  padding: 0.55rem 0.75rem; font-size: 0.86rem;
+  border-left: 3px solid hsl(265 84% 68%);
+  background: hsl(265 84% 68% / 0.1); border-radius: 0 10px 10px 0;
+  animation: sc-fade 420ms ease both;
+}
+
+.sc__extra {
+  padding: 0.55rem 0.75rem; font-size: 0.86rem;
+  border-left: 3px solid hsl(38 92% 58%);
+  background: hsl(38 92% 58% / 0.1); border-radius: 0 10px 10px 0;
+  animation: sc-fade 420ms ease both;
+}
+
+.sc__defer {
+  font-size: 0.84rem; color: hsl(var(--muted));
+  padding-top: 0.75rem; border-top: 1px dashed hsl(var(--line));
+}
+
+.sc__note { font-size: 0.8rem; color: hsl(var(--muted)); }
+
+/* --- adaptation axes ---------------------------------------------------- */
+
+.sc__axes { display: grid; gap: 0.5rem; }
+
+.sc__axis {
+  display: grid; grid-template-columns: 6.5rem 1fr;
+  align-items: center; gap: 0.75rem;
+  font-size: 0.8rem; color: hsl(var(--muted));
+}
+
+.sc__bar {
+  height: 6px; border-radius: 999px;
+  background: hsl(var(--line));
+  overflow: hidden;
+}
+
+.sc__bar i {
+  display: block; height: 100%; border-radius: 999px;
+  background: linear-gradient(90deg, hsl(var(--accent) / 0.55), hsl(var(--accent)));
+  box-shadow: 0 0 12px hsl(var(--accent) / 0.7);
+  transition: width 260ms cubic-bezier(.2,.7,.2,1);
+}
+
+/* --- camera ------------------------------------------------------------- */
+
+.sc__cam {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  margin-bottom: 0.75rem;
+  border-radius: 14px; overflow: hidden;
+  background: hsl(224 40% 8%);
+  border: 1px solid hsl(var(--line));
+}
+
+.sc__cam video {
+  width: 100%; height: 100%; object-fit: cover;
+  transform: scaleX(-1); /* mirror: users expect to see themselves, not a copy */
+}
+
+.sc__scan {
+  position: absolute; inset-inline: 0; height: 28%;
+  background: linear-gradient(hsl(var(--accent) / 0), hsl(var(--accent) / 0.16));
+  border-bottom: 1px solid hsl(var(--accent) / 0.5);
+  animation: sc-scan 3.6s cubic-bezier(.4,0,.6,1) infinite;
+}
+
+@keyframes sc-scan {
+  0%, 100% { transform: translateY(-30%); }
+  50% { transform: translateY(300%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sc__dot, .sc__scan { animation: none; }
+  .sc__card--preview .sc__body, .sc__hint, .sc__extra { animation: none; }
+  .sc__gauge { transition: none; }
+}

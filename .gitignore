@@ -20,7 +20,14 @@ results/eager/final_models/engagement.pkl
 # Decoded-frame cache for eager/gpu_train.py --cache: ~64 GB, rebuilt in ~7 min
 # from data/raw/ by build_frame_cache.
 results/eager/frame_cache/
-results/eager/gpu_checkpoints/
+results/eager/gpu_checkpoints/*
+# ...except the one checkpoint the live server loads. Training checkpoints
+# proliferate (one per run per seed) and are reproducible from gpu_train.py, but
+# deployed_multitask.pt is a dependency of server/deep_infer.py: without it the
+# deep arm silently does not load, Confusion and Frustration drop out of
+# ar.derive_state.ADAPTING_DIMENSIONS, and the hybrid degrades to blendshape-only
+# on a machine that never ran training. 48 MB, well inside a normal file limit.
+!results/eager/gpu_checkpoints/deployed_multitask.pt
 # Face-pretrained encoder weights (~90 MB), re-exportable from facenet-pytorch;
 # see eager/facenet_encoder.build_facenet_encoder for the exact command.
 model/*.pth

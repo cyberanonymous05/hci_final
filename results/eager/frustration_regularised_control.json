@@ -1,0 +1,61 @@
+{
+  "dimension": "Frustration",
+  "config": {
+    "daisee_dir": "data/raw/daisee",
+    "dimension": "Frustration",
+    "out": "results/eager/frustration_regularised_control.json",
+    "encoder_weights": null,
+    "encoder_arch": "resnet18",
+    "frames": 32,
+    "image_size": 224,
+    "batch_size": 32,
+    "epochs": 40,
+    "freeze_epochs": 10,
+    "unfreeze_lr_scale": 0.1,
+    "lr": 0.0003,
+    "weight_decay": 0.1,
+    "label_smoothing": 0.2,
+    "clip_grad": 1.0,
+    "workers": 20,
+    "seeds": 1,
+    "seed_offset": 0,
+    "limit": null,
+    "overwrite": false,
+    "cache": true,
+    "cache_dir": "results/eager/frame_cache",
+    "multitask": false,
+    "face_crop": false,
+    "ordinal": true,
+    "class_weighted": false,
+    "subject_val": true,
+    "pool_train_val": false,
+    "amp": true
+  },
+  "runs": [
+    {
+      "val_accuracy": 0.7133655394524959,
+      "epoch": 9,
+      "validation": {
+        "accuracy": 0.7133655394524959,
+        "macro_f1": 0.2264957264957265,
+        "qwk": 0.021293734458725955,
+        "majority_accuracy": 0.7101449275362319
+      },
+      "test": {
+        "accuracy": 0.7752242152466368,
+        "macro_f1": 0.21993764729752932,
+        "qwk": 0.004671369733565411,
+        "majority_accuracy": 0.7780269058295964
+      }
+    }
+  ],
+  "test_accuracy_mean": 0.7752242152466368,
+  "test_accuracy_std": 0.0,
+  "test_qwk_mean": 0.004671369733565411,
+  "test_qwk_std": 0.0,
+  "majority_accuracy": 0.7780269058295964,
+  "validation_accuracy_mean": 0.7133655394524959,
+  "validation_majority_accuracy": 0.7101449275362319,
+  "test_margin_over_majority": -0.002802690582959677,
+  "validation_margin_over_majority": 0.0032206119162639935
+}

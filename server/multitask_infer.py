@@ -45,6 +45,29 @@ DERIVED_NAMES = ["ear", "mar", "yaw", "pitch", "roll"]
 FEATURE_NAMES = BLENDSHAPE_NAMES + DERIVED_NAMES  # 57, must match eager/per_dimension_eval.py layout
 
 
+def activation(p_high: float, threshold: float) -> float:
+    """Rescale a probability so its decision boundary sits at 0.5.
+
+    The interface compares one number per dimension against fixed activation
+    thresholds (0.5-0.6, see web/src/study/adaptationRationale.ts ACTIVATION).
+    That only works when every dimension's decision boundary is at the same
+    place, and under the hybrid it is not: the blendshape models are calibrated
+    around 0.5, while the deep head -- trained on 78%-single-class data -- decides
+    Frustration at 0.20 and Confusion at 0.33.
+
+    Passing raw p_high to a UI expecting 0.6 would mean condense and scaffolding
+    fired essentially never, while every offline metric said the model worked.
+    Piecewise-linear so it is monotone and leaves calibrated dimensions
+    untouched: threshold 0.5 makes this the identity.
+
+    p_high is still reported unchanged alongside this, because it is the
+    calibrated quantity the paper's ECE and Brier figures refer to.
+    """
+    t = min(max(float(threshold), 1e-6), 1 - 1e-6)
+    p = min(max(float(p_high), 0.0), 1.0)
+    return 0.5 * p / t if p <= t else 0.5 + 0.5 * (p - t) / (1 - t)
+
+
 class MultiTaskInferencer:
     def __init__(self, model_dir: Path = MODEL_DIR, gate_tau: float = 0.6):
         self.models = {}
@@ -58,7 +81,10 @@ class MultiTaskInferencer:
             self.explainers[dim] = shap.TreeExplainer(d["model"])
         self.gate_tau = gate_tau
 
-    def infer(self, feature_window: np.ndarray) -> dict:
+    def infer(self, feature_window: np.ndarray,
+              deep_probs: dict | None = None,
+              deep_thresholds: dict | None = None,
+              adapting: list[str] | None = None) -> dict:
         """feature_window: [T, 57] real-valued per-frame features (blendshapes +
         EAR/MAR/head-pose), same layout as eager/per_dimension_eval.py. Returns the
         full explainable multi-dimension message for one WebSocket push."""
@@ -73,14 +99,37 @@ class MultiTaskInferencer:
             probs_raw = self.models[dim].predict_proba(x)
             logits = np.log(probs_raw + 1e-12)
             probs_cal = apply_temperature(logits, self.temperatures[dim])[0]
-            dims_out[dim] = {"p_high": float(probs_cal[1]), "p_low": float(probs_cal[0])}
+            ph = float(probs_cal[1])
+            # Blendshape models are calibrated around 0.5, so activation is the
+            # identity here and existing behaviour is unchanged.
+            dims_out[dim] = {"p_high": ph, "p_low": float(probs_cal[0]),
+                             "activation": activation(ph, 0.5),
+                             "source": "blendshape"}
+
+        # Hybrid: whichever estimator actually measures each dimension serves it.
+        # The deep arm reverses the blendshape ordering on exactly two dimensions
+        # (see server/deep_infer.py), so those two are overridden when it has a
+        # full window; the other two are left alone because the blendshape models
+        # are better for them.
+        if deep_probs:
+            for dim, p_high in deep_probs.items():
+                if dim in dims_out:
+                    t = (deep_thresholds or {}).get(dim, 0.5)
+                    dims_out[dim] = {"p_high": float(p_high),
+                                     "p_low": float(1.0 - p_high),
+                                     "activation": activation(p_high, t),
+                                     "threshold": float(t),
+                                     "source": "deep"}
 
         # Only dimensions with demonstrated held-out discrimination may select an
         # adaptation. All four are still reported; Confusion sits at chance and
         # would otherwise be able to win this argmax and change the interface on
         # noise. See ar/derive_state.ADAPTING_DIMENSIONS.
-        best_dim = max(ADAPTING_DIMENSIONS, key=lambda d: dims_out[d]["p_high"])
-        best_conf = dims_out[best_dim]["p_high"]
+        drivers = adapting if adapting is not None else ADAPTING_DIMENSIONS
+        # Compare on activation, not p_high: an argmax over differently-scaled
+        # probabilities would let the blendshape dimensions win every frame.
+        best_dim = max(drivers, key=lambda d: dims_out[d]["activation"])
+        best_conf = dims_out[best_dim]["activation"]
         gate = "apply" if best_conf >= self.gate_tau else "defer"
         ar_state = normalize_state(DIM_TO_AR_STATE[best_dim]) if gate == "apply" else "unknown"
 
@@ -89,7 +138,7 @@ class MultiTaskInferencer:
         return {
             "dimensions": dims_out,
             "leading_dimension": best_dim,
-            "observed_only_dimensions": OBSERVED_ONLY_DIMENSIONS,
+            "observed_only_dimensions": [d for d in DIMENSIONS if d not in drivers],
             "confidence": best_conf,
             "gate": gate,
             "state": ar_state,

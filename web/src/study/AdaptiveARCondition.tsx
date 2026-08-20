@@ -14,13 +14,15 @@ import { TaskRunner } from "./TaskRunner";
 import { StudyLogger } from "./studyLogger";
 import { ExplanationPanel } from "./ExplanationPanel";
 import { applyMultiDimRules } from "../multiDimRules";
+import { PASSAGES, type PassageId } from "./taskPassages";
+import { WS_URL } from "../apiConfig";
 
-const WS_URL = "ws://localhost:8000/ws";
-
-export function AdaptiveARCondition({ participantId, onComplete }: {
+export function AdaptiveARCondition({ participantId, passageId, onComplete }: {
   participantId: string;
+  passageId: PassageId;
   onComplete: (result: Record<string, unknown>) => void;
 }) {
+  const { sections, questions, taskId } = PASSAGES[passageId];
   const videoRef = useRef<HTMLVideoElement>(null);
   const logger = useRef(new StudyLogger("adaptive-ar", participantId));
   const runtime = useRef(new ARRuntime({ minConfidence: 0.6 }));
@@ -73,12 +75,15 @@ export function AdaptiveARCondition({ participantId, onComplete }: {
       </p>
       <div className="ar-projection" style={projectionStyle}>
         <TaskRunner
+          sections={sections}
+          questions={questions}
+          taskId={taskId}
           uiConfig={uiConfig}
           logger={logger.current}
           onComplete={() => onComplete(logger.current.export())}
         />
       </div>
-      <ExplanationPanel msg={msg} />
+      <ExplanationPanel msg={msg} ui={uiConfig} />
     </div>
   );
 }

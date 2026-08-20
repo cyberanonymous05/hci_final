@@ -2,8 +2,18 @@
 // (server/multitask_app.py), used by all three study conditions.
 
 export interface DimensionScore {
+  /** calibrated probability of the 'high' class -- the quantity ECE/Brier refer to */
   p_high: number;
   p_low: number;
+  /** p_high rescaled so this dimension's decision boundary sits at 0.5.
+   *  The UI compares against fixed activation thresholds, which only works if
+   *  every dimension's boundary is in the same place -- and under the hybrid
+   *  estimator it is not (deep Frustration decides at 0.20, blendshape
+   *  Engagement at 0.50). Absent on older servers, hence optional. */
+  activation?: number;
+  /** which estimator served this dimension */
+  source?: "blendshape" | "deep";
+  threshold?: number;
 }
 
 export interface MultiTaskMsg {

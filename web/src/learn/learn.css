@@ -1,0 +1,526 @@
+/* Adaptive learning site.
+ *
+ * The product is sustained reading, so the type system is the design and
+ * everything else defers to it. Two families, both available without a webfont
+ * (the published build inlines nothing and a CDN link would silently fall back):
+ *
+ *   reading  Iowan Old Style / Palatino / Charter -- an old-style serif with a
+ *            large x-height and real weight contrast, set at 19px/1.72 on a
+ *            ~66-character measure. Serif for long-form is not nostalgia here;
+ *            the passages run 120+ words and get re-read after an adaptation
+ *            swaps them.
+ *   chrome   system sans, one step smaller, for anything that is not the text
+ *            being read -- navigation, meters, labels. Keeping the interface in
+ *            a different voice from the content is what stops the sidebar
+ *            competing with the passage.
+ *
+ * Neutrals are warm-biased (hue 38-44) against a cool accent, so the page reads
+ * as paper rather than as a dashboard. The accent is the one saturated element
+ * and the model drives it, so a colour change always means something.
+ */
+
+.lx {
+  /* --- type ------------------------------------------------------------- */
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Charter,
+           "Bitstream Charter", Georgia, serif;
+  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --step--1: 0.812rem;
+  --step-0: 0.938rem;
+  --step-1: 1.188rem;
+  --step-2: 1.45rem;
+  --step-3: clamp(1.6rem, 3.4vw, 2.15rem);
+  --read: 1.188rem;          /* body copy, deliberately larger than chrome */
+
+  /* --- colour ----------------------------------------------------------- */
+  --paper: 42 40% 98%;
+  --card: 40 30% 99.5%;
+  --ink: 30 12% 15%;
+  --ink-soft: 32 8% 38%;
+  --ink-faint: 34 7% 54%;
+  --rule: 36 16% 88%;
+  --rule-soft: 38 20% 93%;
+  --accent: 172 62% 34%;
+
+  display: grid;
+  grid-template-columns: minmax(240px, 300px) minmax(0, 1fr);
+  min-height: 100vh;
+  background: hsl(var(--paper));
+  color: hsl(var(--ink));
+  font-family: var(--sans);
+  font-size: var(--step-0);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-color-scheme: dark) {
+  .lx {
+    --paper: 30 12% 9%;
+    --card: 30 11% 12%;
+    --ink: 40 18% 91%;
+    --ink-soft: 38 10% 68%;
+    --ink-faint: 36 8% 55%;
+    --rule: 32 10% 22%;
+    --rule-soft: 32 10% 17%;
+  }
+}
+
+@media (max-width: 940px) {
+  .lx { grid-template-columns: 1fr; }
+}
+
+/* --- rail ---------------------------------------------------------------- */
+
+.lx__rail {
+  display: flex; flex-direction: column; gap: 1.4rem;
+  padding: 1.75rem 1.4rem;
+  border-right: 1px solid hsl(var(--rule));
+  background: hsl(var(--paper));
+}
+
+@media (min-width: 941px) {
+  .lx__rail { position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+}
+
+@media (max-width: 940px) {
+  .lx__rail {
+    border-right: 0; border-bottom: 1px solid hsl(var(--rule));
+    padding-bottom: 1.1rem;
+  }
+  /* On a phone the sensing panel and lesson list would push the passage two
+     screens down, so they collapse into disclosures the reader can open. */
+  .lx__nav, .lx__sense { display: none; }
+  .lx--nav-open .lx__nav, .lx--nav-open .lx__sense { display: block; }
+}
+
+.lx__brand { display: flex; gap: 0.7rem; align-items: flex-start; }
+
+.lx__mark {
+  flex: none; width: 26px; height: 26px; margin-top: 3px; border-radius: 8px;
+  background: linear-gradient(140deg, hsl(var(--accent)), hsl(var(--accent) / 0.45));
+  box-shadow: inset 0 0 0 1px hsl(var(--accent) / 0.45);
+  transition: background 800ms ease;
+}
+
+.lx__brand h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: var(--step-1); font-weight: 600; letter-spacing: -0.01em;
+  line-height: 1.25; text-wrap: balance;
+}
+
+.lx__brand p {
+  margin: 0.25rem 0 0;
+  font-size: var(--step--1); line-height: 1.5; color: hsl(var(--ink-faint));
+  text-wrap: pretty;
+}
+
+.lx__overall-head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  margin-bottom: 0.4rem;
+  font-size: 0.69rem; text-transform: uppercase; letter-spacing: 0.09em;
+  color: hsl(var(--ink-faint));
+}
+
+.lx__overall-head b {
+  font-size: var(--step-0); color: hsl(var(--ink));
+  font-variant-numeric: tabular-nums; letter-spacing: 0;
+}
+
+.lx__meter {
+  display: block; height: 5px; border-radius: 99px;
+  background: hsl(var(--rule)); overflow: hidden;
+}
+
+.lx__meter i {
+  display: block; height: 100%; border-radius: 99px;
+  background: hsl(var(--accent));
+  transition: width 500ms cubic-bezier(.2,.7,.2,1);
+}
+
+.lx__meter--sm { height: 2px; margin-top: 0.55rem; }
+
+/* --- lessons ------------------------------------------------------------- */
+
+.lx__nav { display: flex; flex-direction: column; gap: 0.15rem; }
+
+.lx__lesson {
+  display: flex; flex-direction: column; gap: 0.15rem;
+  padding: 0.7rem 0.8rem;
+  font: inherit; color: inherit; text-align: left;
+  background: transparent; border: 0; border-radius: 10px;
+  cursor: pointer;
+  transition: background 160ms;
+}
+
+.lx__lesson:hover { background: hsl(var(--rule-soft)); }
+.lx__lesson:focus-visible { outline: 2px solid hsl(var(--accent)); outline-offset: 2px; }
+
+.lx__lesson.is-current {
+  background: hsl(var(--card));
+  box-shadow: inset 2px 0 0 hsl(var(--accent)), 0 1px 2px hsl(30 20% 10% / 0.04);
+}
+
+.lx__lesson-top {
+  display: flex; justify-content: space-between; gap: 0.6rem; align-items: baseline;
+}
+
+.lx__lesson-title {
+  font-family: var(--serif); font-size: var(--step-0); font-weight: 600;
+}
+
+.lx__mins, .lx__done {
+  flex: none; font-size: 0.69rem; color: hsl(var(--ink-faint));
+  font-variant-numeric: tabular-nums;
+}
+
+.lx__done { color: hsl(var(--accent)); font-weight: 700; }
+
+.lx__lesson-blurb {
+  font-size: var(--step--1); line-height: 1.45; color: hsl(var(--ink-faint));
+  text-wrap: pretty;
+}
+
+/* --- sensing ------------------------------------------------------------- */
+
+.lx__sense {
+  padding: 0.85rem;
+  border: 1px solid hsl(var(--rule)); border-radius: 12px;
+  background: hsl(var(--card));
+}
+
+.lx__sense-head {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 0.6rem;
+}
+
+.lx__sense h4 {
+  margin: 0; font-size: 0.68rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.09em; color: hsl(var(--ink-faint));
+}
+
+.lx__pill {
+  padding: 0.1rem 0.45rem; border-radius: 99px;
+  font-size: 0.63rem; font-weight: 600; letter-spacing: 0.02em;
+  border: 1px solid hsl(var(--rule)); color: hsl(var(--ink-faint));
+}
+
+.lx__pill--live { color: hsl(var(--accent)); border-color: hsl(var(--accent) / 0.4); }
+
+.lx__cam {
+  position: relative; aspect-ratio: 4/3; margin-bottom: 0.7rem;
+  border-radius: 9px; overflow: hidden;
+  background: hsl(var(--rule-soft));
+}
+
+.lx__cam video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+.lx__cam[data-off="true"] video { display: none; }
+
+.lx__cam p {
+  position: absolute; inset: 0; margin: 0; padding: 0.7rem;
+  display: grid; place-items: center; text-align: center;
+  font-size: 0.72rem; color: hsl(var(--ink-faint));
+}
+
+.lx__dims { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
+
+.lx__dims li {
+  display: grid; grid-template-columns: 5rem 1fr 1.5rem;
+  align-items: center; gap: 0.5rem;
+  font-size: 0.72rem; color: hsl(var(--ink-soft));
+}
+
+.lx__dims li.is-leading { color: hsl(var(--c)); font-weight: 600; }
+.lx__dim-val { text-align: right; font-variant-numeric: tabular-nums; }
+
+.lx__dim-bar {
+  height: 4px; border-radius: 99px; background: hsl(var(--rule)); overflow: hidden;
+}
+
+.lx__dim-bar i {
+  display: block; height: 100%; border-radius: 99px;
+  background: hsl(var(--c)); transition: width 180ms linear;
+}
+
+.lx__privacy {
+  margin: 0.7rem 0 0; font-size: 0.66rem; line-height: 1.5;
+  color: hsl(var(--ink-faint));
+}
+
+.lx__reset {
+  align-self: flex-start; padding: 0.3rem 0.65rem;
+  font: inherit; font-size: 0.7rem; color: hsl(var(--ink-faint));
+  background: transparent; border: 1px solid hsl(var(--rule));
+  border-radius: 7px; cursor: pointer;
+}
+
+.lx__reset:hover { color: hsl(var(--ink)); border-color: hsl(var(--ink-faint)); }
+
+.lx__navtoggle {
+  display: none; align-self: flex-start;
+  padding: 0.3rem 0.7rem; font: inherit; font-size: 0.72rem;
+  background: transparent; color: hsl(var(--ink-soft));
+  border: 1px solid hsl(var(--rule)); border-radius: 7px; cursor: pointer;
+}
+
+@media (max-width: 940px) { .lx__navtoggle { display: block; } }
+
+/* --- main ---------------------------------------------------------------- */
+
+.lx__main {
+  padding: clamp(1.6rem, 4vw, 3.5rem) clamp(1.25rem, 5vw, 3.5rem);
+  width: 100%; max-width: 44rem;   /* ~66 characters at --read */
+}
+
+.lx__eyebrow {
+  margin: 0 0 0.35rem;
+  font-size: 0.68rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.11em;
+  color: hsl(var(--accent));
+  transition: color 800ms ease;
+}
+
+.lx__head h2 {
+  margin: 0 0 1.6rem;
+  font-family: var(--serif);
+  font-size: var(--step-3); font-weight: 600;
+  letter-spacing: -0.021em; line-height: 1.12; text-wrap: balance;
+}
+
+/* --- why it changed ------------------------------------------------------ */
+
+.lx__why {
+  margin-bottom: 1.9rem; padding: 0.85rem 1rem;
+  border: 1px solid hsl(var(--accent) / 0.25);
+  border-left: 2px solid hsl(var(--accent));
+  border-radius: 0 10px 10px 0;
+  background: hsl(var(--accent) / 0.045);
+  transition: background 600ms, border-color 600ms;
+}
+
+.lx__why.is-idle {
+  background: transparent;
+  border-color: hsl(var(--rule)); border-left-color: hsl(var(--rule));
+}
+
+.lx__why h4 {
+  margin: 0 0 0.4rem;
+  display: flex; gap: 0.45rem; align-items: baseline; flex-wrap: wrap;
+  font-size: 0.68rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.09em;
+}
+
+.lx__why-sub {
+  font-weight: 400; letter-spacing: 0.01em; text-transform: none;
+  color: hsl(var(--ink-faint));
+}
+
+.lx__why ul { margin: 0; padding-left: 1rem; display: grid; gap: 0.28rem; }
+.lx__why li { font-size: var(--step-0); line-height: 1.5; }
+.lx__why li span { color: hsl(var(--ink-soft)); }
+.lx__why li[data-suppression="true"] { list-style: none; margin-left: -1rem; }
+.lx__why li[data-suppression="true"]::before { content: "⊘ "; color: hsl(var(--ink-faint)); }
+
+.lx__why-evidence {
+  margin: 0.55rem 0 0; padding-top: 0.5rem;
+  border-top: 1px dotted hsl(var(--rule));
+  font-size: var(--step--1); color: hsl(var(--ink-faint)); font-style: italic;
+}
+
+/* --- reader -------------------------------------------------------------- */
+
+.lx__reader, .lx__quiz { animation: lx-in 340ms cubic-bezier(.2,.7,.2,1) both; }
+@keyframes lx-in { from { opacity: 0; transform: translateY(7px); } }
+
+.lx__section-head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  gap: 1rem; margin-bottom: 0.7rem;
+}
+
+.lx__section-head h3 {
+  margin: 0; font-family: var(--serif);
+  font-size: var(--step-2); font-weight: 600;
+  letter-spacing: -0.014em; line-height: 1.24; text-wrap: balance;
+}
+
+.lx__counter {
+  flex: none; font-size: 0.72rem; color: hsl(var(--ink-faint));
+  font-variant-numeric: tabular-nums;
+}
+
+.lx__tag {
+  display: inline-block; margin: 0 0 0.85rem;
+  padding: 0.14rem 0.55rem; border-radius: 99px;
+  font-size: 0.67rem; font-weight: 600; letter-spacing: 0.02em;
+}
+
+.lx__tag--condense { background: hsl(8 74% 52% / 0.12); color: hsl(8 62% 40%); }
+.lx__tag--simple { background: hsl(262 62% 58% / 0.12); color: hsl(262 48% 46%); }
+
+@media (prefers-color-scheme: dark) {
+  .lx__tag--condense { color: hsl(8 80% 74%); }
+  .lx__tag--simple { color: hsl(262 76% 80%); }
+}
+
+.lx__body {
+  margin: 0 0 1.4rem;
+  font-family: var(--serif);
+  font-size: var(--read); line-height: 1.72;
+  letter-spacing: 0.002em;
+  text-wrap: pretty;
+  hyphens: auto;
+}
+
+/* Frustration eases the page's own motion: transitions that feel brisk to a
+   relaxed reader read as harried to a stuck one. */
+.lx[data-eased="true"] .lx__reader,
+.lx[data-eased="true"] .lx__quiz { animation-duration: 640ms; }
+
+.lx[data-refreshed="true"] .lx__body::first-letter {
+  float: left; margin: 0.02em 0.08em 0 0;
+  font-size: 3.1em; line-height: 0.82; font-weight: 600;
+  color: hsl(var(--accent));
+}
+
+.lx__extra {
+  margin: 0 0 1.5rem; padding: 0.85rem 1rem;
+  border: 1px solid hsl(38 60% 50% / 0.28); border-radius: 10px;
+  background: hsl(38 70% 50% / 0.07);
+  animation: lx-in 340ms cubic-bezier(.2,.7,.2,1) both;
+}
+
+.lx__extra h4 {
+  margin: 0 0 0.3rem; font-size: 0.67rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.09em; color: hsl(38 62% 34%);
+}
+
+@media (prefers-color-scheme: dark) { .lx__extra h4 { color: hsl(38 80% 66%); } }
+
+.lx__extra p {
+  margin: 0; font-family: var(--serif); font-size: var(--step-0);
+  line-height: 1.62; text-wrap: pretty;
+}
+
+/* --- quiz ---------------------------------------------------------------- */
+
+.lx__prompt {
+  margin: 0 0 1.1rem; font-family: var(--serif);
+  font-size: var(--step-1); font-weight: 500; line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.lx__choices { list-style: none; margin: 0 0 1.2rem; padding: 0; display: grid; gap: 0.45rem; }
+
+.lx__choice {
+  display: flex; gap: 0.7rem; align-items: flex-start; width: 100%;
+  padding: 0.68rem 0.85rem; text-align: left;
+  font: inherit; font-size: var(--step-0); color: inherit;
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--rule)); border-radius: 10px;
+  cursor: pointer;
+  transition: border-color 160ms, background 160ms, transform 160ms;
+}
+
+.lx__choice:hover:not(:disabled) {
+  border-color: hsl(var(--accent) / 0.55); transform: translateX(2px);
+}
+.lx__choice:focus-visible { outline: 2px solid hsl(var(--accent)); outline-offset: 2px; }
+.lx__choice:disabled { cursor: default; }
+
+.lx__choice-key {
+  flex: none; width: 1.3rem; height: 1.3rem; border-radius: 5px;
+  display: grid; place-items: center;
+  font-size: 0.68rem; font-weight: 700;
+  background: hsl(var(--rule)); color: hsl(var(--ink-soft));
+}
+
+.lx__choice.is-right { border-color: hsl(158 54% 38%); background: hsl(158 54% 38% / 0.09); }
+.lx__choice.is-right .lx__choice-key { background: hsl(158 54% 38%); color: hsl(var(--card)); }
+.lx__choice.is-wrong { border-color: hsl(6 66% 51%); background: hsl(6 66% 51% / 0.08); }
+.lx__choice.is-wrong .lx__choice-key { background: hsl(6 66% 51%); color: hsl(var(--card)); }
+.lx__choice.is-dim { opacity: 0.5; }
+
+.lx__feedback {
+  margin: 0 0 1.3rem; padding: 0.8rem 1rem; border-radius: 10px;
+  font-size: var(--step-0); line-height: 1.6; text-wrap: pretty;
+  animation: lx-in 260ms ease both;
+}
+
+.lx__feedback.is-right { background: hsl(158 54% 38% / 0.09); border: 1px solid hsl(158 54% 38% / 0.3); }
+.lx__feedback.is-wrong { background: hsl(6 66% 51% / 0.08); border: 1px solid hsl(6 66% 51% / 0.28); }
+
+/* --- actions ------------------------------------------------------------- */
+
+.lx__actions { display: flex; gap: 0.55rem; flex-wrap: wrap; }
+
+.lx__btn {
+  padding: 0.58rem 1.15rem; font: inherit; font-size: var(--step-0); font-weight: 600;
+  color: hsl(var(--paper)); background: hsl(var(--ink));
+  border: 1px solid transparent; border-radius: 9px; cursor: pointer;
+  transition: opacity 160ms, transform 160ms;
+}
+
+.lx__btn:hover:not(:disabled) { transform: translateY(-1px); }
+.lx__btn:focus-visible { outline: 2px solid hsl(var(--accent)); outline-offset: 2px; }
+.lx__btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.lx__btn--ghost {
+  color: hsl(var(--ink-soft)); background: transparent;
+  border-color: hsl(var(--rule));
+}
+
+.lx__btn--ghost:hover:not(:disabled) { border-color: hsl(var(--ink-faint)); }
+
+/* --- course overview ----------------------------------------------------- */
+
+.lx__overview { animation: lx-in 340ms cubic-bezier(.2,.7,.2,1) both; }
+
+.lx__overview-lede {
+  margin: 0 0 2rem; font-family: var(--serif);
+  font-size: var(--step-1); line-height: 1.62;
+  color: hsl(var(--ink-soft)); text-wrap: pretty;
+}
+
+.lx__toc { list-style: none; margin: 0 0 2rem; padding: 0; display: grid; gap: 0.5rem; }
+
+.lx__toc-item {
+  display: grid; grid-template-columns: 2rem 1fr auto; gap: 0.9rem;
+  align-items: baseline; width: 100%;
+  padding: 0.95rem 1rem; text-align: left; font: inherit; color: inherit;
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--rule)); border-radius: 12px;
+  cursor: pointer; transition: border-color 160ms, transform 160ms;
+}
+
+.lx__toc-item:hover { border-color: hsl(var(--accent) / 0.5); transform: translateY(-1px); }
+.lx__toc-item:focus-visible { outline: 2px solid hsl(var(--accent)); outline-offset: 2px; }
+
+/* Numbered because the lessons genuinely build on each other -- percolation
+   assumes the feedback idea from lesson 1. */
+.lx__toc-n {
+  font-family: var(--serif); font-size: var(--step-1);
+  color: hsl(var(--ink-faint)); font-variant-numeric: tabular-nums;
+}
+
+.lx__toc-title {
+  font-family: var(--serif); font-size: var(--step-1); font-weight: 600;
+  letter-spacing: -0.01em; display: block; margin-bottom: 0.1rem;
+}
+
+.lx__toc-blurb {
+  font-size: var(--step--1); color: hsl(var(--ink-faint)); line-height: 1.5;
+}
+
+.lx__toc-meta {
+  font-size: 0.7rem; color: hsl(var(--ink-faint)); white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.lx__toc-item[data-complete="true"] .lx__toc-meta { color: hsl(var(--accent)); font-weight: 600; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lx__reader, .lx__quiz, .lx__extra, .lx__feedback, .lx__overview { animation: none; }
+  .lx__choice:hover:not(:disabled), .lx__btn:hover:not(:disabled),
+  .lx__toc-item:hover { transform: none; }
+  .lx__meter i, .lx__dim-bar i { transition: none; }
+}

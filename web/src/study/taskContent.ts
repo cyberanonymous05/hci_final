@@ -20,6 +20,12 @@ export interface TaskSection {
   simplifiedBody?: string;
   /** extra material shown when density is high, per Boredom */
   extension?: string;
+  /** the single load-bearing sentence, substituted when condense is high, per
+   *  Frustration. Distinct from simplifiedBody: that one re-words the whole
+   *  passage in plainer language for a *confused* reader and is barely shorter,
+   *  whereas this drops everything a *frustrated* reader does not need to answer
+   *  the questions. Confusion and Frustration want different things. */
+  summary?: string;
 }
 
 export const TASK_ID = "diffusion-limited-aggregation";
@@ -44,6 +50,9 @@ export const SECTIONS: TaskSection[] = [
       "The fractal dimension of a 2D DLA cluster is approximately 1.71 — between a line (1) and " +
       "a filled plane (2) — a signature quantity that shows up in frost patterns, mineral " +
       "deposits, and electrodeposition as well as the idealized particle model.",
+    summary:
+      "Randomly wandering particles stick where they first touch a growing cluster. Tips are hit " +
+      "first, so the result branches instead of filling in.",
   },
   {
     id: "s2",
@@ -63,6 +72,9 @@ export const SECTIONS: TaskSection[] = [
       "This screening effect is mathematically related to the Laplacian growth family of models, " +
       "which also describes viscous fingering (when a low-viscosity fluid is injected into a " +
       "higher-viscosity one) and some patterns of electric discharge (Lichtenberg figures).",
+    summary:
+      "A branch slightly ahead of its neighbours is easier to hit, which pushes it further ahead. " +
+      "That feedback loop is what creates branches.",
   },
 ];
 

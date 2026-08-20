@@ -1,0 +1,81 @@
+{
+  "dimension": "Engagement",
+  "config": {
+    "daisee_dir": "data/raw/daisee",
+    "dimension": "Engagement",
+    "out": "results/eager/gpu_train_engagement_pooled_e8_x3.json",
+    "encoder_weights": null,
+    "encoder_arch": "resnet18",
+    "frames": 32,
+    "image_size": 224,
+    "batch_size": 32,
+    "epochs": 8,
+    "freeze_epochs": 3,
+    "unfreeze_lr_scale": 0.1,
+    "lr": 0.0003,
+    "weight_decay": 0.05,
+    "label_smoothing": 0.1,
+    "clip_grad": 1.0,
+    "workers": 20,
+    "seeds": 3,
+    "seed_offset": 0,
+    "limit": null,
+    "overwrite": false,
+    "cache": true,
+    "cache_dir": "results/eager/frame_cache",
+    "multitask": false,
+    "face_crop": false,
+    "ordinal": true,
+    "class_weighted": false,
+    "subject_val": false,
+    "pool_train_val": true,
+    "amp": true
+  },
+  "runs": [
+    {
+      "val_accuracy": null,
+      "epoch": 7,
+      "validation": null,
+      "test": {
+        "accuracy": 0.5582959641255605,
+        "macro_f1": 0.2717362428622165,
+        "qwk": 0.14664410474872125,
+        "majority_accuracy": 0.4943946188340807
+      },
+      "note": "pooled Train+Validation; no model selection, final epoch"
+    },
+    {
+      "val_accuracy": null,
+      "epoch": 7,
+      "validation": null,
+      "test": {
+        "accuracy": 0.5554932735426009,
+        "macro_f1": 0.27432583620168155,
+        "qwk": 0.1552284808450839,
+        "majority_accuracy": 0.4943946188340807
+      },
+      "note": "pooled Train+Validation; no model selection, final epoch"
+    },
+    {
+      "val_accuracy": null,
+      "epoch": 7,
+      "validation": null,
+      "test": {
+        "accuracy": 0.5683856502242153,
+        "macro_f1": 0.2857966676983931,
+        "qwk": 0.15804259621277517,
+        "majority_accuracy": 0.4943946188340807
+      },
+      "note": "pooled Train+Validation; no model selection, final epoch"
+    }
+  ],
+  "test_accuracy_mean": 0.5607249626307922,
+  "test_accuracy_std": 0.005536447081475745,
+  "test_qwk_mean": 0.15330506060219343,
+  "test_qwk_std": 0.004848096601560802,
+  "majority_accuracy": 0.4943946188340807,
+  "validation_accuracy_mean": null,
+  "validation_majority_accuracy": null,
+  "test_margin_over_majority": 0.06633034379671149,
+  "validation_margin_over_majority": null
+}

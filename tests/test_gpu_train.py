@@ -401,3 +401,106 @@ def test_seed_offset_selects_the_right_seed_range():
                                     (1, 2, [1, 2]),
                                     (2, 1, [2])]:
         assert list(range(offset, offset + count)) == expected
+
+
+# --- multi-task: four ordinal heads on one shared encoder -------------------
+
+def test_multitask_clip_items_carry_all_four_labels(tmp_path):
+    """dimension="all" must yield one 4-vector per clip, ordered as DIMENSIONS
+    -- not the CSV's column order, which differs."""
+    from pathlib import Path
+
+    from eager.gpu_train import _clip_items, DIMENSIONS
+
+    daisee_dir = tmp_path / "daisee"
+    rows = _make_synthetic_daisee(daisee_dir)
+    items = _clip_items(daisee_dir, "Train", "all", None, None)
+
+    assert len(items) == len(rows)
+    # fixture rows are (clip_id, Boredom, Engagement, Confusion, Frustration)
+    by_clip = {r[0]: dict(zip(("Boredom", "Engagement", "Confusion",
+                               "Frustration"), r[1:])) for r in rows}
+    for path, level, _ in items:
+        assert level.shape == (len(DIMENSIONS),)
+        expected = by_clip[Path(path).stem]
+        assert list(level) == [expected[d] for d in DIMENSIONS]
+
+
+def test_multitask_ordinal_roundtrip_is_per_dimension():
+    """cumulative_targets -> decode must recover every dimension's level
+    independently; collapsing the dimension axis would make all four heads
+    predict the same thing."""
+    import torch
+    from eager.gpu_train import cumulative_targets, decode, N_LEVELS, DIMENSIONS
+
+    y = torch.tensor([[0, 1, 2, 3], [3, 2, 1, 0], [1, 1, 3, 0]])
+    t = cumulative_targets(y, "cpu")
+    assert t.shape == (3, len(DIMENSIONS), N_LEVELS - 1)
+
+    logits = torch.logit(t.clamp(1e-6, 1 - 1e-6))
+    assert (decode(logits, ordinal=True) == y.numpy()).all()
+
+
+def test_multitask_pos_weight_is_per_dimension_per_task():
+    """Regression: reducing the label array over every axis instead of the clip
+    axis yields one shared pos_weight broadcast across all four dimensions,
+    silently mis-weighting three of them."""
+    import numpy as np
+    from eager.gpu_train import N_LEVELS, DIMENSIONS
+
+    lv = np.random.default_rng(0).integers(0, N_LEVELS, (200, len(DIMENSIONS)))
+    pos = np.stack([(lv > k).sum(axis=0) for k in range(N_LEVELS - 1)], axis=-1)
+
+    assert pos.shape == (len(DIMENSIONS), N_LEVELS - 1)
+    for i in range(len(DIMENSIONS)):
+        for k in range(N_LEVELS - 1):
+            assert pos[i, k] == (lv[:, i] > k).sum()
+
+
+def test_as_per_dimension_keeps_single_task_shape_unchanged():
+    import torch
+    from eager.gpu_train import as_per_dimension, N_LEVELS, DIMENSIONS
+
+    flat = torch.randn(5, len(DIMENSIONS) * (N_LEVELS - 1))
+    assert as_per_dimension(flat, len(DIMENSIONS)).shape == (
+        5, len(DIMENSIONS), N_LEVELS - 1)
+    single = torch.randn(5, N_LEVELS - 1)
+    assert as_per_dimension(single, 1) is single
+
+
+# --- pooled Train+Validation ------------------------------------------------
+
+def test_concat_clips_reports_combined_labels_and_subjects(tmp_path):
+    """ConcatClips must expose the union in the same order it indexes, or the
+    class weights computed from labels() describe a different dataset than the
+    one the loader iterates."""
+    import numpy as np
+    from eager.gpu_train import ConcatClips, DaiseeClips
+
+    daisee_dir = tmp_path / "daisee"
+    _make_synthetic_daisee(daisee_dir)
+    a = DaiseeClips(daisee_dir, "Train", "Engagement", T=4, size=32, train=False)
+    b = DaiseeClips(daisee_dir, "Train", "Engagement", T=4, size=32, train=False)
+
+    c = ConcatClips(a, b)
+    assert len(c) == len(a) + len(b)
+    assert np.array_equal(c.labels(), np.concatenate([a.labels(), b.labels()]))
+    assert np.array_equal(c.subjects(), np.concatenate([a.subjects(), b.subjects()]))
+
+    # indexing must cross the boundary in the same order labels() reports
+    for i in range(len(c)):
+        assert c[i][1] == c.labels()[i]
+
+
+def test_pool_train_val_rejects_subject_val():
+    """The two flags contradict each other; catching it at parse time beats
+    discovering it after a multi-hour run produced an unselectable model."""
+    import subprocess
+    import sys
+
+    r = subprocess.run(
+        [sys.executable, "-m", "eager.gpu_train",
+         "--pool-train-val", "--subject-val", "--out", "/tmp/never_written.json"],
+        capture_output=True, text=True)
+    assert r.returncode != 0
+    assert "mutually exclusive" in (r.stderr + r.stdout)

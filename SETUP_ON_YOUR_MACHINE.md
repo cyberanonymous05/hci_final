@@ -59,9 +59,48 @@ uvicorn server.multitask_app:app --port 8000
 # terminal 2
 cd web && npm run dev
 ```
-Open the printed URL. Add `?study&condition=static` (or `adaptive-2d` /
-`adaptive-ar`) for the three study conditions, or no query string for the
-original single-state demo.
+Open the printed URL. Routes:
+
+| URL | What it is |
+|---|---|
+| `?learn=1` | The adaptive course — the thing to show people |
+| `?showcase=1` | Presentation dashboard (dark, built for a projector) |
+| `?study=1&pid=P01&condition=static` | Study condition A |
+| `?study=1&pid=P01&condition=adaptive-2d` | Study condition B |
+| `?study=1&pid=P01&condition=yoked` | Study condition C (control) |
+| *(no query string)* | The original single-state demo |
+
+Every `?study=1` URL opens the **setup check** first: it needs 3 seconds of
+continuous face tracking, and reports whether the server is up and whether the
+deep arm loaded. `?skipcheck=1` bypasses it for development — never for a real
+session.
+
+### Confirm all four dimensions can adapt
+
+```bash
+curl -s localhost:8000/health | python -m json.tool
+```
+
+You want `"deep_arm": true` and all four dimensions in `adapting_dimensions`.
+
+**If `deep_arm` is false**, Confusion and Frustration cannot drive the interface
+and the system runs blendshape-only — the two dimensions the blendshape models
+put at chance (ROC-AUC 0.510 and 0.528) drop out. It means
+`results/eager/gpu_checkpoints/deployed_multitask.pt` (48 MB) is missing; it is
+the one checkpoint committed to the repo, so a fresh clone should have it. Every
+exported session records this in `serverHealthAtStart`, and sessions run with and
+without the deep arm **must not be pooled** — they are different experiments.
+
+`torch` is required for the deep arm. It runs on CPU (285 ms per 3.2 s window,
+which is fine) or GPU (10.6 ms).
+
+### Running the Yoked condition
+
+The control condition replays a **real** previous participant's adaptation
+trace, so run one `adaptive-2d` session on the machine before the first `yoked`
+one. It refuses to run rather than synthesise a trace — a synthetic trace is not
+a control. The trace is stored in the browser's localStorage, so use the same
+browser profile.
 
 ## 5. If you want the raw DAiSEE data back
 
@@ -80,8 +119,15 @@ Needed only to re-run `eager/run_extended_ingest.py`, `eager/ablation_study.py`,
 
 `docs/study_materials/` has the consent form, SUS/NASA-TLX/trust questionnaire
 packet, and preference form (standard instrument text, fill in the bracketed
-researcher/institution fields before use). `docs/user_study_protocol.md` has
-the full study design.
+researcher/institution fields before use).
+
+- `docs/user_study_protocol_15min.md` — **the one to run.** Three conditions
+  (Static / Adaptive / Yoked), N=30, 15 minutes each. Read its §2 first: which
+  estimator serves which dimension decides what the study can claim.
+- `docs/user_study_protocol.md` — the 60-75 minute long form, including AR.
+
+Ethics approval is the critical path (2-6 weeks); everything else fits in about
+two weeks. Neither document is ethics clearance.
 
 ## 7. Manuscript
 

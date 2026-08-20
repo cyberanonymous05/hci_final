@@ -1,0 +1,59 @@
+{
+  "dimension": "Engagement",
+  "config": {
+    "daisee_dir": "data/raw/daisee",
+    "dimension": "Engagement",
+    "out": "results/eager/gpu_train_Engagement_fc_imagenet.json",
+    "encoder_weights": null,
+    "encoder_arch": "resnet18",
+    "frames": 32,
+    "image_size": 224,
+    "batch_size": 32,
+    "epochs": 40,
+    "freeze_epochs": 3,
+    "unfreeze_lr_scale": 0.1,
+    "lr": 0.0003,
+    "weight_decay": 0.05,
+    "label_smoothing": 0.1,
+    "clip_grad": 1.0,
+    "workers": 12,
+    "seeds": 1,
+    "seed_offset": 0,
+    "limit": null,
+    "overwrite": true,
+    "cache": true,
+    "cache_dir": "results/eager/frame_cache",
+    "face_crop": true,
+    "ordinal": true,
+    "class_weighted": false,
+    "subject_val": false,
+    "amp": true
+  },
+  "runs": [
+    {
+      "val_accuracy": 0.5528341497550735,
+      "epoch": 4,
+      "validation": {
+        "accuracy": 0.5528341497550735,
+        "macro_f1": 0.2617942652997254,
+        "qwk": 0.1349947113133756,
+        "majority_accuracy": 0.5689293212036389
+      },
+      "test": {
+        "accuracy": 0.507847533632287,
+        "macro_f1": 0.26681645724472136,
+        "qwk": 0.08490212816941478,
+        "majority_accuracy": 0.4943946188340807
+      }
+    }
+  ],
+  "test_accuracy_mean": 0.507847533632287,
+  "test_accuracy_std": 0.0,
+  "test_qwk_mean": 0.08490212816941478,
+  "test_qwk_std": 0.0,
+  "majority_accuracy": 0.4943946188340807,
+  "validation_accuracy_mean": 0.5528341497550735,
+  "validation_majority_accuracy": 0.5689293212036389,
+  "test_margin_over_majority": 0.013452914798206261,
+  "validation_margin_over_majority": -0.016095171448565426
+}
