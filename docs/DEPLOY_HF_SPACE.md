@@ -1,3 +1,10 @@
+> **Superseded.** As of ~mid-2026 Hugging Face moved the Docker SDK behind a
+> paid plan (Static-only stays free); this plan no longer works without
+> payment. Use `docs/DEPLOY_GPU_TUNNEL.md` instead (a GPU Linux box +
+> Cloudflare Tunnel, free, no card). Left here for the same-origin
+> static-mount + CORS-avoidance reasoning, which is still accurate and used
+> by that doc too.
+
 # Hosting the study on a free public URL (Hugging Face Spaces)
 
 One process, one URL, no CORS: `server/multitask_app.py` now serves the built
